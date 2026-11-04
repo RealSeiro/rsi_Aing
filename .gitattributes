@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pt binary
+*.parquet binary
+# Keep generated AI-DLC files verbatim.
+.claude/** -whitespace
