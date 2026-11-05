@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "documents": [
+    {
+      "id": "01a1a727-2cf3-72e1-b353-5024183b1198",
+      "source": {
+        "kind": "managed",
+        "path": "documents/01-requirements.md"
+      },
+      "sha256": "bda14d014ab7907481e117fc41c84fbb91034dedc2bc82fafc1c71358fdcfc92",
+      "bytes": 4831,
+      "indexed_at": "2026-11-04T15:22:04.900Z",
+      "extraction": {
+        "state": "extracted",
+        "extractor": {
+          "name": "builtin-text",
+          "version": "1"
+        },
+        "chars": 2564,
+        "truncated": false,
+        "source_revision": "bda14d014ab7907481e117fc41c84fbb91034dedc2bc82fafc1c71358fdcfc92"
+      },
+      "summary": {
+        "state": "absent"
+      },
+      "content": "documentkb/01a1a727-2cf3-72e1-b353-5024183b1198/content.md",
+      "content_sha256": "bda14d014ab7907481e117fc41c84fbb91034dedc2bc82fafc1c71358fdcfc92"
+    },
+    {
+      "id": "01a1a727-7da3-70ba-83b6-87aa6a0890dc",
+      "source": {
+        "kind": "managed",
+        "path": "documents/02-bottleneck-chain.md"
+      },
+      "sha256": "56a6c5c216f1c5f7fba555f61c4843f44dd9415bdb92d6dde66600bc781b8464",
+      "bytes": 46591,
+      "indexed_at": "2026-11-04T15:22:25.544Z",
+      "extraction": {
+        "state": "extracted",
+        "extractor": {
+          "name": "builtin-text",
+          "version": "1"
+        },
+        "chars": 23907,
+        "truncated": false,
+        "source_revision": "56a6c5c216f1c5f7fba555f61c4843f44dd9415bdb92d6dde66600bc781b8464"
+      },
+      "summary": {
+        "state": "absent"
+      },
+      "content": "documentkb/01a1a727-7da3-70ba-83b6-87aa6a0890dc/content.md",
+      "content_sha256": "56a6c5c216f1c5f7fba555f61c4843f44dd9415bdb92d6dde66600bc781b8464"
+    },
+    {
+      "id": "01a1a727-947a-74f9-a2d7-5d5fcabec174",
+      "source": {
+        "kind": "managed",
+        "path": "documents/03-related-work.md"
+      },
+      "sha256": "589bce16da88473d289bc12b7f082f83a5f7422fc82580885a62f8e990b711e8",
+      "bytes": 22247,
+      "indexed_at": "2026-11-04T15:22:31.401Z",
+      "extraction": {
+        "state": "extracted",
+        "extractor": {
+          "name": "builtin-text",
+          "version": "1"
+        },
+        "chars": 13370,
+        "truncated": false,
+        "source_revision": "589bce16da88473d289bc12b7f082f83a5f7422fc82580885a62f8e990b711e8"
+      },
+      "summary": {
+        "state": "absent"
+      },
+      "content": "documentkb/01a1a727-947a-74f9-a2d7-5d5fcabec174/content.md",
+      "content_sha256": "589bce16da88473d289bc12b7f082f83a5f7422fc82580885a62f8e990b711e8"
+    },
+    {
+      "id": "01a1a727-a7d8-7785-bfa7-1a10c53b49bf",
+      "source": {
+        "kind": "managed",
+        "path": "documents/plan.md"
+      },
+      "sha256": "f8dbf2cf4120d85c59deafa99dc46e46b31e35ab95fceb81a5e48070b91d6a5b",
+      "bytes": 5615,
+      "indexed_at": "2026-11-04T15:22:36.359Z",
+      "extraction": {
+        "state": "extracted",
+        "extractor": {
+          "name": "builtin-text",
+          "version": "1"
+        },
+        "chars": 3098,
+        "truncated": false,
+        "source_revision": "f8dbf2cf4120d85c59deafa99dc46e46b31e35ab95fceb81a5e48070b91d6a5b"
+      },
+      "summary": {
+        "state": "absent"
+      },
+      "content": "documentkb/01a1a727-a7d8-7785-bfa7-1a10c53b49bf/content.md",
+      "content_sha256": "f8dbf2cf4120d85c59deafa99dc46e46b31e35ab95fceb81a5e48070b91d6a5b"
+    }
+  ]
+}

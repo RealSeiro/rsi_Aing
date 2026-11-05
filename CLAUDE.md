@@ -13,13 +13,13 @@ AI가 더 좋은 AI를 만드는 루프의 첫 고리를 시험한다: 같은 �
   - 근거 사슬: `aidlc-docs/inception/02-bottleneck-chain.md` 맨 끝 "확정본"
   - 관련 연구: `aidlc-docs/inception/03-related-work.md`
   - 동결 설계: `aidlc-docs/inception/00-project-brief.md`, `01-requirements.md`, `aidlc-docs/construction/plan.md`
-  - 도입 전 진행 상태·결정: `aidlc-docs/aidlc-state.md` 맨 위 "최신 결정"
+  - 도입 전 진행 상태·결정: `aidlc-docs/research-state.md` 맨 위 "최신 결정"
 - 예전 자체 반복 절차(`aidlc-docs/iterate.md`, `scripts/loop.*`, `STATUS:` 줄)는 **보관용**이다. 새 작업은 공식 AI-DLC 흐름으로 한다.
 - 프로젝트 공통 규칙을 AI-DLC 에이전트 모두가 읽게 하려면 `aidlc/spaces/default/memory/project.md`에 둔다(공식 경로).
 
 ## 세션 시작 시 읽기
 1. 공식 진행 상태: `/aidlc --status` (또는 활성 intent의 `aidlc-state.md`)
-2. 아직 공식 intent가 없다면: `aidlc-docs/aidlc-state.md`의 "최신 결정"과 위 입력 자료
+2. 아직 공식 intent가 없다면: `aidlc-docs/research-state.md`의 "최신 결정"과 위 입력 자료
 3. `context/lessons.md` — 개발하며 얻은 교훈
 4. `aidlc-docs/audit.md`의 마지막 3개 항목 — 연구 예측·결과 기록
 

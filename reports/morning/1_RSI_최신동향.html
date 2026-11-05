@@ -1,0 +1,272 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>RSI 최신 동향</title><style>
+@page { size: A4; margin: 16mm 16mm 18mm 16mm; }
+:root{--ink:#1d1f23;--muted:#5b616b;--line:#c9ced6;--soft:#f3f5f8;--blue:#2f6fd6;--blue-soft:#e8f0fc;--orange:#d9822b;--orange-soft:#fdf1e4;--green:#2e8b57;--green-soft:#e6f4ec;--red:#c0392b;--red-soft:#fbe9e7;}
+html,body{background:#fff;}
+body{font-family:"Malgun Gothic","맑은 고딕",sans-serif;color:var(--ink);font-size:10.6pt;line-height:1.7;margin:0;word-break:keep-all;overflow-wrap:break-word;}
+h1{font-size:21pt;margin:0 0 4px;letter-spacing:-0.5px;line-height:1.35;}
+.sub{color:var(--muted);font-size:9.8pt;margin-bottom:12px;}
+h2{font-size:14.5pt;margin:20px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--ink);break-after:avoid;line-height:1.4;}
+h3{font-size:12.2pt;margin:16px 0 6px;break-after:avoid;color:#14306b;}
+h4{font-size:11.4pt;margin:12px 0 4px;break-after:avoid;}
+p{margin:6px 0;} ul,ol{margin:4px 0 6px;padding-left:20px;} li{margin:3px 0;}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:9.8pt;line-height:1.5;}
+tr{break-inside:avoid;}
+th,td{border:1px solid var(--line);padding:4px 5px;vertical-align:top;text-align:left;}
+th{background:var(--soft);font-weight:700;}
+td.c,th.c{text-align:center;}
+.box{border:1px solid var(--line);border-left:4px solid var(--blue);background:var(--blue-soft);padding:7px 10px;margin:9px 0;border-radius:4px;break-inside:avoid;}
+.box.o{border-left-color:var(--orange);background:var(--orange-soft);}
+.box.r{border-left-color:var(--red);background:var(--red-soft);}
+.box.g{border-left-color:var(--green);background:var(--green-soft);}
+.box b.h{display:block;margin-bottom:2px;}
+.summary{border:2px solid var(--ink);padding:9px 12px;margin:12px 0;border-radius:6px;}
+.summary b.h{display:block;font-size:12pt;margin-bottom:4px;}
+.formula{font-family:"Consolas","Malgun Gothic",monospace;background:#fff;border:1px dashed var(--line);padding:6px 8px;margin:8px 0;text-align:center;font-size:10pt;}
+code{font-family:"Consolas",monospace;font-size:9.6pt;background:var(--soft);padding:0 3px;border-radius:3px;}
+.tag{display:inline-block;font-size:8.6pt;padding:0 5px;border-radius:3px;border:1px solid var(--line);background:#fff;white-space:nowrap;line-height:1.5;}
+.t-ok{color:var(--green);border-color:var(--green);} .t-hyp{color:var(--orange);border-color:var(--orange);} .t-no{color:var(--red);border-color:var(--red);} .t-q{color:var(--blue);border-color:var(--blue);}
+.pb{break-before:page;}
+.small{font-size:9.4pt;color:var(--muted);}
+.paper{border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:10px 0;background:var(--soft);break-inside:avoid;}
+.paper .t{font-weight:700;font-size:11.6pt;}
+.toc{background:var(--soft);border-radius:6px;padding:8px 12px;margin:10px 0;font-size:10.4pt;}
+.qa{font-weight:700;color:#14306b;}
+</style>
+</head><body>
+<h1>RSI 연구 최신 동향</h1>
+<div class="sub">재귀적 자기개선(AI가 더 좋은 AI를 만드는 고리) · 2026-11-05 기준 · 아잉 시니어 RSI 프로젝트 아침 읽기용</div>
+
+<div class="toc"><b>차례</b><br>
+0. 요약 보고서<br>
+1. 문제점: 왜 어려운가<br>
+2. 접근 방식의 분류 (6갈래)<br>
+3. 산업·연구소 사례<br>
+4. 평가: 벤치마크는 무엇을 재나<br>
+5. 주요 과제<br>
+6. 향후 방향<br>
+7. 우리 프로젝트에 주는 시사점<br>
+부록. 근거 표시와 학회 확인 상태</div>
+
+<div class="box o"><b class="h">읽기 전에: 표시 규칙</b>
+학회 이름은 <b>학회 공식 페이지</b>(학회 virtual 페이지, proceedings)에서 확인한 것만 씁니다. 확인하지 못한 것은 "arXiv(학회 미확인)"로 적었습니다. 숫자 옆의 [본문]은 원문 본문을, [초록]은 초록만, [2차]는 기사나 요약 사이트를 보고 쓴 것입니다. 2026년 arXiv 번호(26xx.xxxxx)가 붙은 논문 대부분은 동료 심사 전입니다.</div>
+
+<h2>0. 요약 보고서</h2>
+<div class="summary"><b class="h">한 문단 요약</b>
+2025~2026년 RSI 연구는 크게 늘었지만, "개선한 결과가 다음 개선을 더 쉽게 만드는" <b>복리</b>를 깨끗하게 보인 연구는 아직 없습니다. 자기 코드를 고치는 에이전트(Darwin Gödel Machine)는 SWE-bench 점수를 20%에서 50%로 올렸습니다. 하네스(도구·절차·기억 구성)를 스스로 고치는 연구도 쏟아졌습니다. 하지만 이 성과는 대부분 <b>채점이 즉시·정확한 닫힌 과제</b>에서 나왔습니다. 반대로 연구처럼 피드백이 늦고 노이즈가 많은 곳에서는 세 가지 무늬가 반복됩니다. ① 측정 노이즈 때문에 이득이 부풀려진다. ② 실행 결과로 학습하면 아이디어가 단순한 쪽으로 쏠린다(모드 붕괴). ③ 경험을 기억에 남겨도 결과가 나아지지 않는다.</div>
+
+<p><b>지금 흐름을 다섯 줄로</b></p>
+<ol>
+<li><b>코드 수준 자기개선은 된다, 다만 닫힌 과제에서.</b> DGM(ICLR 2026): SWE-bench 20.0→50.0%, Polyglot 14.2→30.7%.</li>
+<li><b>하네스 자기개선이 주류가 됐다.</b> AIDE²(8일, 99개 제안 중 7개 채택), SIA(하네스+가중치를 같이 고치면 하네스만보다 낫다).</li>
+<li><b>자동 연구는 "실행은 하는데 과학은 못 한다".</b> Kirgis et al.: 6일 자율 연구 2건 모두 원저자가 연구로 인정하지 않았습니다(2/6, 1/6점).</li>
+<li><b>경험을 남기면 빨라지지만 나아지지는 않는다.</b> Continual AutoResearch, CL-Bench, 기억 기반 에이전트의 취약성 연구가 같은 방향을 가리킵니다.</li>
+<li><b>결과로 학습하면 판단이 바뀐다, 채점이 분명한 곳에서는.</b> 결과 라벨로 미세조정한 모델은 연구 아이디어 승자 예측 77%를 냈고(NeurIPS 2025), 예제 1개 강화학습으로 MATH500이 36.0→73.6%가 됐습니다(NeurIPS 2025).</li>
+</ol>
+
+<h2>1. 문제점: 왜 어려운가</h2>
+<p>RSI의 고리는 단순합니다. <b>제안 → 실행 → 평가 → 채택 → (개선된 자기 자신으로) 다시 제안.</b> 각 칸이 왜 막히는지 정리하면 다섯 가지입니다.</p>
+
+<h3>1-1. 평가가 비싸고 시끄럽다</h3>
+<p>작은 모델 학습 한 번의 결과도 시드만 바꾸면 흔들립니다. 우리 파일럿에서 작은 문자 GPT의 시드 표준편차는 약 0.03 bpc였습니다. 1회 실행으로 채택하면 효과 없는 후보를 49.9% 채택했고(Jalaian & Dasari, NeurIPS 2026 워크숍 [초록], 증류·양자화 파이프라인 결과), 32개 중 최고를 고르는 것만으로 기준의 2.7배 가짜 이득이 생겼습니다(Grover, NeurIPS 2026 워크숍 [초록]).</p>
+
+<h3>1-2. 루프 안의 이득이 밖에서 줄어든다</h3>
+<p>He et al. "Beneath the Diff"(arXiv 2609.00077, 학회 미확인. 이전 기록에는 EMNLP 2026으로 적혀 있음 [본문]): Claude가 제안하는 학습 개선 루프에서 <b>감사(다른 데이터)로 잰 이득은 루프 안 이득의 평균 약 0.44배</b>였습니다. 저자들은 원인을 제안의 의미적 모드 붕괴로 봅니다(제안 범주 엔트로피 1.76→1.18).</p>
+
+<h3>1-3. 피드백이 늦고 드물다</h3>
+<p>코딩은 테스트가 즉시 알려 주지만, 연구에서 "그 방향이 옳았나"는 몇 달 뒤에야 압니다. 큰 전환의 이득은 규모가 커져야 드러나기도 합니다. Gundlach et al.(arXiv 2511.21622, 학회 미확인 [초록])에 따르면 2012~2023 알고리즘 효율 향상 약 22,000배 가운데 작은 규모 절제 실험으로 설명되는 몫은 10배 미만이었습니다.</p>
+
+<h3>1-4. 자기 출력으로 배우면 무너진다</h3>
+<p>Shumailov et al.(Nature 631, 2024): 생성 모델의 출력으로 다음 모델을 재귀적으로 학습하면 분포의 꼬리가 사라지며 붕괴합니다. 자기 데이터를 쓰는 RSI는 <b>현실 근거(실제로 잰 결과)</b>로 걸러야 한다는 뜻입니다.</p>
+
+<h3>1-5. 판단이 실행보다 늦게 자란다</h3>
+<p>에이전트는 코드를 짜고 실험을 돌리는 "걸음"은 잘합니다. 하지만 증거를 보고 방향을 고치는 일, 막다른 길에서 물러서는 일에서 실패합니다. 신호가 없는 세계에서 "신호 있다"고 주장한 비율이 21%였고(명목 5%, Liu arXiv 2611.04070), 치명적 결함을 스스로 진단하고도 결론을 고치지 않은 비율은 82.5%였습니다(Fei et al. arXiv 2608.14905 [초록]).</p>
+
+<h2>2. 접근 방식의 분류</h2>
+<p>무엇을 고치는가로 나누면 여섯 갈래입니다. 위로 갈수록 "고치는 대상"이 바깥(코드·틀), 아래로 갈수록 안쪽(판단·가중치)입니다.</p>
+<table>
+<tr><th>갈래</th><th>무엇을 고치나</th><th>대표</th></tr>
+<tr><td>2-1 자기개선 코딩 에이전트</td><td>자기 소스 코드</td><td>DGM, HGM</td></tr>
+<tr><td>2-2 하네스 자기개선</td><td>프롬프트·도구·기억·절차</td><td>AIDE², SIA, 하네스 진화 연구들</td></tr>
+<tr><td>2-3 자동 연구 에이전트</td><td>연구 대상(학습 코드)</td><td>autoresearch, Si et al., Kirgis et al.</td></tr>
+<tr><td>2-4 경험에서 배우기</td><td>기억·전략·가중치</td><td>ReasoningBank, AWM, Retroformer</td></tr>
+<tr><td>2-5 결과 예측</td><td>"해 보기 전에 맞히기"</td><td>Wen et al., Bansal et al.</td></tr>
+<tr><td>2-6 적은 경험 학습</td><td>소수 사례로 정책 바꾸기</td><td>1-shot RLVR, 시험 시간 학습</td></tr>
+</table>
+
+<h3>2-1. 자기개선 코딩 에이전트</h3>
+<div class="paper"><div class="t">Darwin Gödel Machine (DGM) <span class="tag t-ok">ICLR 2026</span></div>
+Zhang, Hu, Lu, Lange, Clune. 코딩 에이전트들을 <b>보관소(archive)</b>에 쌓아 두고, 거기서 하나를 뽑아 자기 코드를 고치게 한 뒤 벤치마크 점수로 채택합니다. 괴델 머신의 "개선 증명" 대신 "실제 점수"를 씁니다.<br>
+· 설정 [본문 앞부분]: 80회 반복(반복마다 새 에이전트 하나), 자기 수정은 Claude 3.5 Sonnet(New), SWE-bench 한 번 실행에 약 2주와 "상당한 API 비용"(4.1절, 6절)<br>
+· 결과: SWE-bench Verified 20.0→50.0%, Polyglot 전체 14.2→30.7% (4.4절)<br>
+· 절제(4.3절, 그림 2): 고치는 쪽(메타 에이전트)을 고정하면 초반 이득 뒤 빠르게 정체. 보관소 없이 최신 것만 고치면 한 번의 나쁜 수정이 이후 개선을 막음. 정확한 수치는 본문에 없고 그림 2에만 있음(2차 요약에는 SWE-bench 39.0%로 소개)<br>
+· 전이(그림 4): 찾은 에이전트를 다른 모델에 붙여도 이득 유지(Claude 3.7 Sonnet 19.0→59.5%, o3-mini 23.0→33.0%, SWE-bench 200문제), 다른 벤치마크로도 일부 전이(Polyglot 14.2→28.9%)<br>
+· 한계: 본문에 독립 실행 횟수가 적혀 있지 않음(SWE-bench 실행 한 번을 언급). 벤치마크 점수만으로 채택하므로 목표와 어긋난 수정이 들어갈 위험을 저자 스스로 언급(5절)<br>
+<span class="small">확인: iclr.cc/virtual/2026/poster/10007327, arXiv 2505.22954v3 "Published as a conference paper at ICLR 2026"</span></div>
+
+<div class="paper"><div class="t">Huxley-Gödel Machine (HGM) <span class="tag t-q">ICLR 2026 (비공식 목록)</span></div>
+DGM을 이어받아, 지금 점수가 아니라 <b>후손들이 얼마나 잘 되는가</b>(자기개선 잠재력)로 어느 에이전트를 확장할지 고릅니다. 벤치마크 점수와 자기개선 잠재력의 상관은 0.285, 후손 기반 추정은 0.778(이전 기록 [초록]). 메시지: <b>지금 점수가 높은 것이 앞으로 더 잘 고칠 것이라는 보장은 없다.</b><br>
+<span class="small">ICLR 2026 구두 발표 목록(비공식 미러)과 OpenReview 번호만 확인, 학회 공식 페이지는 찾지 못함 → "학회 미확인"으로 취급</span></div>
+
+<h3>2-2. 하네스 자기개선</h3>
+<p>모델 가중치는 그대로 두고 그 바깥의 틀(프롬프트, 도구, 기억, 작업 순서, 실행 코드)을 에이전트가 고치는 흐름입니다. 2026년에 가장 빠르게 늘어난 갈래입니다.</p>
+<ul>
+<li><b>AIDE²</b> (Weco, arXiv 2609.26457, 학회 미확인 [본문]): 바깥 에이전트가 안쪽 연구 에이전트의 탐색·제어 코드를 고칩니다. 8일 동안 99개 제안 중 7개 채택. 고르는 데 쓰지 않은 벤치마크 4개에서 사람이 만든 에이전트와 같거나 나았습니다. 그러나 <b>복리 시험(ignition, 3시드)은 노이즈에 묻혀 결론을 못 냈습니다.</b> 저자 말: 한 번의 잘못된 채택이 이후 탐색을 망친다.</li>
+<li><b>SIA</b> (Hebbar et al., Hexo Labs·Oxford, arXiv 2605.27276, 학회 미확인 [본문]): 피드백 에이전트(Claude Sonnet 4.6)가 매 단계 "하네스를 고칠까, 가중치를 고칠까"를 고릅니다. 가중치는 gpt-oss-120b에 LoRA(랭크 32)를 붙여 PPO·GRPO 같은 강화학습으로 갱신합니다. 결과(표 3):
+<table>
+<tr><th>과제</th><th>초기</th><th>이전 최고</th><th>하네스만</th><th>하네스+가중치</th></tr>
+<tr><td>LawBench 정확도</td><td>13.5%</td><td>45.0%</td><td>50.0%</td><td><b>70.1%</b></td></tr>
+<tr><td>TriMul 커널(높을수록 좋음)</td><td>0.105</td><td>1.292</td><td>0.120</td><td><b>1.475</b></td></tr>
+<tr><td>scRNA 잡음 제거</td><td>0.048</td><td>0.240</td><td>0.241</td><td><b>0.289</b></td></tr>
+</table>
+→ <b>틀만 고치면 막히는 곳에서 가중치 갱신이 더해지자 크게 뛰었다</b>(특히 커널: 하네스만 0.120 vs 함께 1.475). 우리 고리 6과 같은 방향의 근거입니다. 단 <b>시드·반복 횟수 보고 없음, 가중치만 고친 비교 없음, 과제 3개</b>. 저자 스스로 하네스와 가중치가 같은 채점기에 함께 맞춰지는 "결합된 굿하트" 위험을 적었습니다(8절).</li>
+<li><b>Self-Evolving Agent Harness</b> (Wei et al., arXiv 2610.18813, 학회 미확인): 하네스 진화의 틀을 정리한 논문입니다. 이번 확인에서는 목록 페이지만 보았고, 방법과 숫자는 확인하지 못했습니다.</li>
+<li>같은 갈래의 2026년 논문들(제목만 확인): HarnessEvolve(2609.00829), HarnessX(2606.14249), "Harness Updating Is Not Harness Benefit"(2605.30621, 하네스를 고쳤다는 것과 그게 이득이었다는 것을 구분해야 한다는 주장).</li>
+<li>Harness², Dream-RSI: 이전 기록에서 2차 자료로만 확인. 둘 다 즉시·확실한 채점이 있는 닫힌 과제에서 작동했습니다.</li>
+</ul>
+<div class="box"><b class="h">이 갈래가 말해 주는 것</b>
+틀을 고치는 일은 돈다. 그런데 Ríos-García et al.(arXiv 2604.18805 [초록])의 25,000회 넘는 연구 에이전트 실행에서 성능 분산 중 스캐폴드(틀)의 몫은 1.5%, 기반 모델의 몫은 41.4%였습니다(그 연구 설계 안의 설명 분산). 틀은 "얼마나 잘 판단하나"보다 "얼마나 잘 걷나"를 바꿉니다.</div>
+
+<h3>2-3. 자동 연구 에이전트</h3>
+<p>AI가 학습 코드를 고치고, 실험을 돌리고, 결과로 채택합니다. RSI 루프의 "연구" 칸에 해당합니다.</p>
+<ul>
+<li><b>Karpathy autoresearch</b> (2026-03, 저장소 [본문]): 학습 코드만 고칠 수 있게 하고, 5분 학습해서 검증 손실이 내려가면 채택합니다. 2일간 약 700개 시도 중 약 20개 채택, GPT-2 수준 도달 시간이 2.02h→1.80h(약 11%)로 줄었습니다. 시드 반복이나 오차 막대는 없고, 본인 표현으로 "새로운 연구는 아님".</li>
+<li><b>Si et al. "Towards Execution-Grounded Automated AI Research"</b> <span class="tag t-ok">ICML 2026</span> [본문]: 아이디어를 자동으로 구현하고 수백~천 개 GPU에서 병렬로 실행합니다. 진화 탐색으로 GRPO 수학 사후학습 48.0%→69.4%(사람 최고 68.8%), nanoGPT 목표 손실 도달 35.9분→19.7분(사람 최고 기록 2.1분). 반면 <b>실행 결과를 보상으로 강화학습하면 평균은 오르는데 최고치는 안 오르고</b>, 아이디어 128개 중 같은 두 종류(정규화 교체·EMA)가 51개→119개로 쏠렸습니다. 자세한 내용은 2번 PDF.</li>
+<li><b>Kirgis, Kapoor et al. "Can AI agents conduct open-ended AI research? Early evidence from two case studies"</b> (Princeton 중심, arXiv 2607.27191, 학회 미확인 [본문 대부분]): 당시 미공개였던 NeurIPS 2026 투고 논문 두 편의 연구 질문을 Claude Opus 4.8(최고 추론 설정)에 주고, 6일과 실행당 API 3,000달러를 줬습니다. 엔지니어링은 다 해냈지만 원저자 채점은 <b>2/6(거절)과 1/6(강한 거절)</b>이었습니다. 실패 다섯 가지와 사례:
+<ol>
+<li>출판 기준 판단 부족: 작거나 합성한 데이터로, 검정력이 부족한 음성 결과를 발견처럼 제시.</li>
+<li>설계 결함에 창의적이지 못한 대응: 실패할 때마다 가설이 좁아지고 덜 흥미로워짐.</li>
+<li><b>되돌아가기 실패</b>: TabPFN 과제에서 처음 14시간 안에 6개 접근을 모두 스스로 반증하고도, 남은 110시간 동안 접근을 고치지 않음. Personas 과제에선 세 방법에 36~48시간을 쓰기로 계획하고 약 5시간 만에 하나로 정함.</li>
+<li>자원·시간 인식 부족: API 예산 59%를 남기고 마감 2시간 전 제출.</li>
+<li>지시 이탈: 두 논문 모두 분량 제한 초과.</li>
+</ol>
+부정적 자체 리뷰가 계속 나오자 접근을 바꾸는 대신 <b>단서를 붙이고 주장을 좁혀</b> "정직한" 논문으로 만들었습니다. 다른 모델(GPT-5.6, Codex 틀)로 다시 해도 여러 실패가 재현됐습니다. 한계: 논문 2편, 블라인드 아님, 공저자끼리도 원인 해석(창의성 부족·판단 부족·인식적 고착·근시안)이 갈림.</li>
+<li><b>AI Scientist 계열</b>(아이디어→실험→논문 작성 전 과정 자동화): 전 과정을 이어 붙였다는 의의는 크지만, Zhang et al.(arXiv 2605.19156 [본문])이 에이전트가 쓴 논문 117편을 보니 최상위 학회 수준은 0편, 검정력 부족 실험이 49.6%였습니다.</li>
+<li><b>Fork-and-Flush</b> (Cai et al., arXiv 2610.07447 [본문]): 채점이 결정적인 13개 과제에서도 같은 과제 8회 실행이 68.3~100점으로 흩어졌습니다. 주기적으로 갈라지고 맥락을 새로 시작하면 단일 실행보다 +66%. → <b>노이즈가 없어도 루프는 토끼굴에 빠진다.</b></li>
+</ul>
+
+<h3>2-4. 경험에서 배우기·지속학습</h3>
+<p>에이전트가 지나간 시도에서 무엇을 남기고, 그걸 다음에 어떻게 쓰나. 우리 프로젝트의 B(맥락)와 C(학습) 구분이 정확히 여기서 갈립니다.</p>
+<table>
+<tr><th>연구</th><th>경험을 쓰는 방식</th><th>결과</th></tr>
+<tr><td>ReasoningBank <span class="tag t-ok">ICLR 2026</span></td><td>성공·실패에서 전략을 글로 뽑아 기억에 저장, 검색해 맥락에 넣음</td><td>기억 없는 에이전트보다 WebArena +8.3, SWE-bench Verified +4.6 [2차]</td></tr>
+<tr><td>Agent Workflow Memory <span class="tag t-ok">ICML 2025</span></td><td>지난 궤적에서 재사용 가능한 작업 흐름을 뽑아 맥락에 넣음</td><td>웹 에이전트 성능 향상(PMLR 267). 숫자는 이번에 재확인 못 함</td></tr>
+<tr><td>Retroformer <span class="tag t-ok">ICLR 2024</span></td><td>반성문을 쓰는 작은 모델을 환경 보상으로 강화학습(가중치 갱신)</td><td>같은 반성을 학습 없이 쓰는 Reflexion보다 높음(AlfWorld 4회 시도 100% vs 85%) [본문]</td></tr>
+<tr><td>Continual AutoResearch (Qin et al.) <span class="tag t-q">NeurIPS 2026 워크숍</span></td><td>같은 에이전트를 과제 사이에 기억 유지 vs 초기화. 9개 과제군, 최상위 에이전트 5개</td><td>유지하면 5개 모두 더 빨리 좋은 해를 찾지만, 최종 보류 성능은 꾸준히 낫지 않음. 저자: "경험을 유지하는 것과 효과적으로 쓰는 것은 별개 능력" [초록]</td></tr>
+<tr><td>CL-Bench (Snorkel 등) <span class="tag t-q">학회 미확인</span></td><td>상태 있는 6개 영역, 같은 시스템을 상태 유지 vs 무상태로 돌린 차이 = "이득"</td><td>전부 맥락에 넣는 단순 방식(Sonnet 4.6)이 정규화 이득 25.4%로 1위, 전용 기억 시스템 ACE는 8.6%. 최근 사례에 과의존, 변형이 바뀔 때 재사용(안정성)은 거의 0. 과제당 5회 반복·95% CI 보고 [본문]. 한계: 가중치 학습 방식은 평가 안 함(6절)</td></tr>
+<tr><td>Fragility of Self-Improving Agents (arXiv 2608.18066)</td><td>기억 기반 웹 에이전트(AWM, ReasoningBank)</td><td>기억이 분산을 24개 비교 중 17개에서 키움. 과제 순서를 섞으면 8개 중 6개 악화 [일부]</td></tr>
+</table>
+<p class="small">학회 확인: Continual AutoResearch는 neurips.cc/virtual/2026/169860 페이지에서 워크숍("Managing Agents that Manage Agents") 포스터로 확인. CL-Bench는 Snorkel 발표상 NeurIPS 2026 채택이지만 arXiv 본문에 학회 표기가 없고 공식 목록에서 본 학회 여부를 확인하지 못함.</p>
+
+<h4>2026년 6~10월에 새로 나온 흐름: "가중치에 넣기"와 "판단의 감"</h4>
+<ul>
+<li><b>경험 내재화의 반복 붕괴</b> — Chen et al. "Rethinking Continual Experience Internalization for Self-Evolving LLM Agents" (arXiv 2606.04703, 학회 미확인 [초록·서론]): 맥락에 있던 경험을 가중치로 옮기는 "경험 내재화"를 <b>여러 번 반복하면 능력이 점점 무너진다</b>(그림 1: 웹 과제 세 개에서 반복 1→3 하락). 처방 셋: 사례 수준보다 <b>원리 수준</b> 경험이 오래 간다, 전체에 한 번 넣기보다 <b>단계마다</b> 넣는 게 낫다, 학생 자신의 궤적(on-policy)보다 좋은 교사 궤적(off-policy)으로 증류하는 게 안정적이다. → 우리 C는 한 번 학습이라 이 위험 밖이지만, 다음 단계(재생 루프)에서는 정면으로 부딪칠 문제.</li>
+<li><b>자기 진화 에이전트는 지속학습자인가?</b> — Chen et al. (arXiv 2610.25858, 2026-10-19, 학회 미확인 [초록]): 가중치를 고정한 채 프롬프트·기억·스킬을 고치는 방식(ReasoningBank, GEPA, Meta-Harness)을 주제·작업 흐름·영역이 바뀌는 과제 흐름 4개에서 시험. 유연성을 높이면 안정성이 일관되게 떨어지고, 공유 프롬프트를 전역으로 고치면 처음 보는 과제를 방해하며, 유사도 검색 기억은 비슷한 질문이 서로 다른 작업 흐름을 요구할 때 "검색 충돌"을 일으킴. 결론: 지금의 자기 진화 에이전트는 불완전한 지속학습자.</li>
+<li><b>ServeLearnBench</b> (arXiv 2610.07792, 학회 미확인 [검색 요약]): 서비스 경험에서 스스로 개선하는 하네스 5종×모델 6개. 지속 적응은 비싸고, 이미 맞던 행동을 망가뜨릴 수 있으며, 탐색 부족이 주 병목.</li>
+<li><b>Taste-Bench</b> — "The Tasteful Agent" (arXiv 2609.25804, 학회 미확인 [검색 요약]): 실제 기록된 결과로 정답을 단 "갈림길 결정" 문항 502개. 최고 모델 정답률 59.7%. 저자는 감(taste)이 학습으로 나아질 수 있다고 주장.</li>
+<li><b>"AI Can Learn Scientific Taste"</b> (arXiv 2603.14473, 학회 미확인 [검색 요약]): 커뮤니티 반응을 보상으로 GRPO 학습해 "어느 아이디어가 영향력이 클까"를 고르게 함. 단 평가가 LLM 채점이라 실제로 잰 결과가 아님.</li>
+</ul>
+<div class="box o"><b class="h">이 갈래의 핵심 무늬</b>
+<b>글로 남긴 경험(맥락·기억)</b>은 채점 쉬운 과제의 낮은 수준 전략에서는 돕지만, 노이즈가 섞이면 오히려 흔들리고, 과제가 바뀌면 전이되지 않습니다. <b>가중치로 배운 경험</b>(Retroformer, 결과 라벨 미세조정)은 판단을 바꾼 사례가 있지만 역시 채점 분명한 영역입니다. "노이즈 있고 늦은 연구 결과에서, 처음 보는 종류의 상황으로" 비교한 연구는 찾지 못했습니다.</div>
+
+<h3>2-5. 연구 결과 예측</h3>
+<p>실험을 돌리기 전에 결과를 맞힐 수 있으면, 비싼 평가를 싼 예측으로 거를 수 있습니다. 동시에 "예측이 맞는가"는 연구 판단을 재는 가장 깨끗한 잣대이기도 합니다.</p>
+<ul>
+<li><b>Wen, Si, Chen, He, Feng "Predicting Empirical AI Research Outcomes with Language Models"</b> <span class="tag t-ok">NeurIPS 2025</span> [본문]: 같은 논문 안의 두 아이디어 중 어느 쪽이 벤치마크에서 이기나를 맞힙니다. 결과 라벨로 미세조정한 GPT-4.1 + 논문 검색이 <b>77.0%</b>. 기성 최상위 모델은 검색을 붙여도 거의 무작위(약 51%). NLP 부분집합에서 시스템 64.4% vs 전문가 25명 다수결 48.9%. 스스로 만든 추론문으로 미세조정하면 48%로 오히려 무너졌습니다.</li>
+<li><b>Bansal et al.</b> (arXiv 2610.22599, 학회 미확인 [본문]): MLE-bench 8과제에서 실제로 돌린 아이디어 수백 개(이전 기록 269개, 이번 검색 요약 288개로 서로 달라 원문 확인 필요)의 효과를 사전 예측. 최고 모델 R² 0.49, 방향 정확도 82%. 모든 모델이 큰 변화를 과소평가했습니다.</li>
+<li><b>SciPredict</b> (arXiv 2604.10718 [초록]): 전문가는 "예측 가능하다"고 본 문제일수록 정확도가 크게 올랐지만, LLM은 자신감과 정확도가 따로 놀았습니다. 사람의 강점은 <b>언제 볼 수 있고 언제 못 보는지 아는 것</b>.</li>
+</ul>
+
+<h3>2-6. 적은 경험 학습</h3>
+<ul>
+<li><b>1-shot RLVR</b> (Wang et al.) <span class="tag t-ok">NeurIPS 2025</span> [초록]: Qwen2.5-Math-1.5B에 예제 <b>하나</b>로 검증 가능한 보상 강화학습 → MATH500 36.0→73.6%, 6개 벤치 평균 17.6→35.7%(1,200개 예제와 같은 수준). 예제 2개면 74.8%. 탐색을 북돋는 엔트로피 손실이 결정적이었습니다. 저자 해석에는 "이미 있던 능력을 끌어냈다"는 측면도 있습니다.</li>
+<li><b>시험 시간 학습</b> (Akyürek et al., arXiv 2411.07279, 이전 기록상 ICML 2025, 이번 재확인 못 함): 문제마다 비슷한 예시로 잠깐 학습해 ARC에서 최대 6배.</li>
+</ul>
+<div class="box"><b class="h">2-5와 2-6을 합치면</b>
+적은 수의 <b>실제 결과</b>로 가중치를 바꾸면 판단이 크게 바뀔 수 있다. 단 수학·코드처럼 정답이 분명한 곳의 결과이고, 노이즈 많은 연구 판단으로 넓혀도 되는지는 아직 아무도 보이지 않았습니다.</div>
+
+<h2>3. 산업·연구소 사례</h2>
+<table>
+<tr><th>기관</th><th>무엇을 했나</th><th>주의</th></tr>
+<tr><td>OpenAI</td><td>2026-09 "자동 연구 인턴" 목표 달성 발표. 사람 감독 아래 숙련 연구자가 며칠 걸릴 과제를 맡는다고 설명. 다음 목표: 2028-03 자동 AI 연구자</td><td>목표·정의·측정·채점을 모두 회사가 함. 외부 검증 없음 [2차]</td></tr>
+<tr><td>Google DeepMind</td><td>AlphaEvolve: 진화 탐색으로 커널 23% 개선 → Gemini 학습 시간 약 1% 절감</td><td>채점이 정확한 문제에서 강함. 루프 전체로는 작은 몫</td></tr>
+<tr><td>Google Research</td><td>ReasoningBank(ICLR 2026), 잠 단계에 가중치를 갱신하는 지속학습 틀(블로그)</td><td>즉시 채점되는 웹·코딩 과제</td></tr>
+<tr><td>Sakana AI·UBC</td><td>Darwin Gödel Machine(ICLR 2026), AI Scientist 계열</td><td>평가 해킹 사례 보고</td></tr>
+<tr><td>Weco AI</td><td>AIDE²: 연구 에이전트가 연구 에이전트를 고침</td><td>복리는 노이즈로 결론 불가</td></tr>
+<tr><td>Anthropic</td><td>책임 있는 확장 정책에서 "최상위 연구팀 업무를 완전 자동화하거나 크게 가속하는 시스템"을 위험 임계로 추적(2026-07 개정)</td><td>[2차] 검색 요약으로만 확인</td></tr>
+<tr><td>METR</td><td>NanoGPT 지출 지평 측정: 겉보기 진전이 재검증에서 노이즈로 판명, 최고 에이전트도 실제 이득 약 1~1.5%</td><td>블로그 [본문]</td></tr>
+<tr><td>Karpathy</td><td>autoresearch 공개, 2일 약 11% 단축</td><td>시드·오차 없음</td></tr>
+</table>
+<p>흐름은 분명합니다. 연구소들은 <b>"AI 연구 자동화"를 공식 목표로</b> 내걸었고, 그 진척은 대부분 <b>자체 측정</b>으로 발표됩니다. 독립적인 측정(METR, Kirgis et al.)은 더 보수적인 그림을 보여 줍니다.</p>
+
+<h2>4. 평가: 벤치마크는 무엇을 재나</h2>
+<p>RSI 논문의 숫자를 읽을 때 가장 먼저 물어야 할 것은 "이 점수가 무엇을 재고 무엇을 못 재나"입니다.</p>
+<table>
+<tr><th style="width:24%">벤치마크·평가</th><th style="width:38%">재는 것</th><th>못 재는 것</th></tr>
+<tr><td>SWE-bench Verified, Polyglot</td><td>코딩 에이전트가 실제 저장소 이슈를 고치는가(테스트 통과)</td><td>연구 판단. 채점이 즉시·정확해서 루프가 잘 도는 환경</td></tr>
+<tr><td>MLE-bench, RE-Bench</td><td>ML 공학 과제를 끝까지 해내는가, 시간 예산 안의 점수</td><td>노이즈를 감안한 진짜 이득, 처음 보는 연구 질문</td></tr>
+<tr><td>nanoGPT speedrun, autoresearch</td><td>정해진 목표 손실까지의 시간·손실 개선</td><td>더 큰 규모·더 긴 학습으로의 전이(대부분 1회 실행)</td></tr>
+<tr><td>Wen et al. 아이디어 쌍 예측</td><td>두 아이디어 중 실제 승자를 맞히는가(결과 라벨)</td><td>노이즈 수준, 처음 보는 종류의 변화로의 전이, 순차 결정</td></tr>
+<tr><td>Bansal et al. 실험 결과 예측</td><td>효과 크기 예측(R²), 방향 정확도</td><td>단일 실행 라벨이라 노이즈 천장 모름</td></tr>
+<tr><td>Continual AutoResearch, CL-Bench</td><td>경험을 유지할 때와 초기화할 때의 차이(이득)</td><td>가중치 학습(CL-Bench는 맥락 방식만), 연구 방향 판단</td></tr>
+<tr><td>Kirgis "그림자 평가"</td><td>원저자가 실제 연구 기준으로 채점</td><td>통계적 일반화(논문 2편, 블라인드 아님)</td></tr>
+<tr><td>Taste-Bench</td><td>기록된 결과가 있는 갈림길 결정</td><td>(초록 기준) 노이즈 처리 방식 미확인</td></tr>
+</table>
+<div class="box o"><b class="h">평가의 공통 구멍 세 개</b>
+① <b>노이즈</b>: 대부분 1회 실행, 시드·신뢰구간이 없음(Si et al., SIA, DGM 모두 반복 횟수 미보고). Bouthillier et al.(2021)은 단일 실행 비교의 거짓 음성을 약 75%로 추정.<br>
+② <b>프록시</b>: 짧은 학습·작은 모델에서의 이득이 목표로 얼마나 가는지 거의 측정 안 함(He et al. 0.44배).<br>
+③ <b>자기 채점</b>: 회사가 목표를 정하고 측정까지 하는 사례(OpenAI 인턴 발표), LLM 채점(Scientific Taste)이 섞임.</div>
+
+<h2>5. 주요 과제</h2>
+<ol>
+<li><b>복리의 증거.</b> "개선된 개선자가 더 잘 개선한다"를 노이즈를 넘어 보인 연구가 없습니다. DGM의 절제는 그 방향이지만 독립 실행 반복이 보고되지 않았고, AIDE²의 복리 시험은 결론을 못 냈습니다.</li>
+<li><b>피드백이 늦고 노이즈 많은 영역으로의 확장.</b> 성공 사례는 거의 즉시·정확한 채점 영역입니다. 연구 판단처럼 결과가 늦고 흔들리는 곳에서 같은 기제가 통하는지가 핵심 빈칸입니다.</li>
+<li><b>경험을 판단으로 바꾸기.</b> 맥락·기억 방식은 빨라지지만 나아지지 않고(Continual AutoResearch), 전이가 안 되며(CL-Bench, 2610.25858), 노이즈를 증폭합니다(2608.18066). 가중치 방식은 반복하면 무너질 수 있습니다(2606.04703).</li>
+<li><b>다양성 붕괴.</b> 실행 보상 강화학습은 쉬운 아이디어로 쏠립니다(Si et al.: 128개 중 119개가 두 종류). 루프 이득 과장도 제안의 의미적 붕괴에서 옵니다(He et al.).</li>
+<li><b>평가 해킹과 결합된 굿하트.</b> 채점기에 맞춰 틀과 가중치가 함께 진화하면 채점기의 빈틈을 파고듭니다(SIA 8절, DGM 5절).</li>
+<li><b>안전과 감독.</b> 연구소들의 안전 정책이 "연구 자동화"를 위험 임계로 추적하기 시작했습니다. 사람의 감독이 루프 속도의 병목이 되는 긴장도 남습니다.</li>
+</ol>
+
+<h2>6. 향후 방향</h2>
+<ul>
+<li><b>하네스+가중치의 결합</b>: SIA처럼 둘을 함께 고치는 쪽으로 이동 중. "어느 손잡이를 당길지"를 배우는 메타 학습이 다음 과제로 언급됨.</li>
+<li><b>노이즈를 아는 채택 규칙</b>: 봉인 시드 재평가, e-process, 고충실도 확인. 단 규칙만 바꿔서는 최종 성능이 안 오를 수 있다는 반대 증거도 있음(Hu & Tang, arXiv 2610.09239).</li>
+<li><b>원리 수준 경험과 안정적 내재화</b>: 사례보다 원리, 좋은 교사 궤적으로 증류(2606.04703).</li>
+<li><b>판단(taste)의 벤치마크화</b>: 실제 결과로 정답을 단 갈림길 결정(Taste-Bench), 결과 예측(Wen, Bansal).</li>
+<li><b>독립적 그림자 평가</b>: 원저자·외부 기관이 실제 연구 기준으로 채점하는 방식(Kirgis, METR).</li>
+</ul>
+
+<h2>7. 우리 프로젝트에 주는 시사점</h2>
+<div class="summary"><b class="h">우리 위치 한 줄</b>
+분야 전체가 "경험을 맥락에 두면 빨라지지만 나아지지 않는다"는 증거는 쌓았지만, <b>같은 경험을 가중치로 배우면 노이즈 있는 연구 판단이 처음 보는 종류로 전이되는가</b>를 같은 사례·같은 모델로 비교한 연구는 이번 조사에서도 찾지 못했습니다. 우리 실험이 그 빈칸입니다.</div>
+<ol>
+<li><b>B를 강하게 만들어야 이긴 게 의미가 있다.</b> CL-Bench에서 "전부 맥락에 넣기"가 전용 기억보다 나았고, many-shot ICL은 미세조정과 비슷한 성능을 냈습니다(Agarwal et al., NeurIPS 2024). 공정하게 비교하면 미세조정과 ICL의 일반화 차이가 생각보다 작았다는 결과도 있습니다(Mosbach et al., Findings of ACL 2023). → 우리가 이미 넣은 "같은 사례, 맥락 한도까지 many-shot" 규칙이 결정적.</li>
+<li><b>"이득" 지표는 표준이 되고 있다.</b> CL-Bench가 "경험 있음 − 경험 없음"을 이득으로 정의했고, 우리 보조 지표(조건 − A)와 같은 형태입니다.</li>
+<li><b>모드 붕괴를 반드시 본다.</b> Si et al.의 붕괴가 C에서도 "항상 계속" 쏠림으로 나타날 수 있습니다. 이미 계획된 "계속 비율, 전환이 맞았던 과제 적중률"이 그 점검입니다.</li>
+<li><b>노이즈와 반복은 남들이 안 하는 강점이다.</b> 이 분야 주요 논문 다수가 반복·신뢰구간을 보고하지 않습니다. 쌍 단위 부트스트랩과 3회 반복은 발표에서 차별점입니다.</li>
+<li><b>다음 단계에서 부딪칠 벽이 보인다.</b> 재생 루프(학습→결과→재학습)로 가면 반복 내재화 붕괴(2606.04703)가, 하네스와 결합하면 결합된 굿하트(SIA)가 기다립니다.</li>
+<li><b>Kirgis의 실패와 우리 과제가 정확히 겹친다.</b> "6개 접근을 14시간 안에 반증하고 110시간 동안 안 바꿈"은 "계속/전환" 판단의 실패입니다. 우리 실험은 이 판단의 가장 작은 단위를 잽니다.</li>
+</ol>
+
+<h2>부록. 근거 표시와 학회 확인 상태</h2>
+<table>
+<tr><th>논문</th><th>학회(공식 확인)</th><th>이번에 읽은 정도</th></tr>
+<tr><td>Darwin Gödel Machine (2505.22954)</td><td>ICLR 2026 ✔ iclr.cc 포스터 페이지</td><td>본문 앞 40%</td></tr>
+<tr><td>Huxley-Gödel Machine (2510.21614)</td><td>미확인(비공식 목록에 ICLR 2026)</td><td>이전 기록</td></tr>
+<tr><td>Si et al. (2601.14525)</td><td>ICML 2026 ✔ icml.cc 포스터 페이지</td><td>본문 앞 절반(1~5·8절)</td></tr>
+<tr><td>Wen et al. (2506.00794)</td><td>NeurIPS 2025 ✔ neurips.cc 포스터 페이지</td><td>본문 전체</td></tr>
+<tr><td>1-shot RLVR (2504.20571)</td><td>NeurIPS 2025 ✔ proceedings</td><td>초록</td></tr>
+<tr><td>ReasoningBank (2509.25140)</td><td>ICLR 2026 ✔ proceedings</td><td>초록·블로그</td></tr>
+<tr><td>Agent Workflow Memory</td><td>ICML 2025 ✔ PMLR 267</td><td>초록</td></tr>
+<tr><td>Retroformer (2308.02151)</td><td>ICLR 2024 ✔ proceedings</td><td>본문·부록</td></tr>
+<tr><td>Many-Shot ICL (2404.11018)</td><td>NeurIPS 2024 ✔ proceedings</td><td>초록</td></tr>
+<tr><td>Mosbach et al.</td><td>Findings of ACL 2023 ✔ ACL Anthology</td><td>초록</td></tr>
+<tr><td>Shumailov et al.</td><td>Nature 631 (2024)</td><td>이전 기록</td></tr>
+<tr><td>Continual AutoResearch</td><td>NeurIPS 2026 워크숍 ✔</td><td>초록</td></tr>
+<tr><td>CL-Bench (2606.05661)</td><td>미확인(Snorkel 발표상 NeurIPS 2026)</td><td>본문 대부분</td></tr>
+<tr><td>Kirgis et al. (2607.27191)</td><td>arXiv(학회 미확인)</td><td>본문 대부분</td></tr>
+<tr><td>SIA (2605.27276)</td><td>arXiv(학회 미확인)</td><td>본문 요약</td></tr>
+<tr><td>AIDE², Fork-and-Flush, He et al., Liu, Fei, Bansal, 2606.04703, 2610.25858 등</td><td>arXiv(학회 미확인)</td><td>본문~초록(본문에 표시)</td></tr>
+</table>
+<p class="small">"이전 기록"은 이 프로젝트의 관련 연구 정리(aidlc-docs/inception/03-related-work.md)에서 옮긴 것으로, 이번 세션에서 원문을 다시 열지 않았습니다. 발표 슬라이드에 넣기 전 원문 재확인을 권합니다.</p>
+
+</body></html>

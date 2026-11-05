@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>RSI 논리 사슬</title>
+<style>
+@page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+:root{--ink:#1d1f23;--muted:#5b616b;--line:#c9ced6;--soft:#f3f5f8;--blue:#2f6fd6;--blue-soft:#e8f0fc;--orange:#d9822b;--orange-soft:#fdf1e4;--green:#2e8b57;--green-soft:#e6f4ec;--red:#c0392b;--red-soft:#fbe9e7;}
+html,body{background:#fff;}
+body{font-family:"Malgun Gothic","맑은 고딕",sans-serif;color:var(--ink);font-size:10.2pt;line-height:1.68;margin:0;}
+h1{font-size:21pt;margin:0 0 4px;letter-spacing:-0.5px;}
+.sub{color:var(--muted);font-size:9.6pt;margin-bottom:12px;}
+h2{font-size:14.5pt;margin:22px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--ink);break-after:avoid;}
+h3{font-size:11.6pt;margin:16px 0 6px;break-after:avoid;}
+p{margin:6px 0;} ul,ol{margin:4px 0 6px;padding-left:22px;} li{margin:2px 0;}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:9.2pt;}
+tr{break-inside:avoid;}
+th,td{border:1px solid var(--line);padding:4px 6px;vertical-align:top;text-align:left;}
+th{background:var(--soft);font-weight:700;}
+td.c,th.c{text-align:center;}
+.flow{background:var(--soft);border-radius:6px;padding:8px 12px;margin:10px 0;font-size:9.6pt;}
+.flow b{display:block;margin-bottom:2px;}
+.box{border:1px solid var(--line);border-left:4px solid var(--blue);background:var(--blue-soft);padding:7px 11px;margin:9px 0;border-radius:4px;break-inside:avoid;}
+.box.o{border-left-color:var(--orange);background:var(--orange-soft);}
+.box.r{border-left-color:var(--red);background:var(--red-soft);}
+.formula{font-family:"Consolas","Malgun Gothic",monospace;background:#fff;border:1px dashed var(--line);padding:6px 10px;margin:8px 0;text-align:center;break-inside:avoid;}
+figure{margin:10px 0;break-inside:avoid;text-align:center;}
+figcaption{font-size:8.8pt;color:var(--muted);margin-top:3px;}
+code{font-family:"Consolas",monospace;font-size:9pt;background:var(--soft);padding:0 3px;border-radius:3px;}
+.tag{display:inline-block;font-size:8.2pt;padding:0 5px;border-radius:3px;border:1px solid var(--line);background:#fff;white-space:nowrap;}
+.t-ok{color:var(--green);border-color:var(--green);} .t-hyp{color:var(--orange);border-color:var(--orange);} .t-no{color:var(--red);border-color:var(--red);} .t-q{color:var(--blue);border-color:var(--blue);}
+.summary{border:2px solid var(--ink);padding:9px 13px;margin:14px 0;border-radius:6px;break-inside:avoid;}
+.summary b.h{display:block;font-size:11pt;margin-bottom:4px;}
+.pb{break-before:page;}
+.small{font-size:8.8pt;color:var(--muted);}
+svg text{font-family:"Malgun Gothic",sans-serif;}
+</style>
+</head>
+<body>
+
+<h1>AI가 더 좋은 AI를 만드는 고리는 어디서 막히나</h1>
+<div class="sub">아잉 시니어 · RSI 프로젝트 · 확정된 논리 사슬 하나를 처음부터 끝까지 (2026-11-04 확정본 기준)</div>
+
+<p>이 문서는 과정이 아니라 <b>결론까지의 논리</b>만 담았어. 질문 하나에서 출발해서 "A이기 때문에 B다"를 한 칸씩 내려가고, 가장 꽉 막힌 고리 하나에 도착한 다음, 그 고리를 실험 하나로 어떻게 시험하는지까지 이어져. 각 고리마다 <b>무엇을 주장하나 → 왜 그런가(근거) → 왜 다음 고리로 이어지나</b>를 차례로 적었고, 근거의 단단함은 옆에 표시했어.</p>
+
+<div class="flow"><b>흐름</b>
+0. 출발 질문과 지키는 원칙 → 1. 목표: 루프가 돈다 → 2. 큰 도약 ⇐ 개방형 연구 → 3. 막히는 곳 = 증거로 방향 고치기 → 4. 사람은 해낸다 → 해법을 기능으로 참고 → 5. 사람의 방향 판단은 규칙이 아니라 배운 판단 → 6. 하네스는 틀, 판단은 학습 → 7. 핵심 가설: 경험이 판단으로 바뀌지 않는다 → 7′. 이론: 그 판단의 상당 부분은 배울 수 있다 → 8~10. 배우는 방식의 조건 → 11. 실험 하나로 7번을 시험 → 12. 결과가 사슬에 뜻하는 것 → 여기까지 한 줄로 → 약한 고리 목록</div>
+
+<table>
+<tr><th style="width:18%">표시</th><th>뜻</th></tr>
+<tr><td><span class="tag t-ok">확정</span> <span class="tag t-ok">확인됨</span></td><td>문헌·데이터 근거가 있고 너와 합의함 (범위 한정이 붙을 수 있음)</td></tr>
+<tr><td><span class="tag t-hyp">가설</span> <span class="tag t-hyp">기능 모델</span></td><td>근거는 일부 있지만 연결은 추론. 이 프로젝트가 시험하거나, 발표에서 가설로만 말함</td></tr>
+<tr><td><span class="tag t-q">유도</span></td><td>전제에서 확률론으로 끌어낸 결론</td></tr>
+</table>
+
+<h2>0. 출발 질문과 지키는 원칙</h2>
+<h3>0-1. 질문</h3>
+<div class="formula">AI가 스스로 더 좋은 AI를 만드는 고리(RSI)는 <b>왜 아직 안 도는가?</b> 가장 꽉 막힌 고리는 어디인가?</div>
+<p>여기서 "병목"은 충분조건이 아니야. 고리가 돌려면 필요한 게 여러 개(걸음, 아이디어, 자원, 감시…) 있는데, 그중 <b>지금 가장 꽉 막혀서 다른 걸 다 갖춰도 안 도는 곳</b>을 찾는 거야. 그래서 "이것만 있으면 다 되나?"라는 물음엔 늘 "아니, 하지만 이게 제일 막혀 있다"가 답이 돼.</p>
+
+<h3>0-2. 사람과 AI의 역할</h3>
+<ul>
+<li>사람은 <b>말로 된 목표</b>(예: "코딩 잘하는 작은 모델")만 정하고, 질문·평가 방법·실험·판단은 전부 AI가 한다. "더 잘한다"를 어떻게 잴지도 AI가 정한다.</li>
+<li>사람은 <b>모니터링</b>만 한다. 붙잡는 건 의도 확인과 위험한 방향(인류에 해로운 길) 막기. 결과가 진짜인지의 판단은 AI가 스스로 믿을 만하게 해야 한다.</li>
+</ul>
+
+<h3>0-3. 1순위 원칙: 쓴 교훈</h3>
+<div class="summary"><b class="h">사람은 AI에게 연구 방법을 가르치지 않는다.</b>
+AI가 연구 경험을 통해 더 나은 연구자가 되는 <b>학습 시스템</b>(환경 · 현실 근거 피드백 · 학습 기제 · 검증)만 만든다. 쓴 교훈(Sutton 2019)은 구조를 만들지 말라는 뜻이 아니라, <b>사람이 만든 구조가 AI의 학습을 제한하지 않게</b> 하라는 뜻이다.</div>
+<p>Sutton의 요지는 "마음의 내용은 끝없이 복잡하니 넣지 말고, 그 복잡함을 찾아 담는 <b>메타 방법(탐색과 학습)</b>만 넣어라"야. 그래서 이 사슬 전체에 걸쳐 선이 하나 그어져.</p>
+<table>
+<tr><th style="width:50%">넣으면 안 되는 것 (사람이 만든 내용)</th><th>넣어도 되는 것 (배움을 키우는 메타 방법)</th></tr>
+<tr><td>방향 판단의 단계·절차, "이상이 몇 번이면 전환" 같은 문턱, "먼저 방법을 의심하라" 같은 원리, 손잡이의 성질 설명</td><td>재현을 고를 수 있는 행동으로 열어 주기, 예측을 학습 목표로, 실제 결과(다중 시드 평균)로 판단을 보상, 놀람 기반 재생·주기적 공고화 같은 일반 학습 기제</td></tr>
+</table>
+<p>근거: 연구 에이전트 성능 분산에서 스캐폴드(사람이 짠 틀)의 몫은 1.5%뿐이었고(Ríos-García 2604.18805), 외부 결정 규칙은 거짓 주장을 5%로 막는 대신 발견율을 25~28%로 떨어뜨렸어(Liu 2611.04070). 손으로 짠 규칙의 전형적 한계야.</p>
+
+<h2>1. 목표: 루프가 돈다</h2>
+<div class="box"><b>고리 1.</b> n세대 AI가 연구 경험으로 연구·자기개선 능력을 높이고, 그 능력으로 더 나은 n+1세대를 만들며, n+1세대가 다시 더 높은 수준의 자기개선을 한다. <span class="tag">사람의 목표</span></div>
+<p>목표의 기준은 "사람 수준의 연구"가 아니라 <b>루프가 닫히는 것</b>이야. 연구자 AI의 연구가 더 좋은 연구자 AI를 만들고, 그게 반복되면 돼. 이걸 단계로 나누면:</p>
+<figure>
+<svg viewBox="0 0 660 120" width="100%" height="115" xmlns="http://www.w3.org/2000/svg">
+ <g font-size="10.5" text-anchor="middle">
+  <rect x="10" y="78" width="150" height="38" fill="#f3f5f8" stroke="#999"/><text x="85" y="94" font-weight="700">Level 1</text><text x="85" y="109" font-size="9.5">과제 수행이 나아짐</text>
+  <rect x="170" y="56" width="150" height="60" fill="#fdf1e4" stroke="#d9822b" stroke-width="2"/><text x="245" y="74" font-weight="700">Level 2</text><text x="245" y="89" font-size="9.5">연구 능력 자체가</text><text x="245" y="103" font-size="9.5">경험으로 나아짐</text>
+  <rect x="330" y="34" width="150" height="82" fill="#f3f5f8" stroke="#999"/><text x="405" y="52" font-weight="700">Level 3</text><text x="405" y="67" font-size="9.5">새 알고리즘·구조 발견</text>
+  <rect x="490" y="12" width="160" height="104" fill="#f3f5f8" stroke="#999"/><text x="570" y="30" font-weight="700">Level 4</text><text x="570" y="45" font-size="9.5">세대마다 개선 속도가 커짐</text>
+ </g>
+</svg>
+<figcaption>이 사슬의 바닥은 Level 2의 핵심 고리. Level 3→4는 작은 규모 발견이 연구자 자신에게 전이돼야 열림(다음 단계).</figcaption>
+</figure>
+<p><b>왜 다음으로 이어지나.</b> 루프가 계속 돌려면 개선이 작게 쌓이는 것만으론 부족하고, 가끔은 아예 다른 방식으로 건너뛰어야 해. 그 도약이 어디서 오는지가 다음 고리야.</p>
+
+<h2>2. 큰 도약은 개방형 연구에서 온다</h2>
+<div class="box"><b>고리 2.</b> 큰 도약에는 개방형 연구 능력이 중요하다 — 최적화 공간 자체를 바꾸는 전환(새 알고리즘·구조)은 고정 지표 최적화로는 찾기 어렵기 때문이다. <span class="tag t-ok">확정</span></div>
+<ul>
+<li>Gundlach et al. 2511.21622: 2012~2023 알고리즘 효율 향상 ~22,000배 중, 핵심 혁신들을 작은 규모에서 하나씩 빼 보는 실험으로 설명되는 건 10배 미만. 나머지 대부분은 <b>규모에 따라 커지는 소수의 전환</b>, 특히 LSTM→Transformer(합계 ~6,930배).</li>
+<li>닫힌 루프의 실적은 작아: AlphaEvolve가 찾은 커널 23% 개선 → Gemini 학습 시간으로 ~1%, autoresearch ~11~18%.</li>
+<li>목표는 작은 개선과 도약 <b>둘 다</b>지만, 영향은 도약이 더 커.</li>
+</ul>
+<p class="small">한정: 개방형 연구가 큰 도약의 유일한 원인인지는 입증되지 않았어. 계산 확장도 진보의 큰 몫이야.</p>
+<p><b>왜 다음으로 이어지나.</b> 도약이 개방형 연구에서 온다면, 개방형 연구가 안 되는 만큼 루프도 막혀. 그럼 AI의 개방형 연구는 정확히 어디서 무너지는지를 봐야 해.</p>
+
+<h2>3. 막히는 곳은 걸음이 아니라 "증거로 방향 고치기"</h2>
+<div class="box"><b>고리 3.</b> 개방형 연구의 한계가 곧 루프의 한계다. 지금 에이전트는 실행·엔지니어링은 하지만 <b>증거 해석, 가설 수정, 막다른 길에서 물러서기, 설계 개선</b>에서 실패한다. <span class="tag t-ok">확정</span></div>
+<ul>
+<li>Kirgis et al. 2607.27191: 6일짜리 자율 연구 2건. 에이전트는 연구 질문을 이해했고 <b>처음 제안한 방향은 원저자와 매우 비슷</b>했어. 실패는 그다음: "충분히 풀렸나"의 판단, 부정적 리뷰 뒤 방향을 바꾸는 대신 단서만 붙이기, 되돌아가기. 한쪽에선 null 한 번에 주장을 버리고(과잉 반응), 다른 쪽에선 반증이 쌓여도 110시간 버텼어(과소 반응).</li>
+<li>같은 무늬: 신호 없는 세계에서 "신호 있다"는 주장 21%(명목 5%), 거짓 주장 15개 중 14개에서 스스로 문제를 언급하고도 주장(Liu). 치명 결함을 스스로 진단하고도 결론을 안 고친 비율 82.5%(Fei). → <b>지식은 있는데, 증거를 보고 판단을 바꾸는 데서 실패</b>.</li>
+</ul>
+<p>"방향이 옳다"는 걸음(논리·설계·코드)이 옳다는 것과 달라. 걸음이 다 맞아도 방향이 틀린 경우가 너무 많아. 그리고 "옳은 방향을 안다"는 확신이 아니라 <b>보정된 감</b>이야. 정답은 몰라도 지금 길이 맞을 가능성을 적절히 느끼고, 언제 의심하고 언제 밀어붙일지 아는 것.</p>
+<p class="small">한정: 사례 2개라 일반화에 한계가 있어.</p>
+<p><b>왜 다음으로 이어지나.</b> 사람은 이걸 해내. 그러니 해법은 존재하고, 어디서 찾을지가 정해져.</p>
+
+<h2>4. 사람은 해낸다 → 해법을 "기능"으로 참고한다</h2>
+<div class="box"><b>고리 4.</b> 사람은 실제로 개방형 연구를 해내므로 해법이 존재한다. 경험을 판단으로 바꾸는 사람의 <b>기능</b>을 참고한다(뇌를 복제하는 게 아님). <span class="tag t-ok">확정</span></div>
+<ul>
+<li>선례: 강화학습의 우선순위 경험 재생(Schaul et al. 2016). 해마의 재생 연구를 배경으로, 예측이 크게 어긋난(놀란) 경험을 더 자주 다시 학습하게 했더니 49개 게임 중 41개에서 나아졌어. 뇌의 기능을 추상화해서 통한 예야.</li>
+<li>사람 쪽 근거: Momennejad et al. 2018 — 쉬는 동안 과거 상태를 재생하면 다시 계획(재계획)이 일어나고, 예측 오차(불확실성)가 그 재생을 촉발.</li>
+</ul>
+<p>규율 넷: ① 모양이 아니라 <b>기능</b>을 베낀다(비행기는 날갯짓을 안 해) ② 뇌 이론도 틀릴 수 있다 ③ 뇌의 한계 때문에 생긴 해법(용량 때문에 잊기 등)은 따로 따진다 ④ 추상화한 것도 AI에서 실험으로 확인한다.</p>
+<p><b>왜 다음으로 이어지나.</b> 참고하려면 사람이 방향을 실제로 어떻게 판단하는지를 알아야 해. 그런데 들여다보면 그건 "따라 하면 되는 절차"가 아니었어.</p>
+
+<h2>5. 사람의 방향 판단은 규칙이 아니라 배운 판단이다</h2>
+<div class="box"><b>고리 5.</b> 방향 판단은 기능들로 분해된다: 차이 인식 / 방향·설명 생성 / 비교 / 예측과 결과의 대조·수정 / 기준 수정. 이건 <b>기능적 모델이지 법칙이 아니다.</b> 사람은 여러 선택지를 동시에 비교하는 일이 드물고, 방향이 옳았는지는 사후에야 안다. 그래서 실시간 방향 판단은 규칙이 아니라 <b>경험에서 배운 판단</b>에 기댄다. <span class="tag t-hyp">기능 모델·추론</span></div>
+<table>
+<tr><th style="width:22%">기능</th><th>사람 쪽 근거</th></tr>
+<tr><td>차이 인식</td><td>현재와 원하는 상태의 차이를 줄이는 수단-목표 분석(Newell & Simon)</td></tr>
+<tr><td>방향·설명 생성</td><td>미래 상상은 과거 기억 조각의 재조합(Schacter & Addis 2007)</td></tr>
+<tr><td>비교</td><td>단순하고 범위 넓은 설명을 선호(Lombrozo). <b>그러나</b> 전문가가 선택지 둘 이상을 동시에 비교한 결정은 <b>12% 미만</b>, 대부분은 상황을 알아보고 하나를 골라 머릿속으로 돌려 봄(Klein, 재인 기반 결정)</td></tr>
+<tr><td>예측과 대조·수정</td><td>기대를 걸고 걷다가 기대가 어긋나면 다시 평가(Klein). 새 예측이 맞아 가면 진보, 땜질만 늘면 퇴행(Lakatos). <b>그러나</b> 진보/퇴행은 <b>사후에야</b> 판단 가능 — "즉각적 합리성은 없다"</td></tr>
+<tr><td>기준 수정</td><td>판단 기준 자체를 고치는 이중 고리 학습(Argyris & Schön), 드묾</td></tr>
+<tr><td>연료</td><td>직관이 믿을 만한 건 <b>규칙성 있는 환경 + 빠르고 정확한 피드백 연습</b>이 있을 때뿐. 주관적 확신은 정확도의 지표가 아님(Kahneman & Klein 2009)</td></tr>
+</table>
+<p>읽어 낼 포인트: 사람은 "선택지를 늘어놓고 비교하는 절차"로 방향을 고르지 않아. 경험으로 알아보고 하나를 골라 걷고, 어긋나면 다시 봐. 그 "알아보기"와 "어긋남을 얼마나 무겁게 볼지"가 경험에서 온 감이야. 그러니 이 단계들을 절차로 AI에 넣는 건 답이 아니고(0-3의 선), 감을 <b>배우게</b> 해야 해.</p>
+<p><b>왜 다음으로 이어지나.</b> "그래도 틀(하네스)을 잘 만들어 주면 되지 않나?"를 따져야 해.</p>
+
+<h2>6. 하네스는 틀을 주고, 판단은 학습 문제다</h2>
+<div class="box"><b>고리 6.</b> 하네스(도구·절차·기억·에이전트 구성)는 환경·절차·피드백 수집을 줄 수 있지만, 어떤 가설을 떠올리고 어떤 증거를 중시하고 언제 바꿀지는 별도의 <b>학습</b> 문제다. <span class="tag t-ok">확인됨(한정)</span></div>
+<table>
+<tr><th style="width:50%">틀로 해결되는 것 (빼고 간다)</th><th>틀로 안 되는 것 (남는다)</th></tr>
+<tr><td>걸음(실험·코딩), 긴 장기 운영, 전체 그림·상식 검사(감독 에이전트), 다양한 관점(다른 모델), 생각 끊기(새 맥락 — 초기화하면 +66%, Fork-and-Flush), 기억 저장, 기대 먼저 적기 같은 형식</td><td>떠올리는 가설의 질, 기대가 맞을지의 정확도, 증거의 무게를 다는 일 — <b>경험에서 오는 내용</b></td></tr>
+</table>
+<ul>
+<li>Ríos-García 2604.18805: 성능 분산 중 기반 모델 41.4% vs 스캐폴드 1.5%(그 연구 설계 안에서), 좋은 궤적을 맥락에 넣어 줘도 실패가 이어짐.</li>
+<li>하네스를 스스로 고치는 하네스 RSI(Harness², Dream-RSI)도 <b>즉시·확실한 채점이 있는 닫힌 과제</b>에서 작동해. 연구에선 "그 방향이 옳았나"의 피드백이 늦고 드물고 모호해.</li>
+</ul>
+<p><b>왜 다음으로 이어지나.</b> 틀이 아니라 학습이라면, AI가 경험으로부터 판단을 배우고 있는지를 봐야 해. 여기가 바닥이야.</p>
+
+<h2>7. 핵심 가설: 경험이 판단으로 바뀌지 않는다</h2>
+<div class="box o"><b>고리 7 (바닥).</b> 경험을 저장하고 맥락에서 활용하는 것과, 그 경험을 새 상황에서 쓰이는 판단 능력으로 바꾸는 것은 다르다. 현재 AI는 개방형 연구에서 이 전환을 <b>안정적으로, 일반화되게</b> 하지 못한다. <span class="tag t-hyp">가설 — 이 프로젝트가 시험한다</span></div>
+<h3>7-1. 현상: 남겨도 나아지지 않는다</h3>
+<ul>
+<li>Continual AutoResearch 2611.05108: 기억을 유지하면 에이전트 5개 모두 <b>더 빨리</b> 찾지만 <b>최종 결과가 꾸준히 낫지는 않음</b>. "경험을 유지하는 것과 효과적으로 쓰는 것은 별개 능력".</li>
+<li>CL-Bench 2606.05661: 직전 관찰에 과적합하고 새 사례로 전이 실패. 전용 기억 시스템보다 그냥 전체 맥락을 넣는 게 나았고, 그래도 전이는 실패.</li>
+</ul>
+<h3>7-2. 사람은 어떻게 바꾸나: 경험의 세 층</h3>
+<div class="formula">일화(겪은 일) &nbsp;→&nbsp; 의미·인과(이해한 원리) &nbsp;→&nbsp; <b>절차(저절로 작동하는 판단 = 감)</b></div>
+<p>사람의 기술 습득은 이해(선언적 지식)로 시작해서, 피드백 있는 반복 사용으로 <b>절차화(지식 컴파일)</b>되고, 그다음엔 상황이 오면 저절로 작동해(Anderson 1982). 감은 "이해한 순간"과 "여러 번 해 본 뒤" 둘 다에서 생겨.</p>
+<p>AI는 앞의 두 층은 있어. 원리를 말하고 추론도 해. 그런데 배포 후엔 가중치가 고정되고, 맥락 안에서 반복해도 절차로 컴파일되지 않아. 예: QuantiPhy 대회에서 Claude는 오차 전파라는 지식이 있었는데도, 1픽셀 오차가 20% 넘게 번지는 풀이로 갔어. "알지만 자기 길에 대지 않는" 상태야.</p>
+<h3>7-3. 사람은 무엇을 무겁게 남기나</h3>
+<ul>
+<li>사람은 경험에 <b>의미로 우선순위</b>를 매겨. 크게 아팠던 실패 한 번이 평범한 백 번보다 오래 남고, 비슷한 상황에서 저절로 떠올라. 근거: 불확실할 때 한 번에 학습(Lee et al. 2015), 감정 각성이 공고화를 강화(McGaugh 2004). LLM은 사실 하나를 가중치에 넣는 데 ~1000회 노출(Allen-Zhu & Li) — <b>빈도로 우선순위</b>.</li>
+<li>중요도의 길은 둘: 감정(느낀 중요도)과 이해(논리로 깨달은 중요도). 감정 자체가 아니라 <b>기능</b>(무엇이 중요했나 매기기)이 필요한 거야.</li>
+<li>정리는 <b>잠</b>이 해: 자고 나면 숨은 규칙을 찾는 비율이 2배 넘게 오르고(전날 씨름한 경험이 있을 때만, Wagner 2004), 겹친 재생이 공통 요소를 강화해(Lewis & Durrant 2011). 여러 경험을 겹쳐 보면서 원인과 우연이 걸러지는 거지.</li>
+</ul>
+<p class="small">한정: 사람 쪽 기제(Anderson)와 AI 쪽 현상(2611.05108, 2606.05661)은 각각 근거가 있지만, "그래서 AI가 개방형 연구를 못 한다"는 원인 연결은 가설이야. 기제도 고정하지 않아. 인출·원리 추출·절차화·파라미터 갱신 중 무엇이 핵심인지는 실험이 정할 일이야.</p>
+<p><b>왜 다음으로 이어지나.</b> 바닥이 "경험 → 판단의 학습"이라면, 그 판단이 원리적으로 배울 수 있는 것인지부터 확인해야 해. 연구 결과는 노이즈가 많고 늦게 오니까.</p>
+
+<h2>7′. 이론: 그 판단의 상당 부분은 배울 수 있다</h2>
+<div class="box"><b>고리 7′.</b> 이상 결과의 원인은 운·방법 오류·틀린 방향 셋이다. 이상 하나는 약한 증거지만 쌓이면 곱해져 전환 문턱이 생기고, 그 문턱은 경험으로 배워야 한다. 진단력의 큰 몫("운인가")은 <b>재현으로 빠르게</b> 알 수 있어, 감의 상당 부분은 빠르고 질 좋은 피드백으로 학습 가능하다. <span class="tag t-q">유도</span></div>
+<h3>전제</h3>
+<ul>
+<li><b>E1</b> 실험 결과는 노이즈가 있고 방법도 불완전하다. (예: 작은 문자 GPT 파일럿에서 시드만 바꿔도 σ ≈ 0.03 bpc)</li>
+<li><b>E2</b> 예상 밖 결과(이상)의 원인은 셋: <b>운</b> / <b>방법 오류</b> / <b>방향 자체가 틀림</b>.</li>
+<li><b>E3</b> 틀린 방향에 머무는 것도, 바꾸는 것도 대가가 있고, 예산은 유한하다.</li>
+<li><b>E4</b> 바꾸려면 갈 곳(대안)이 있어야 한다.</li>
+</ul>
+<h3>유도</h3>
+<table>
+<tr><th style="width:7%"></th><th>결론</th></tr>
+<tr><td>T1</td><td>이상 하나는 "방향이 틀렸다"의 <b>약한 증거</b>다. 운·방법 오류일 확률이 크니까 → 합리적 반응은 방향 유지 + 방법 점검.</td></tr>
+<tr><td>T2</td><td>서로 독립인 이상들은 증거로 <b>곱해진다</b>(이상마다 우도비만큼 사후 오즈가 커짐).</td></tr>
+<tr><td>T3</td><td>그래서 <b>전환 문턱</b>이 존재한다(순차 검정 SPRT가 고전적 최적해). "하나면 지키고 쌓이면 바꾼다"는 가정이 아니라 유도된 결과다.</td></tr>
+<tr><td>T4</td><td>문턱은 ① 방향의 사전 확률 ② 이상의 <b>진단력</b> ③ 대가와 남은 예산에 달렸다. 분야·상황마다 다르니 <b>경험으로 배워야</b> 한다. 이게 "감"의 정체 후보야.</td></tr>
+<tr><td>T5</td><td>대안이 없으면 머무는 게 합리적일 수 있다.</td></tr>
+<tr><td>T6</td><td>실패는 셋으로 갈린다: 과잉 반응(진단력 과대평가 — null 한 번에 포기) / 과소 반응(이상을 누적하지 않음 — 110시간 고집) / 대안 부재. 고리 3의 실패와 정확히 맞아.</td></tr>
+<tr><td>T7</td><td>진단력 중 "<b>운인가</b>"는 다른 시드로 <b>재현해 보면 금방</b> 안다 → 빠르고 정확한 피드백(5의 "연료" 조건 충족). 늦게 오는 건 "방향 자체가 틀렸나"뿐이다.</td></tr>
+</table>
+<h3>예제: 이상이 쌓일 때</h3>
+<p>숫자는 설명용 가정이야. 지금 방향이 틀렸을 사전 확률 0.2(오즈 0.25), 이상 하나가 "방향이 틀렸을 때" 나올 확률이 "운·방법 오류일 때"의 3배(우도비 3)라고 하자.</p>
+<div class="formula">사후 오즈 = 사전 오즈 × 3<sup>이상 개수</sup> &nbsp;·&nbsp; 전환: p × (틀린 길에 머무는 대가) &gt; (1 − p) × (바꾸는 대가)</div>
+<table>
+<tr><th class="c">이상 개수</th><th class="c">p(방향이 틀림)</th><th class="c">두 대가가 같으면 (p &gt; 0.5)</th><th class="c">바꾸는 대가가 3배면 (p &gt; 0.75)</th></tr>
+<tr><td class="c">0</td><td class="c">0.20</td><td class="c">유지</td><td class="c">유지</td></tr>
+<tr><td class="c">1</td><td class="c">0.43</td><td class="c">유지 (방법 점검)</td><td class="c">유지</td></tr>
+<tr><td class="c">2</td><td class="c">0.69</td><td class="c"><b>전환</b></td><td class="c">유지</td></tr>
+<tr><td class="c">3</td><td class="c">0.87</td><td class="c">전환</td><td class="c"><b>전환</b></td></tr>
+</table>
+<p>읽어 낼 포인트 둘. ① 같은 이상 2개라도 대가에 따라 답이 갈려서, "몇 번이면 전환" 같은 고정 규칙은 성립하지 않아. ② 그 환경의 노이즈가 커서 우도비가 1.2밖에 안 되면 3개가 쌓여도 p ≈ 0.30이라 바꾸면 안 돼. 진단력은 <b>그 환경을 겪어 봐야</b> 알고, 재현으로 빠르게 잴 수 있어. 그러니 감은 학습 문제고, 학습 가능한 문제야.</p>
+<div class="box r"><b>이 이론은 AI에 넣지 않는다.</b> 문턱 공식이나 "이상을 세어 넘으면 전환"을 규칙으로 넣으면 0-3의 선을 넘어. 이론은 <b>무엇을 배워야 하는지 이해하고, 학습 환경과 피드백 신호를 설계하는 데만</b> 쓴다.</div>
+<p><b>왜 다음으로 이어지나.</b> 배울 수 있다면, 어떤 방식으로 배워야 하는지의 조건이 남아.</p>
+
+<h2>8~10. 배우는 방식의 조건</h2>
+<div class="box"><b>고리 8.</b> 이미 아는 지식을 맞는 순간에 꺼내 쓰는 것(인출)도 연구 대상이다. QuantiPhy는 단서일 뿐이고, 병목으로 일반화하려면 실험이 필요하다. <span class="tag t-hyp">가설, 단일 사례</span></div>
+<p>루프 초반엔 "이미 아는 걸 끌어내기"만으로 큰 이득이 날 수 있어. 하지만 사람 지식 너머(큰 도약)엔 끌어낼 게 없으니, 계속 가려면 새로 배우기가 필요해. 그리고 이 실험 환경의 노이즈·진단력처럼 사전학습에 없는 건 처음부터 새로 배워야 해(다만 재현으로 빠르게).</p>
+<div class="box"><b>고리 9.</b> 적은 경험으로도 능력이 크게 바뀔 수 있다. 단 수학의 검증 가능한 보상과 연구 판단은 다른 환경이다. 7′에 따라 연구 판단의 일부(재현 가능성)는 검증 가능한 보상에 가깝다. <span class="tag t-ok">확인됨</span> (연구 판단으로의 확장은 미정)</div>
+<ul>
+<li>예제 <b>1개</b>로 강화학습 → MATH500 36.0% → 73.6%(Wang et al., NeurIPS 2025). 문제마다 몇 개 예시로 시험 시간 학습 → ARC 최대 6배(Akyürek et al.).</li>
+<li>결과 예측도 배워져: 실험 결과 라벨로 미세조정하면 예측 정확도 ~51% → 77%, 검색으로 맥락만 붙인 쪽은 53%(Wen et al. 2506.00794). <b>맥락보다 학습</b>이라는 같은 방향의 근거야.</li>
+</ul>
+<div class="box"><b>고리 10.</b> 지금 개발 사이클은 사람이 주도하고, 채점 쉬운 과제에 쏠리고, 대규모 자원이 들고, 자기 생성 데이터에 무분별하게 기대면 붕괴한다. → 목표는 <b>AI가 실제 실험 결과(현실 근거) 피드백으로 자기 연구 경험에서 판단을 개선하는 지속 학습 사이클</b>이다. <span class="tag t-ok">확인됨</span></div>
+<table>
+<tr><th style="width:24%"></th><th>지금 사이클</th><th>필요한 사이클</th></tr>
+<tr><td>누가 돌리나</td><td>사람(연구소)이 데이터·보상·시점을 정함</td><td>AI가 돌림 (사람은 목표·감시)</td></tr>
+<tr><td>무엇을 배우나</td><td>채점 쉬운 과제(수학·코드)</td><td>늦고 노이즈 있는 결과에서의 계속/전환 판단</td></tr>
+<tr><td>얼마나 자주·적게</td><td>세대당 수개월, 대량 데이터</td><td>짧은 주기, 소수의 중요한 경험</td></tr>
+<tr><td>무엇에 근거하나</td><td>자기 출력으로 재귀 학습하면 붕괴(Shumailov 2024 Nature)</td><td><b>실제로 잰 결과</b>(다중 시드 평균)</td></tr>
+</table>
+<p class="small">함정 하나: 실행 결과를 보상으로 강화학습하면 평균은 오르는데 상한은 안 오르고 단순한 아이디어로 수렴하는 <b>모드 붕괴</b>가 생겨(Si et al. 2601.14525). 판단을 학습시킬 때 같은 위험을 점검해야 해.</p>
+
+<h2>사슬 전체 그림</h2>
+<figure>
+<svg viewBox="0 0 660 300" width="100%" height="285" xmlns="http://www.w3.org/2000/svg">
+ <defs><marker id="m" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>
+ <g font-size="10.5" text-anchor="middle">
+  <rect x="180" y="5" width="300" height="30" rx="5" fill="#f3f5f8" stroke="#999"/><text x="330" y="24">1 목표: n세대 → 더 나은 n+1세대 (루프가 돈다)</text>
+  <rect x="180" y="50" width="300" height="30" rx="5" fill="#e6f4ec" stroke="#2e8b57"/><text x="330" y="69">2 큰 도약 ⇐ 개방형 연구</text>
+  <rect x="180" y="95" width="300" height="30" rx="5" fill="#e6f4ec" stroke="#2e8b57"/><text x="330" y="114">3 막힘 = 걸음이 아니라 증거로 방향 고치기</text>
+  <rect x="180" y="140" width="300" height="30" rx="5" fill="#e6f4ec" stroke="#2e8b57"/><text x="330" y="159">4 사람은 해냄 → 기능을 참고 · 5 규칙 아닌 배운 판단</text>
+  <rect x="180" y="185" width="300" height="30" rx="5" fill="#e6f4ec" stroke="#2e8b57"/><text x="330" y="204">6 하네스는 틀, 판단은 학습 문제</text>
+  <rect x="180" y="230" width="300" height="34" rx="5" fill="#fdf1e4" stroke="#d9822b" stroke-width="2"/><text x="330" y="246" font-weight="700">7 바닥: 경험이 판단으로 바뀌지 않는다</text><text x="330" y="259" font-size="9.5">← 실험으로 시험</text>
+  <rect x="500" y="230" width="155" height="34" rx="5" fill="#e8f0fc" stroke="#2f6fd6"/><text x="577" y="246">7′ 재현 = 빠른 피드백</text><text x="577" y="259" font-size="9.5">→ 학습 가능</text>
+  <rect x="5" y="230" width="155" height="34" rx="5" fill="#fff" stroke="#999" stroke-dasharray="4 3"/><text x="82" y="246">8~10 배우는 조건</text><text x="82" y="259" font-size="9.5">인출·적은 경험·현실 근거</text>
+  <rect x="490" y="5" width="165" height="64" rx="5" fill="#fbe9e7" stroke="#c0392b"/><text x="572" y="24" font-weight="700">1순위 원칙</text><text x="572" y="40" font-size="9.5">방법을 가르치지 않고</text><text x="572" y="54" font-size="9.5">배우는 시스템만 만든다</text>
+ </g>
+ <g stroke="#555" fill="none" marker-end="url(#m)">
+  <path d="M330,35 L330,48"/><path d="M330,80 L330,93"/><path d="M330,125 L330,138"/><path d="M330,170 L330,183"/><path d="M330,215 L330,228"/><path d="M500,247 L482,247"/><path d="M180,247 L162,247"/>
+ </g>
+ <text x="330" y="290" font-size="9.5" fill="#555" text-anchor="middle">초록 = 확정·확인, 주황 = 핵심 가설, 파랑 = 유도, 점선 = 조건</text>
+</svg>
+<figcaption>위에서 아래로 "왜?"를 따라 내려가면 7번에 닿는다. 1순위 원칙은 모든 고리에 걸리는 제약.</figcaption>
+</figure>
+
+<h2>11. 실험 하나로 고리 7을 시험한다</h2>
+<p>사슬의 바닥(7)이 맞다면 이런 예측이 나와: <b>같은 경험을 주더라도, 맥락에 넣어 주기만 한 AI보다 그 경험으로 판단을 학습한 AI가 처음 보는 상황에서 방향을 더 잘 고른다.</b> 7이 틀렸다면(맥락 활용만으로 충분하다면) 둘의 차이가 없어야 해. 이걸 가르는 가장 작은 실험이 이거야.</p>
+<div class="summary"><b class="h">주장</b>
+같은 실험 경험을 줄 때, 그 경험을 <b>맥락에 넣는 것(B)</b>보다 경험으로 <b>판단을 학습시키는 것(C)</b>이, <b>처음 보는 종류의 손잡이</b>를 바꾼 결과에 대해 "지금 방향을 계속할까, 바꿀까"를 더 잘 정한다.</div>
+<h3>11-1. 사슬의 각 고리가 설계의 어디에 들어가나</h3>
+<table>
+<tr><th style="width:26%">사슬</th><th>설계에서</th></tr>
+<tr><td>3 증거로 방향 고치기</td><td>과제 = 노이즈 섞인 짧은 결과를 보고 "<b>X 계속 / Y로 전환</b>" + 확신</td></tr>
+<tr><td>7 경험 → 판단</td><td>B(경험을 맥락에) vs C(같은 경험으로 LoRA 학습). 다른 건 경험을 쓰는 방식 하나뿐</td></tr>
+<tr><td>7 "일반화되게"</td><td>손잡이 <b>종류 하나를 통째로 빼고</b> 학습, 빠진 종류로 평가(6접힘)</td></tr>
+<tr><td>7′ 노이즈와 진단력</td><td>짧은 결과는 시드를 뽑아 <b>노이즈 그대로</b> 보여 줌. 짧은 결과와 긴 결과가 어긋나는 "헷갈리는 과제"에서 판단의 질이 갈림</td></tr>
+<tr><td>10 현실 근거</td><td>정답 = 긴 예산에서 실제로 잰 손실의 <b>다중 시드 평균</b>. 자기 생성 라벨·사람 판정 없음</td></tr>
+<tr><td>0-3 1순위 원칙</td><td>프롬프트에 판단 절차·문턱·원리 없음, 손잡이 성질 설명 없음(설정 값만)</td></tr>
+</table>
+<h3>11-2. 세계와 과제</h3>
+<ul>
+<li>세계: 작은 문자 GPT의 설정 표. 손잡이 6종(폭 / 깊이 / 학습률 / 학습률 일정 / 배치 / 규제) × 변형 ~6개 = 설정 ~37개. 짧은 예산 P, 긴 예산 T ≥ 4P(고정 스텝), 시드 6~8 → 실행 ~450~600회.</li>
+<li>과제 한 건: 지금 방향 X와 다른 방향 Y의 짧은 결과 2~3개 → "계속/전환" + 확신 p. 정답 = T에서 시드 평균 손실이 낮은 쪽.</li>
+</ul>
+<table>
+<tr><th style="width:18%">예 (파일럿 숫자)</th><th>짧은 결과</th><th>긴 예산 정답</th><th>뜻</th></tr>
+<tr><td>쉬운 과제</td><td>base 3.19 vs LR 2배 3.06 → 전환</td><td>2.666 vs 2.585 → 전환</td><td>짧은 결과만 믿어도 맞음</td></tr>
+<tr><td>헷갈리는 과제</td><td>폭 128 2.636 vs LR 2배 2.577 → 전환</td><td>2.269 vs 2.309 → <b>계속</b></td><td>짧은 결과가 정답과 어긋남 → 판단이 필요한 곳</td></tr>
+</table>
+<p class="small">헷갈리는 쪽 숫자는 고정 시간 파일럿에서 가져온 모양 예시. 실제 비율은 세계 표를 만든 뒤 잰다.</p>
+<h3>11-3. 비교 대상</h3>
+<table>
+<tr><th style="width:24%">조건</th><th>내용</th><th style="width:34%">무엇을 가르나</th></tr>
+<tr><td>A</td><td>경험 없음 (같은 모델 그대로)</td><td>경험 자체의 효과</td></tr>
+<tr><td>B</td><td>나머지 종류의 과제 + 실제 정답을 맥락에</td><td>"저장·활용"</td></tr>
+<tr><td>C</td><td>같은 사례로 LoRA 학습 (접힘마다)</td><td>"판단으로 학습"</td></tr>
+<tr><td>기준선 ① 변화 없음</td><td>항상 계속</td><td>"계속"으로만 쏠려도 이기나</td></tr>
+<tr><td>기준선 ② 짧은 결과 평균</td><td>짧은 결과가 낮은 쪽</td><td>LLM 없이 통계로 되나(천장 효과)</td></tr>
+<tr><td>참고: Claude B</td><td>큰 모델에 B와 같은 맥락</td><td>작은 모델의 맥락 학습이 약해서 C가 이긴 건 아닌가</td></tr>
+</table>
+<p>모델: Qwen 계열 1.5B(기본)~3B, 세 조건 모두 같은 모델.</p>
+<h3>11-4. 판정 기준 (실행 전에 고정)</h3>
+<p>주 지표: 빠진 종류 과제의 정확도(6접힘 합산), 설정 쌍 단위 부트스트랩 95% CI.</p>
+<table>
+<tr><th style="width:16%">판정</th><th>조건</th></tr>
+<tr><td><span class="tag t-ok">지지</span></td><td>C − B ≥ 5%p, CI &gt; 0, 그리고 C가 기준선 ①·② 모두를 CI &gt; 0으로 이김</td></tr>
+<tr><td><span class="tag t-no">반박</span></td><td>C − B의 CI가 0을 포함하고 |차이| &lt; 2%p, 또는 C가 기준선 ②를 못 이김</td></tr>
+<tr><td><span class="tag t-hyp">약한 효과</span></td><td>그 사이</td></tr>
+</table>
+<p>함께 보고: 확신 보정(브라이어 점수), 모드 붕괴 점검(C의 "계속" 비율, 바꾸는 게 맞았던 과제의 적중률), 헷갈리는 과제 비율과 그 부분집합 정확도, Claude B와의 비교. 사전 예측: C &gt; B ~75%(학습 범위 안), 판정 통과 ~50~60%.</p>
+
+<h2>12. 결과가 사슬에 뜻하는 것</h2>
+<table>
+<tr><th style="width:18%">결과</th><th>사슬에 대한 뜻</th><th style="width:30%">다음</th></tr>
+<tr><td><span class="tag t-ok">지지</span></td><td>고리 7의 가장 작은 판: "경험을 맥락에 두는 것과 판단으로 학습하는 것은 다르고, 학습이 처음 보는 종류로 전이된다"가 이 세계·이 모델에서 성립. 7′(노이즈 속 판단은 학습 가능)도 함께 뒷받침</td><td>크기 곡선(충실도 여러 단계), 재생 루프(고른 것만 결과 공개 → 재학습), Level 3→4 전이</td></tr>
+<tr><td><span class="tag t-no">반박</span></td><td>적어도 이 형태로는 학습이 맥락보다 낫지 않음 → 7의 "학습이 빠진 고리" 해석이 약해짐. 기준선 ②에 지면 이 세계의 판단은 단순 통계로 충분했다는 뜻(천장)</td><td>헷갈리는 과제 비율·부분집합으로 원인 구분, 다른 바닥 후보(인출, 아이디어 생성) 재검토</td></tr>
+<tr><td><span class="tag t-hyp">약한 효과</span></td><td>방향은 맞을 수 있으나 결론 불가</td><td>시드·과제 수를 늘린 재실행 여부를 사람과 결정</td></tr>
+</table>
+<p>어느 쪽이 나와도 범위는 "작은 모델 · 이 세계 · 고리 하나"로 한정해서 말해. 이긴다고 루프가 도는 건 아니고, 루프의 첫 고리 하나가 성립하는지를 본 거야.</p>
+
+<div class="summary"><b class="h">여기까지 한 줄로</b>
+루프가 돌려면 큰 도약이 필요하고, 도약은 개방형 연구에서 온다(Gundlach) → AI의 개방형 연구는 걸음이 아니라 증거로 방향을 고치는 데서 막힌다(Kirgis) → 사람은 해내지만 그건 절차가 아니라 피드백 있는 경험으로 배운 판단이다(Klein·Lakatos·Kahneman & Klein) → 틀(하네스)은 그 판단을 주지 못한다(1.5% vs 41.4%) → 그래서 바닥은 "AI는 경험을 저장해도 새 상황의 판단으로 바꾸지 못한다"이다(빨라지지만 나아지지 않음) → 이론상 이상 결과가 운인지는 재현으로 빨리 알 수 있어 그 판단은 배울 수 있다 → 단, 방법을 가르치지 말고 현실 결과로 배우게 해야 한다(쓴 교훈) → 그래서 같은 경험을 맥락에 넣은 B와 학습한 C를, 처음 보는 손잡이 종류의 계속/전환 판단으로 비교한다.</div>
+
+<h2>약한 고리 목록</h2>
+<p>이 논리에서 근거가 얇거나 아직 열린 곳이야. 발표에서 이 부분은 단정하지 않고 말해.</p>
+<table>
+<tr><th style="width:20%">고리</th><th>약한 점</th></tr>
+<tr><td>2</td><td>개방형 연구가 큰 도약의 유일한 원인인지는 미입증. 계산 확장도 큰 몫</td></tr>
+<tr><td>3</td><td>Kirgis는 사례 2개. "부정적 리뷰 뒤 단서만 붙임" 등은 사례 수준</td></tr>
+<tr><td>5</td><td>부품별 근거는 서로 다른 분야, 묶은 건 우리 종합. Klein 12%는 소방 현장(시간 압박), Lakatos·Klein은 2차 자료 위주</td></tr>
+<tr><td>6</td><td>41.4% vs 1.5%는 그 연구 설계 안의 설명 분산. "27배 중요"로 읽으면 과장</td></tr>
+<tr><td>7</td><td>현상 근거(2611.05108, 2606.05661)는 주로 초록 기준. 원인 연결은 가설 — 바로 이걸 실험이 시험</td></tr>
+<tr><td>7′</td><td>T1~T3은 확률론 유도라 단단하지만, "감의 상당 부분이 재현으로 배워진다"는 추론</td></tr>
+<tr><td>8</td><td>QuantiPhy 단일 사례(대화 속 경험 보고)</td></tr>
+<tr><td>9</td><td>적은 경험 학습은 채점 분명한 영역의 결과. 노이즈 있는 연구 판단으로의 확장은 미정</td></tr>
+<tr><td>실험</td><td>작은 모델·장난감 세계·고리 하나. 천장 효과, 작은 모델의 약한 맥락 학습, 모드 붕괴를 각각 점검 장치로 막지만 완전히 없앨 수는 없음</td></tr>
+</table>
+<p class="small">출처는 상세 정리본(RSI_상세정리.pdf)의 부록 참고문헌과 같다.</p>
+</body>
+</html>

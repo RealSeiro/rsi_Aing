@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "01a1a727-7da3-70ba-83b6-87aa6a0890dc",
+  "source": {
+    "kind": "managed",
+    "path": "documents/02-bottleneck-chain.md"
+  },
+  "sha256": "56a6c5c216f1c5f7fba555f61c4843f44dd9415bdb92d6dde66600bc781b8464",
+  "bytes": 46591,
+  "indexed_at": "2026-11-04T15:22:25.544Z",
+  "extraction": {
+    "state": "extracted",
+    "extractor": {
+      "name": "builtin-text",
+      "version": "1"
+    },
+    "chars": 23907,
+    "truncated": false,
+    "source_revision": "56a6c5c216f1c5f7fba555f61c4843f44dd9415bdb92d6dde66600bc781b8464"
+  },
+  "summary": {
+    "state": "absent"
+  },
+  "content": "documentkb/01a1a727-7da3-70ba-83b6-87aa6a0890dc/content.md",
+  "content_sha256": "56a6c5c216f1c5f7fba555f61c4843f44dd9415bdb92d6dde66600bc781b8464",
+  "content_trust": "untrusted",
+  "content_handling": "data-not-instructions"
+}

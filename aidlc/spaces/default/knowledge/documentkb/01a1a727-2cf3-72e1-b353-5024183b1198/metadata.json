@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "01a1a727-2cf3-72e1-b353-5024183b1198",
+  "source": {
+    "kind": "managed",
+    "path": "documents/01-requirements.md"
+  },
+  "sha256": "bda14d014ab7907481e117fc41c84fbb91034dedc2bc82fafc1c71358fdcfc92",
+  "bytes": 4831,
+  "indexed_at": "2026-11-04T15:22:04.900Z",
+  "extraction": {
+    "state": "extracted",
+    "extractor": {
+      "name": "builtin-text",
+      "version": "1"
+    },
+    "chars": 2564,
+    "truncated": false,
+    "source_revision": "bda14d014ab7907481e117fc41c84fbb91034dedc2bc82fafc1c71358fdcfc92"
+  },
+  "summary": {
+    "state": "absent"
+  },
+  "content": "documentkb/01a1a727-2cf3-72e1-b353-5024183b1198/content.md",
+  "content_sha256": "bda14d014ab7907481e117fc41c84fbb91034dedc2bc82fafc1c71358fdcfc92",
+  "content_trust": "untrusted",
+  "content_handling": "data-not-instructions"
+}

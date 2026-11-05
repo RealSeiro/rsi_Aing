@@ -556,3 +556,26 @@
     예전 자체 반복 절차(iterate.md, loop 스크립트, STATUS 줄)는 보관용, `.claude/` 생성 파일 수정 금지. 연구 원칙·1순위 원칙·금지 사항은 유지.
     바뀐 규칙: "git commit 하지 말 것(루프가 커밋)" → "커밋·push는 사람 요청 시에만, `aidlc/`·`.aidlc-version`은 커밋 대상". 이전 판은 세션 scratchpad `rsi-pre-aidlc-backup/CLAUDE.md`.
   - `/aidlc --doctor`: 0 problems, 1 warning(sound-haptic 이전 경로 pin — 무관).
+
+## ITER-10 | 2026-11-05 | 정리 PDF 2종 + 선행 연구 실험 방식 검토 + 측정 방법 보강 (사람 요청)
+- 산출물: `reports/RSI_상세정리.pdf`(대화·과정 전체, 23쪽), `reports/RSI_논리사슬.pdf`(확정 논리만, 10쪽). HTML 원본 같은 폴더.
+- 정정(이전 항목 수정 금지라 여기 적음): ITER-8 날짜 "2026-11-??"는 2026-11-04. CL-Bench(2606.05661)의 "NeurIPS 2026"은 확인 안 됨 — 학회 미확인으로 취급.
+- 사람 생각: 경험→판단 학습 + 하네스 RSI + 에이전트를 합쳐 결과가 나아지는지 보고 싶다, 관련 논문이 있나. → 최상위 학회부터 내려가며 검색(학회 페이지·초록 기준, 본문 표 미확인).
+  - 1등급: Wen et al. NeurIPS 2025(연구 결과 예측, 기반 모델 컷오프 이후 논문으로 시험, 미세조정+검색 77% vs 같은 검색의 최신 모델 무작위 수준), Si et al. ICML 2026(실행 보상 RL → 모드 붕괴), Retroformer ICLR 2024(고정 행동 모델 + 회고 모델을 보상으로 학습 = 하네스+가중치 결합 선례), AWM ICML 2025(분포 거리 단계별 평가), ReasoningBank ICLR 2026(실패에서도 기억), DGM ICLR 2026(자기 수정 절제), Many-shot ICL NeurIPS 2024(맥락 학습이 지도 미세조정과 비슷, 순서 민감).
+  - 2등급: Mosbach et al. Findings ACL 2023(같은 모델·같은 예시 수로 공정 비교, 분산 큼), Ovadia et al. EMNLP 2024(사실 지식은 RAG가 미세조정을 이김 — C가 질 수 있다는 반대 근거).
+  - 3등급(학회 미확인): 2603.18272(검색+LoRA 결합이 처음 보는 과제에서 최고), CL-Bench(이득 지표), SIA 2605.27276, Continual AutoResearch(심사 전).
+  - 빈칸: 이 조합을 "연구 판단"에 실제 측정 결과로, 처음 보는 종류에서 시험한 연구는 못 찾음.
+- 사람 결정 "해줘": 가져올 점 7개 중 1·3·4만 반영(결과 신뢰도를 지키는 것만, 질문을 넓히는 것은 제외 — 동결 직후 범위 확장 = 토끼굴 패턴 경계).
+  - ① 공정한 B: 같은 사례 집합, 맥락 한도까지 many-shot, 안 들어가면 주 비교는 같은 부분집합 ③ 반복: C LoRA 시드 3, B 예시 순서 3, CI에 반복 포함 ④ 이득 지표(조건 − A) 보조.
+  - 판정 문턱(C−B ≥ 5%p 등)은 변경 없음. 갱신: `inception/01-requirements.md`, `construction/plan.md`(U3·U4·U5, 구멍 4b·4c), `aidlc-state.md` 최신 보완 블록.
+  - 보류(후보): 예시 수 곡선, 가까운 시험, C+H 2×2(하네스 RSI 결합) — 동결 실험 판정 뒤 사람과 결정.
+- 예측(변경 영향): B를 many-shot으로 강하게 하면 C−B 차이는 줄어든다(기존 예측 판정 통과 ~50~60% → ~40~50%). 대신 통과하면 "B를 약하게 해서 이겼다"는 반박에 견딤.
+
+## ITER-11 | 2026-11-05 | 공식 AI-DLC 연결 작업 (사람 요청: "aidlc 알아서 다 넣어줘, sound-haptic 참고", "승인·질문 단계 전까지 다 해놔")
+- 프로젝트 규칙 `aidlc/spaces/default/memory/project.md` 채움(sound-haptic 방식, "사용자 요청/확정(날짜)" 표기): Way of Working(기록 분리·정직성·1순위 원칙·커밋 규칙·CPU 제한), Testing Posture(노이즈와 함께 비교, 판정 기준 사전 고정, 검사 명령), Tech Stack, Decided(동결 실험·ITER-10 보강·마감). "공식 단계 승인 기록이 아님"을 명시.
+- 검사 도구: `scripts/check.py`(필수 파일, 문서 링크, 동결 판정 문구, audit 추가 전용, `prompts/`의 1순위 원칙 위반 문구, `.env` 비추적) + `tests/test_check.py`(unittest 9개). 실제: 9개 통과, 저장소 검사 문제 0개. pytest는 미설치라 unittest 사용.
+- 문서 지식: 01-requirements, 02-bottleneck-chain, 03-related-work, plan을 AI-DLC 문서 목록에 등록(사본, 원본 우선). 공유 지식 메모 `aidlc/spaces/default/knowledge/aidlc-shared/rsi-research-context.md`.
+- 공식 작업 시작: 사람이 "이 작업에 맞게 계획 짜기" 선택 → 계획안(custom, classic 기반, 실행 12단계·승인 9번, 배포·운영 전부 제외) 준비. **사람 승인 대기**에서 멈춤. 승인 전이라 공식 기록(intent)은 아직 없음.
+- 예측: 승인 후 첫 공식 단계(intent-capture)는 기존 연구 기록을 입력으로 쓰므로 질문이 적을 것(1~3개). 가장 시간이 드는 건 practices-discovery와 requirements-analysis의 승인.
+- (ITER-11 이어서, 같은 밤) 사람이 계획안을 승인함. AI-DLC가 `aidlc-docs/aidlc-state.md`를 옛 AI-DLC 기록으로 보고 `aidlc-docs/` 전체를 공식 작업 폴더로 옮기려 해서, 사람 선택("파일 이름만 바꾸기")대로 `aidlc-docs/research-state.md`로 이름만 바꾸고 CLAUDE.md·README·check.py 경로를 고침. 공식 작업 기록 `aidlc/spaces/default/intents/261104-judgment-learning/` 생성(9단계). 첫 단계 의도 정리의 질문 7개 파일을 만들고 답 방식 질문에서 멈춤(답은 비어 있음). 위의 "intent는 아직 없음"은 이 시점 이후로는 틀림.
+- 아침용 PDF 4개(`reports/morning/`): 1 최신 동향 11쪽, 2 읽을 논문 3편 11쪽(Wen NeurIPS 2025, Si ICML 2026, Retroformer ICLR 2024 — 학회 공식 페이지 확인), 3 AI-DLC 작업 정리 4쪽, 4 우리 방향 깊은 설명 16쪽. 1번의 다수 문헌은 초록·2차 자료 기준.

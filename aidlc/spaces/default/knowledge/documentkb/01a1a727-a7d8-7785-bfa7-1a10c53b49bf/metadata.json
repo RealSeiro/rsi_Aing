@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "01a1a727-a7d8-7785-bfa7-1a10c53b49bf",
+  "source": {
+    "kind": "managed",
+    "path": "documents/plan.md"
+  },
+  "sha256": "f8dbf2cf4120d85c59deafa99dc46e46b31e35ab95fceb81a5e48070b91d6a5b",
+  "bytes": 5615,
+  "indexed_at": "2026-11-04T15:22:36.359Z",
+  "extraction": {
+    "state": "extracted",
+    "extractor": {
+      "name": "builtin-text",
+      "version": "1"
+    },
+    "chars": 3098,
+    "truncated": false,
+    "source_revision": "f8dbf2cf4120d85c59deafa99dc46e46b31e35ab95fceb81a5e48070b91d6a5b"
+  },
+  "summary": {
+    "state": "absent"
+  },
+  "content": "documentkb/01a1a727-a7d8-7785-bfa7-1a10c53b49bf/content.md",
+  "content_sha256": "f8dbf2cf4120d85c59deafa99dc46e46b31e35ab95fceb81a5e48070b91d6a5b",
+  "content_trust": "untrusted",
+  "content_handling": "data-not-instructions"
+}

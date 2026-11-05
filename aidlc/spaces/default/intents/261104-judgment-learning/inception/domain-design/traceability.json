@@ -1,0 +1,169 @@
+{
+  "stage": "domain-design",
+  "upstream_ids": [
+    "FR1.1",
+    "FR1.2",
+    "FR1.3",
+    "FR1.4",
+    "FR1.5",
+    "FR2.1.1",
+    "FR2.2",
+    "FR2.3",
+    "FR3.1",
+    "FR3.2",
+    "FR3.3",
+    "FR3.4",
+    "FR4.1",
+    "FR4.2",
+    "FR4.3",
+    "FR4.4",
+    "FR4.5",
+    "FR4.6",
+    "FR5.1",
+    "FR5.2",
+    "FR5.3",
+    "FR6.1",
+    "FR6.2",
+    "FR6.3",
+    "FR6.4",
+    "FR7.1",
+    "FR8.1"
+  ],
+  "coverage": [
+    {
+      "id": "FR1.1",
+      "status": "OK",
+      "target": "WorldSpec"
+    },
+    {
+      "id": "FR1.2",
+      "status": "OK",
+      "target": "WorldRunner"
+    },
+    {
+      "id": "FR1.3",
+      "status": "OK",
+      "target": "WorldRunner"
+    },
+    {
+      "id": "FR1.4",
+      "status": "OK",
+      "target": "RunMeta"
+    },
+    {
+      "id": "FR1.5",
+      "status": "OK",
+      "target": "CeilingReport"
+    },
+    {
+      "id": "FR2.1.1",
+      "status": "OK",
+      "target": "PowerSimulator"
+    },
+    {
+      "id": "FR2.2",
+      "status": "OK",
+      "target": "PowerReport"
+    },
+    {
+      "id": "FR2.3",
+      "status": "OK",
+      "target": "RunOrchestrator"
+    },
+    {
+      "id": "FR3.1",
+      "status": "OK",
+      "target": "TaskInput"
+    },
+    {
+      "id": "FR3.2",
+      "status": "OK",
+      "target": "Split"
+    },
+    {
+      "id": "FR3.3",
+      "status": "OK",
+      "target": "SealedSeeds"
+    },
+    {
+      "id": "FR3.4",
+      "status": "OK",
+      "target": "TaskInput"
+    },
+    {
+      "id": "FR4.1",
+      "status": "OK",
+      "target": "PromptTemplate"
+    },
+    {
+      "id": "FR4.2",
+      "status": "OK",
+      "target": "CaseList"
+    },
+    {
+      "id": "FR4.3",
+      "status": "OK",
+      "target": "Predictor"
+    },
+    {
+      "id": "FR4.4",
+      "status": "OK",
+      "target": "Predictor"
+    },
+    {
+      "id": "FR4.5",
+      "status": "OK",
+      "target": "Evaluator"
+    },
+    {
+      "id": "FR4.6",
+      "status": "OK",
+      "target": "CaseList"
+    },
+    {
+      "id": "FR5.1",
+      "status": "OK",
+      "target": "JudgeTrainer"
+    },
+    {
+      "id": "FR5.2",
+      "status": "OK",
+      "target": "Adapter"
+    },
+    {
+      "id": "FR5.3",
+      "status": "OK",
+      "target": "JudgeTrainer"
+    },
+    {
+      "id": "FR6.1",
+      "status": "OK",
+      "target": "Evaluator"
+    },
+    {
+      "id": "FR6.2",
+      "status": "OK",
+      "target": "Verdict"
+    },
+    {
+      "id": "FR6.3",
+      "status": "OK",
+      "target": "MetricReport"
+    },
+    {
+      "id": "FR6.4",
+      "status": "OK",
+      "target": "Evaluator"
+    },
+    {
+      "id": "FR7.1",
+      "status": "OK",
+      "target": "RunOrchestrator"
+    },
+    {
+      "id": "FR8.1",
+      "status": "OK",
+      "target": "ReleaseChecker"
+    }
+  ]
+}
