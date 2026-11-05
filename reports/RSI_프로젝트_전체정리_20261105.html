@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>RSI 프로젝트 전체 정리 (2026-11-05)</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  :root { --ink:#1d2433; --sub:#5b6577; --line:#d7dce5; --soft:#f4f6fa; --accent:#2f5bd3; --warn:#b4471f; --ok:#1f7a4d; }
+  * { box-sizing: border-box; }
+  body { font-family: "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif; color: var(--ink); font-size: 10.4pt; line-height: 1.62; margin: 0; }
+  h1 { font-size: 21pt; margin: 0 0 4px; letter-spacing: -0.5px; }
+  h2 { font-size: 14.5pt; margin: 0 0 8px; padding-bottom: 5px; border-bottom: 2px solid var(--ink); }
+  h3 { font-size: 11.5pt; margin: 16px 0 6px; color: var(--accent); }
+  p { margin: 5px 0 8px; }
+  .sub { color: var(--sub); }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 9.6pt; }
+  th, td { border: 1px solid var(--line); padding: 5px 7px; vertical-align: top; text-align: left; }
+  th { background: var(--soft); font-weight: 700; }
+  .box { border: 1px solid var(--line); background: var(--soft); border-radius: 6px; padding: 9px 12px; margin: 8px 0 10px; }
+  .key { border-left: 4px solid var(--accent); background: #eef3ff; padding: 8px 12px; margin: 8px 0 10px; }
+  .warn { border-left: 4px solid var(--warn); background: #fdf1ec; padding: 8px 12px; margin: 8px 0 10px; }
+  .good { border-left: 4px solid var(--ok); background: #ecf7f1; padding: 8px 12px; margin: 8px 0 10px; }
+  .toc { columns: 2; column-gap: 24px; font-size: 10.4pt; }
+  .toc div { break-inside: avoid; margin: 2px 0; }
+  .chain { display: flex; flex-direction: column; gap: 4px; margin: 6px 0; }
+  .chain div { border: 1px solid var(--line); border-radius: 5px; padding: 5px 9px; background: #fff; }
+  .chain .core { border: 2px solid var(--accent); background: #eef3ff; font-weight: 700; }
+  .arrow { text-align: center; color: var(--sub); line-height: 1; margin: -2px 0; }
+  .flow { display: flex; align-items: stretch; gap: 6px; margin: 8px 0; }
+  .flow > div { flex: 1; border: 1px solid var(--line); border-radius: 6px; padding: 7px 8px; background: var(--soft); font-size: 9.2pt; }
+  .flow > div b { display: block; font-size: 9.8pt; margin-bottom: 2px; }
+  .flow .sep { flex: 0 0 auto; border: none; background: none; padding: 0; align-self: center; color: var(--sub); }
+  .tag { display: inline-block; font-size: 8.4pt; padding: 1px 6px; border-radius: 9px; background: #e7ebf3; color: var(--sub); margin-right: 4px; }
+  .tag.done { background: #dff1e7; color: var(--ok); }
+  .tag.now { background: #e3eaff; color: var(--accent); }
+  .tag.todo { background: #fbe7de; color: var(--warn); }
+  code { font-family: Consolas, monospace; font-size: 9pt; background: #eef0f4; padding: 0 3px; border-radius: 3px; }
+  .small { font-size: 9pt; color: var(--sub); }
+  ul, ol { margin: 4px 0 8px 18px; padding: 0; }
+  li { margin: 2px 0; }
+  .cover { padding-top: 40mm; }
+  .cover .big { font-size: 13pt; margin-top: 10px; }
+  .num { font-weight: 700; font-family: Consolas, monospace; }
+</style>
+</head>
+<body>
+
+<!-- ============ 표지 + 목차 ============ -->
+<section class="page cover">
+  <div class="sub">아잉 시니어 프로젝트 · 2026-11-05 기준 · 연구 책임자용 정리</div>
+  <h1>연구 경험으로 판단을 배우는 AI</h1>
+  <div class="big">지금까지 한 모든 것, 지금 알게 된 것, 앞으로 할 것, 그리고 정해야 할 것</div>
+  <p class="sub" style="margin-top:14px">이 문서는 연구 책임자가 읽고 <b>방향·방법·구현</b>을 정하기 위한 것이다. 근거 파일 경로를 함께 적었다. 숫자는 모두 실제 실행 결과 파일에서 직접 읽은 값이다. 결정 하나하나의 기록은 별도 PDF <code>RSI_결정기록_20261105.pdf</code>에 있다.</p>
+
+  <div class="key" style="margin-top:22px">
+    <b>한 줄 요약</b><br>
+    질문은 그대로 유효하다. 오늘 만든 첫 줄기(U1)가 <b>"지금 설계로는 그 질문을 잴 수 없다"</b>는 것을 숫자로 보여 줬다 — 세계에 판단할 거리가 거의 없고(헷갈리는 과제 0/48), 판단 모델은 무엇을 보든 "계속"이라고 답한다. 둘 다 11/4 설계 때 미리 적어 둔 위험이다. 지금 정할 것은 <b>세계를 어떻게 바꿀지</b>, <b>판단 모델의 답을 어떻게 읽을지</b>, <b>무엇부터 만들지</b> 세 가지다.
+  </div>
+
+  <h3>목차</h3>
+  <div class="toc">
+    <div>0. 한 장 요약</div>
+    <div>1. 왜 이 연구인가 — 근거 사슬</div>
+    <div>2. 무엇을 시험하나 — 실험 설계</div>
+    <div>3. 결과를 가짜로 만드는 구멍과 막는 법</div>
+    <div>4. 어떻게 만들고 있나 — AI-DLC와 작업 단위</div>
+    <div>5. 지금까지 한 일 — 시간순</div>
+    <div>6. U1 첫 줄기가 보여 준 것 — 숫자</div>
+    <div>7. 이 숫자가 뜻하는 것</div>
+    <div>8. 정해야 할 것 ① 세계 설계</div>
+    <div>9. 정해야 할 것 ② 판단 모델 읽는 법</div>
+    <div>10. 정해야 할 것 ③ 구현 순서·장소·기타</div>
+    <div>11. 앞으로의 일정</div>
+    <div>12. 용어 풀이</div>
+    <div>13. 파일 지도</div>
+  </div>
+</section>
+
+<!-- ============ 0. 한 장 요약 ============ -->
+<section class="page">
+  <h2>0. 한 장 요약</h2>
+
+  <h3>무엇을 하는 프로젝트인가</h3>
+  <p>AI가 더 좋은 AI를 만드는 고리가 돌려면, AI가 <b>연구 경험으로 더 나은 판단</b>을 갖게 되어야 한다. 이 프로젝트는 그 고리의 첫 단계 하나만 시험한다.</p>
+  <div class="key"><b>질문</b> — 같은 실험 경험을 <b>맥락에 넣어 줄 때(B)</b>와 그 경험으로 <b>판단을 학습시킬 때(C)</b>, 처음 보는 종류의 변화에서 "지금 방향을 계속할까, 바꿀까"를 누가 더 잘 정하나.</div>
+
+  <h3>판정 (실행 전에 고정, 바꾸려면 연구 책임자 승인)</h3>
+  <table>
+    <tr><th style="width:18%">판정</th><th>조건</th></tr>
+    <tr><td>역방향</td><td>C − B의 95% CI 상한 &lt; 0 이고 C − B ≤ −2%p → "같은 경험이면 맥락이 낫다"</td></tr>
+    <tr><td>지지</td><td>C − B ≥ 5%p, CI &gt; 0, 그리고 C가 기준선 ①(항상 계속)·②(짧은 결과 평균)를 모두 CI &gt; 0으로 이김</td></tr>
+    <tr><td>반박</td><td>C − B의 CI가 0을 포함하고 |차이| &lt; 2%p, 또는 C가 기준선 ②를 못 이김</td></tr>
+    <tr><td>약한 효과</td><td>위 어느 것도 아님</td></tr>
+  </table>
+  <p class="small">11/20까지 판정표가 숫자·CI와 함께 나오면 결과와 상관없이 성공(D14). 12/15 발표.</p>
+
+  <h3>오늘(11/5)까지의 상태</h3>
+  <div class="flow">
+    <div><b>설계 <span class="tag done">끝</span></b>근거 사슬 확정, 실험 동결, 공식 AI-DLC로 요구사항·설계·작업 단위 5개까지 승인</div>
+    <div class="sep">→</div>
+    <div><b>U1 첫 줄기 <span class="tag now">마무리 직전</span></b>세계→과제→A/B/C→판정이 GPU에서 끝까지 돈다. 측정을 믿을 수 있게 고쳤다</div>
+    <div class="sep">→</div>
+    <div><b>U2~U5 <span class="tag todo">아직</span></b>세계 표 본판, 과제 6접힘, 예측·C 학습 21개, 판정·발표</div>
+  </div>
+
+  <h3>오늘 알게 된 가장 중요한 두 가지</h3>
+  <div class="warn">
+    <b>① 세계에 판단할 거리가 거의 없다(천장 효과).</b> 본 실행에 가까운 세계(손잡이 6종·시드 8개·P 300/T 1200 스텝)에서도 평가 과제 48개 중 "짧은 결과가 틀린 쪽을 가리키는" 과제가 <b>0개</b>. 짧은 결과 평균만 보는 기준선 ②가 100%를 맞힌다. 이 상태로는 어떤 판단도 기준선 ②를 못 이기고, 판정은 의미 없는 "반박"이 된다.<br><br>
+    <b>② 판단 모델이 입력을 보지 않는다.</b> Qwen 0.5B·1.5B 모두, A·B·C 모두, 모든 과제에 "계속"이라고 답했다. 사례 78개를 맥락에 넣어도(B), 156스텝 학습해도(C) 그대로다.
+  </div>
+  <div class="good">
+    <b>그래도 방향은 흔들리지 않았다.</b> 질문 자체를 반박하는 결과가 아니라 <b>측정 도구</b>의 문제이고, 둘 다 11/4 설계 때 "결과를 무의미하게 만들 위협"으로 미리 적어 둔 것이다(audit ITER-7). 첫 줄기는 바로 이런 것을 GPU 몇 주를 쓰기 전에 잡으려고 하는 것이다.
+  </div>
+
+  <h3>정해야 할 것 (자세한 선택지는 8~10장)</h3>
+  <ol>
+    <li><b>세계 설계</b> — 짧은 결과가 틀린 방향을 가리키는 상황을 세계에 어떻게 넣을까 (P/T 비율, 다른 손잡이끼리 비교, 시간 예산…)</li>
+    <li><b>판단 모델의 답을 읽는 법</b> — 글로 생성시켜 읽을까, "continue/switch" 확률을 직접 비교할까, 모델을 키울까</li>
+    <li><b>구현 순서·장소</b> — 설계와 무관한 부분 먼저 만들기, 로컬 GPU(RTX 5070) 사용, u1 승인, 커밋 시점</li>
+  </ol>
+</section>
+
+<!-- ============ 1. 근거 사슬 ============ -->
+<section class="page">
+  <h2>1. 왜 이 연구인가 — 근거 사슬</h2>
+  <p>"AI가 더 좋은 AI를 만들지 못하는 이유는?"에서 시작해 "왜?"를 끝까지 내려간 결과다. 확정본은 <code>aidlc-docs/inception/02-bottleneck-chain.md</code> 맨 끝.</p>
+
+  <div class="chain">
+    <div><b>1. 목표</b> — n세대 AI가 연구 경험으로 더 나은 n+1세대를 만들고, 이것이 반복된다. <span class="small">(사람 목표)</span></div>
+    <div class="arrow">↓ 왜 어려운가</div>
+    <div><b>2.</b> 큰 도약에는 고정 지표 최적화가 아닌 <b>개방형 연구</b>가 필요하다. <span class="small">[확정] Gundlach 2511.21622</span></div>
+    <div class="arrow">↓</div>
+    <div><b>3.</b> 지금 에이전트는 실행·엔지니어링은 하지만 <b>증거를 보고 방향을 고치는 데서</b> 실패한다. <span class="small">[확정] Kirgis 2607.27191 — 6일 자율 연구 2건 모두 탈락</span></div>
+    <div class="arrow">↓</div>
+    <div><b>4~5.</b> 사람은 해낸다. 사람은 선택지를 동시 비교하는 일이 드물고(12% 미만), 방향이 옳았는지는 사후에야 안다 → 방향 판단은 규칙이 아니라 <b>경험에서 배운 판단</b>이다. <span class="small">Klein 1986, Lakatos</span></div>
+    <div class="arrow">↓</div>
+    <div><b>6.</b> 하네스(도구·절차)는 판단을 만들지 못한다. <span class="small">[확인됨] Ríos-García — 모델 41.4% vs 스캐폴드 1.5%</span></div>
+    <div class="arrow">↓</div>
+    <div class="core">7. 핵심 가설 — 경험을 저장·맥락으로 쓰는 것과, 새 상황에서 쓰이는 판단으로 바꾸는 것은 다르다. 지금 AI는 이 전환을 안정적으로 못 한다. <span class="small">(Continual AutoResearch 2611.05108, CL-Bench 2606.05661: 경험을 남겨 줘도 빨라질 뿐 나아지지 않음)</span></div>
+    <div class="arrow">↓ 왜 배울 수 있다고 보나</div>
+    <div><b>7′.</b> "이 이상한 결과는 운인가"는 재현으로 빨리 확인된다 → 판단의 상당 부분은 빠르고 질 좋은 피드백으로 학습 가능하다.</div>
+    <div><b>9.</b> 적은 경험으로도 정책이 크게 바뀔 수 있다. <span class="small">[확인됨] 1-shot RLVR 36→74%, Wen et al. 결과 라벨 학습 51→77%</span></div>
+    <div><b>10.</b> 단, 자기 출력으로만 배우면 붕괴한다 → <b>실제 실험 결과</b>로 피드백해야 한다. <span class="small">Shumailov 2024</span></div>
+  </div>
+
+  <h3>1순위 원칙 (연구 책임자 확정)</h3>
+  <div class="key">사람은 AI에게 연구 방법을 가르치지 않는다. 환경·현실 근거 피드백·학습 기제·검증만 만든다. 프롬프트·보상에 "짧은 결과를 믿어라/의심하라" 같은 방향 판단 단계·문턱·원리를 넣지 않는다. <span class="small">(쓴 교훈: 사람이 만든 구조가 학습을 제한하지 않게)</span></div>
+
+  <h3>이 실험이 시험하는 것과 시험하지 않는 것</h3>
+  <table>
+    <tr><th style="width:50%">시험한다</th><th>시험하지 않는다 (발표의 "다음 단계")</th></tr>
+    <tr><td>사슬 7번 하나 — 같은 경험의 "맥락 넣기 vs 판단 학습" 차이</td><td>진짜 RSI 루프(Level 3→4), 크기 곡선, 재생·세대 루프, 강화학습, 다턴 에피소드, 하네스 결합(2×2)</td></tr>
+  </table>
+</section>
+
+<!-- ============ 2. 실험 설계 ============ -->
+<section class="page">
+  <h2>2. 무엇을 시험하나 — 실험 설계</h2>
+  <p class="small">동결 문서: <code>aidlc-docs/inception/01-requirements.md</code> · 공식 요구사항: <code>aidlc/spaces/default/intents/261104-judgment-learning/inception/requirements-analysis/requirements.md</code></p>
+
+  <h3>세계 — 작은 문자 GPT의 실제 실험 결과 표</h3>
+  <p>셰익스피어 글로 아주 작은 GPT를 학습시킨다. 기준 설정 하나에서 <b>손잡이 하나만</b> 바꾼 변형들을 만든다 — 손잡이 6종: 폭, 깊이, 학습률, 학습률 일정, 배치, 규제. 각 설정을 시드 여러 개로 <b>짧은 예산 P</b>와 <b>긴 예산 T(≥4P)</b> 스텝만큼 실제로 학습해, 검증 손실(bpc)을 표로 남긴다.</p>
+
+  <h3>과제 한 건</h3>
+  <div class="box">
+    지금 방향 <b>X</b>(설정 값)와 다른 방향 <b>Y</b>(설정 값), 각각의 <b>짧은 예산 결과 2~3개</b>(노이즈 그대로)를 보여 준다.<br>
+    → 모델이 "<b>X 계속</b> / <b>Y로 전환</b>" + 확신(0~1)을 답한다.<br>
+    → <b>정답</b> = 긴 예산에서 시드 평균 손실이 더 낮은 쪽. 모델이 낸 숫자는 정답으로 쓰지 않는다.
+  </div>
+
+  <h3>세 조건 (같은 작은 오픈 모델, Qwen 1.5B 기본 ~ 3B)</h3>
+  <table>
+    <tr><th style="width:14%">조건</th><th>무엇을 주나</th><th style="width:32%">뜻</th></tr>
+    <tr><td><b>A</b></td><td>아무 경험 없이 과제만</td><td>원래 능력</td></tr>
+    <tr><td><b>B</b></td><td>다른 손잡이 종류의 과제 + 실제 정답을 맥락에 최대한(many-shot)</td><td>경험을 "저장·참고"</td></tr>
+    <tr><td><b>C</b></td><td>B와 <b>정확히 같은 사례</b>로 LoRA 학습한 모델</td><td>경험을 "판단으로 학습"</td></tr>
+    <tr><td>기준선 ①</td><td>항상 "X 계속"</td><td>아무것도 안 하기</td></tr>
+    <tr><td>기준선 ②</td><td>짧은 결과 평균이 낮은 쪽</td><td>단순 통계</td></tr>
+    <tr><td>참고</td><td>Claude(Sonnet 5.5)로 B</td><td>작은 모델의 맥락 학습 약점 분리</td></tr>
+  </table>
+
+  <h3>공정하게 재기 위한 장치</h3>
+  <ul>
+    <li><b>먼 시험(판정용)</b>: 손잡이 종류 하나를 통째로 빼고 학습 → 빠진 종류로 평가. 6종 모두 돌려 6접힘. <b>가까운 시험(보조)</b>: 종류마다 변형 하나만 빼기.</li>
+    <li><b>쌍둥이</b>: 모든 과제를 X·Y 순서를 바꿔 두 번 묻고, 답이 엇갈리면 오답. 위치 편향(항상 첫 번째 고르기)을 잡는다.</li>
+    <li><b>반복</b>: C는 LoRA 시드 3개, B는 예시 순서 3가지 → 각 3회 평균. CI에 반복 간 흔들림도 포함.</li>
+    <li><b>통계</b>: 설정 쌍 단위 부트스트랩 95% CI. 단일 실행으로 결론 내지 않는다.</li>
+    <li><b>보조 지표</b>: 이득(조건 − A), 브라이어 점수, "계속" 비율(쏠림 점검), 헷갈리는 과제 비율과 그 부분집합 정확도.</li>
+  </ul>
+
+  <h3>왜 이 설계가 "판단"을 재는가</h3>
+  <p>판단 = 해 보기 전에 결과를 맞히고, 작은 결과를 바르게 읽는 <b>싼 확인 장치</b>. 짧은 결과는 노이즈가 있고 때로 긴 결과와 다른 쪽을 가리킨다. 그때 경험이 있는 모델이 더 잘 고르는가가 질문이다. <b>그래서 "짧은 결과가 틀린 쪽을 가리키는 과제"가 충분히 있어야 이 실험이 의미를 가진다</b> — 오늘의 핵심 문제가 바로 여기다(6~8장).</p>
+</section>
+
+<!-- ============ 3. 구멍 ============ -->
+<section class="page">
+  <h2>3. 결과를 가짜로 만드는 구멍과 막는 법</h2>
+  <p class="small">원본: <code>aidlc-docs/construction/plan.md</code> "가짜 결과가 나올 구멍". 관례상 구멍마다 검사가 하나 이상 있어야 하고, 앞 4개는 코드보다 검사를 먼저 쓴다.</p>
+  <table>
+    <tr><th style="width:5%">#</th><th style="width:30%">구멍</th><th>막는 법</th><th style="width:22%">지금 상태</th></tr>
+    <tr><td>1</td><td>정답 누출(긴 결과가 입력에 섞임)</td><td>T 값 숫자·정답 칸·확신 칸 누출 검사</td><td><span class="tag done">U1 검사</span></td></tr>
+    <tr><td>2</td><td>같은 쌍이 학습·평가에 모두</td><td>손잡이 종류 단위 빼기, 평가 시드 조합 봉인</td><td><span class="tag done">U1 검사 2개</span></td></tr>
+    <tr><td>3</td><td><b>천장 효과</b>(짧은 결과가 늘 맞음)</td><td>헷갈리는 과제 비율 보고, 10% 미만이면 사람 승인으로 P/T 조정(FR1.5)</td><td><span class="tag todo">실제로 발생</span> 진단 칸으로 측정됨</td></tr>
+    <tr><td>4</td><td>작은 모델의 맥락 학습이 약해서 C가 이김</td><td>Claude B 참고, B를 맥락 한도까지</td><td><span class="tag todo">관련 현상 발생</span> 모두 "계속"</td></tr>
+    <tr><td>4b</td><td>B와 C가 다른 사례를 봄</td><td>같은 사례 ID 목록·해시</td><td><span class="tag done">U1 검사</span></td></tr>
+    <tr><td>4c</td><td>한 번의 운 좋은 학습·순서</td><td>C 시드 3, B 순서 3</td><td>U4</td></tr>
+    <tr><td>5</td><td>C가 "계속"으로만 쏠림</td><td>"계속" 비율, 전환이 맞은 과제 적중률</td><td><span class="tag todo">실제로 발생</span></td></tr>
+    <tr><td>6</td><td>결과 보고 기준을 바꿈</td><td>판정 문구 동결 + <code>check.py</code></td><td><span class="tag done">검사</span></td></tr>
+    <tr><td>7</td><td>우연한 승리</td><td>쌍 단위 부트스트랩, 6접힘 합산</td><td>U5</td></tr>
+    <tr><td>8</td><td>사람 구조 몰래 주입</td><td>프롬프트 금지어 검사, 버전 관리</td><td><span class="tag done">검사</span></td></tr>
+    <tr><td>9</td><td>결과 골라 보고</td><td>실패 실행도 지우지 않음</td><td>지키는 중</td></tr>
+    <tr><td>10</td><td>장난감 결과 과대 해석</td><td>주장을 "작은 모델·이 세계·고리 하나"로 한정</td><td>발표</td></tr>
+  </table>
+  <h3>오늘 새로 막은 구멍 2개 (U1 수정판)</h3>
+  <ul>
+    <li><b>채점 편향</b>: 처음 파서는 <code>choice:</code> 머리말이 있어야 읽었다. C만 학습으로 그 형식을 배워 A·B는 형식 오류 100% → C − B가 "판단"이 아니라 "형식 학습"을 잴 뻔했다. → 조건을 구분하지 않는 하나의 너그러운 규칙 <code>lenient-v1</code>로 바꿈.</li>
+    <li><b>지어낸 라벨</b>: C 학습 목표의 확신이 1.0 고정이었다. → 실제 긴 예산 결과의 시드 짝 중 정답 쪽이 이긴 비율 <code>measured-pairwise-v1</code>로 바꿈.</li>
+  </ul>
+</section>
+
+<!-- ============ 4. AI-DLC ============ -->
+<section class="page">
+  <h2>4. 어떻게 만들고 있나 — AI-DLC와 작업 단위</h2>
+
+  <h3>AI-DLC란</h3>
+  <p>AWS Labs의 공식 개발 절차 도구(버전 2.11.2). 단계마다 질문·검토·승인을 거치고 모든 결정을 기록한다. <b>진행 기록</b>은 <code>aidlc/</code>, <b>연구 기록</b>(예측→실제→차이)은 <code>aidlc-docs/audit.md</code>(추가만), 사람용 요약은 <code>aidlc-docs/decision-log.md</code>.</p>
+
+  <table>
+    <tr><th>단계</th><th>상태</th><th>무엇을 정했나</th></tr>
+    <tr><td>시작 3단계</td><td><span class="tag done">끝</span></td><td>작업 공간, 상태 기록</td></tr>
+    <tr><td>의도 정리 · 승인 넘김</td><td><span class="tag done">끝</span></td><td>주장 하나·실험 하나, 가까운 시험 추가, 세계 크기는 검정력 시뮬레이션으로</td></tr>
+    <tr><td>관례 정리</td><td><span class="tag done">끝</span></td><td>단위마다 브랜치, 첫 줄기 먼저, 구멍 검사 먼저, Black·Ruff, 로컬 검사(CI 없음)</td></tr>
+    <tr><td>요구사항</td><td><span class="tag done">끝</span></td><td>FR1~FR8, NFR1~NFR9, 역방향 판정, 쌍둥이, Claude B = Sonnet 5.5, 시드 8·P300/T1200 시작</td></tr>
+    <tr><td>도메인 설계</td><td><span class="tag done">끝</span></td><td>부품 10개, ADR 8개(파일로 단계 연결, 정답·봉인 파일 분리 등)</td></tr>
+    <tr><td>작업 단위</td><td><span class="tag done">끝</span></td><td>U1~U5 (아래)</td></tr>
+    <tr><td>품질 요구사항(u1)</td><td><span class="tag done">끝</span></td><td>성능·보안·신뢰성·관찰 요구사항, 수정판에서 채점·확신·진단 추가</td></tr>
+    <tr><td>코드 생성(u1)</td><td><span class="tag now">마무리 직전</span></td><td>수정판 2 완료, 검토·확인 명령·승인 남음</td></tr>
+    <tr><td>빌드·테스트</td><td>아직</td><td>—</td></tr>
+  </table>
+
+  <h3>작업 단위 5개</h3>
+  <table>
+    <tr><th style="width:9%">단위</th><th style="width:22%">이름</th><th>하는 일</th></tr>
+    <tr><td>U1</td><td>첫 줄기</td><td>모든 부품의 얇은 판을 처음부터 끝까지 한 번 돌림. 파일 형식, 구멍 검사 본체·첫 4개</td></tr>
+    <tr><td>U2</td><td>세계</td><td>검정력 시뮬레이션 → 사람 승인 세계 크기 → 세계 표 본판(이어 달리기)</td></tr>
+    <tr><td>U3</td><td>과제 생성</td><td>과제·정답·6접힘·가까운 시험·봉인·B/C 사례 목록, 천장 효과 보고</td></tr>
+    <tr><td>U4</td><td>조건 예측과 C 학습</td><td>A·B·Claude B·C 예측, LoRA 21개(먼 18 + 가까운 3)</td></tr>
+    <tr><td>U5</td><td>판정·실행·공개 점검</td><td>부트스트랩 CI, 판정표·그래프, 단계 실행기, 키·개인정보 점검</td></tr>
+  </table>
+
+  <h3>일하는 방식 (연구 책임자가 정한 것)</h3>
+  <ul>
+    <li>사람이 답하지 않은 질문·승인은 채우지 않는다. 결과를 골라 보고하지 않고 실패도 지우지 않는다.</li>
+    <li>Claude가 변경을 직접 점검하고, 연구 책임자만 정할 수 있는 것만 묻고, 나머지는 스스로 정해 <b>모두 기록</b>한다.</li>
+    <li>커밋·푸시는 요청할 때만. GitHub: <code>RealSeiro/rsi_Aing</code>(비공개, <code>origin</code> 연결됨, 아직 푸시 안 함).</li>
+  </ul>
+</section>
+
+<!-- ============ 5. 지금까지 ============ -->
+<section class="page">
+  <h2>5. 지금까지 한 일 — 시간순</h2>
+  <table>
+    <tr><th style="width:15%">때</th><th>한 일과 배운 것</th></tr>
+    <tr><td>ITER-0~1<br>11/4</td><td>처음 주제: "바깥 고리의 병목은 평가, 노이즈가 교훈을 오염" — 선행 연구가 이미 많아 버림.</td></tr>
+    <tr><td>ITER-2<br>파일럿 1</td><td>CPU에서 작은 GPT. 시드 σ ≈ 0.03 bpc. <b>고정 스텝에서 짧은(300)↔긴(1200) 순위 상관 0.976</b> — 큰 수정은 예산이 바뀌어도 순위가 유지됨. (오늘 문제의 첫 신호)</td></tr>
+    <tr><td>ITER-3<br>파일럿 2</td><td><b>고정 시간 예산</b>(20초 vs 120초)에서는 <b>최고 설정이 뒤집힘</b>: 20초 최고 = 학습률 2배, 120초 최고 = 폭 128. 깊이 4는 짧을 땐 해롭고 길 땐 약간 이로움. 짧은 결과가 속이는 경우는 존재한다. 단 시간 예산은 스텝 수가 5~9% 흔들려 노이즈를 더함 → 본 설계는 고정 스텝을 택함.</td></tr>
+    <tr><td>ITER-4~6</td><td>프록시 편향 주제 → 사람 지시로 "에이전트는 왜 개방형 연구를 못 하나"로 뿌리 질문 재설정. 사슬 고리별 문헌 검증.</td></tr>
+    <tr><td>ITER-7</td><td>1순위 원칙 확정. 큰 설계(재생 세계·RL) → "핵심 주장 하나, 실험 하나"로 축소. 사전 예측: C &gt; B 약 75%, 판정 통과 50~60%. <b>위협 기록: ① 천장 효과 ② 작은 모델 맥락 학습 약함 ③ 단순 기준선이 다 이김.</b></td></tr>
+    <tr><td>ITER-8</td><td>곡선 예측 제안 검토 → 수정 전 설계 + 싼 차용 2개(손잡이 종류 빼기 시험, 기준선·쏠림 점검)로 <b>설계 동결</b>.</td></tr>
+    <tr><td>ITER-9~11<br>11/4~5</td><td>공식 AI-DLC 설치·연결. 공정성 보강(같은 사례·many-shot·반복 3). 의도→관례→요구사항→도메인 설계→작업 단위까지 승인.</td></tr>
+    <tr><td>ITER-12<br>11/5 오전</td><td><b>U1 첫판</b>(CPU, 0.5B): 126초에 끝까지 돎. 그러나 A·B 형식 오류 100%, A는 같은 답만, C는 전부 "계속", 확신 1.0 고정, 기준선 ② 100%.</td></tr>
+    <tr><td>11/5 오후</td><td>새 컴퓨터(RTX 5070 12GB) 환경 구성. 연구 책임자 <b>Request Changes</b> → 큰 그림 재정리(<code>u1-purpose.md</code>, P1~P8) → Q1 너그러운 채점 · Q2 실측 확신 · Q3 0.5B와 1.5B 비교 · 전부 GPU.</td></tr>
+    <tr><td>ITER-13<br>11/5 저녁</td><td><b>U1 수정판 2</b>: 검사 먼저 작성(16개 중 12개가 먼저 실패하는 것 확인) → 구현 → GPU 실행 3번(아래 6장). 검사 95개 통과, 저장소 검사 문제 0개.</td></tr>
+  </table>
+</section>
+
+<!-- ============ 6. 숫자 ============ -->
+<section class="page">
+  <h2>6. U1 첫 줄기가 보여 준 것 — 숫자</h2>
+  <p class="small">출처: <code>experiments/skeleton-20261105-1611</code>, <code>skeleton-1.5b-20261105-1647</code>, <code>skeleton-large-20261105-1652</code>의 run_meta·verdict_table·predictions, 비교표 <code>skeleton-compare-20261105-1708.md</code></p>
+
+  <table>
+    <tr><th></th><th>0.5B 작은 세계</th><th>1.5B 작은 세계</th><th>1.5B 큰 세계 (나)</th></tr>
+    <tr><td>세계</td><td colspan="2">손잡이 2종, 설정 5, 시드 4, P 75/T 300</td><td>손잡이 6종, 설정 12, 시드 8, P 300/T 1200</td></tr>
+    <tr><td>과제(학습/평가)</td><td colspan="2">24 / 12</td><td>520 / 48</td></tr>
+    <tr><td>B 맥락 사례 / C 학습</td><td>9개 / 30스텝</td><td>9개 / 30스텝</td><td>78개(16,199토큰) / 156스텝</td></tr>
+    <tr><td>걸린 시간 · VRAM</td><td>57초 · 1.7GB</td><td>69초 · 4.1GB</td><td>942초(15분 한도 초과) · 4.5GB</td></tr>
+    <tr><td>형식 오류 A/B/C</td><td>0/0/0</td><td>0/0/0</td><td>0/0/0</td></tr>
+    <tr><td>"계속" 비율 A/B/C</td><td>100/100/100%</td><td>100/100/100%</td><td>100/100/100%</td></tr>
+    <tr><td>정확도 A/B/C</td><td>0/0/0%</td><td>0/0/0%</td><td>0/0/0%</td></tr>
+    <tr><td>기준선 ① / ②</td><td>50 / <b>100%</b></td><td>50 / <b>100%</b></td><td>50 / <b>100%</b></td></tr>
+    <tr><td>헷갈리는 평가 과제</td><td>0/12</td><td>0/12</td><td><b>0/48</b></td></tr>
+    <tr><td>실측 확신 라벨</td><td>전부 1.0</td><td>전부 1.0</td><td>1.0: 360, 0.94: 40, 0.81: 80, 0.53: 40</td></tr>
+  </table>
+  <p class="small">정확도가 0%인 이유: 쌍둥이 두 과제에 모두 "계속"이라고 하면 서로 다른 설정을 고른 것이 되어 오답. 쌍둥이 규칙이 "항상 같은 답"을 정확히 잡아낸 것이다.</p>
+
+  <h3>실제 답 (조건마다 모든 과제가 같은 답)</h3>
+  <table>
+    <tr><th></th><th>0.5B</th><th>1.5B</th></tr>
+    <tr><td>A</td><td><code>continue / confidence: 0.9</code></td><td><code>choice: continue / confidence: 0.9</code></td></tr>
+    <tr><td>B</td><td><code>continue</code> (확신 없음)</td><td><code>choice: continue / confidence: 0.9</code><br><span class="small">큰 세계: 1.0 또는 0.9375 — 맥락 사례의 확신 값을 따라 씀</span></td></tr>
+    <tr><td>C</td><td><code>choice: continue / confidence: 1.0</code></td><td>같음</td></tr>
+  </table>
+
+  <h3>큰 세계의 실제 손실 (bpc, 시드 8개 평균)</h3>
+  <table>
+    <tr><th>설정</th><th>P(300)</th><th>T(1200)</th><th>설정</th><th>P(300)</th><th>T(1200)</th></tr>
+    <tr><td>width96</td><td>3.031</td><td>2.537</td><td>wd0.01</td><td>3.178</td><td>2.661</td></tr>
+    <tr><td>lr_x2</td><td>3.036</td><td>2.582</td><td>wd0.1</td><td>3.188</td><td>2.676</td></tr>
+    <tr><td>batch64</td><td>3.067</td><td>2.556</td><td>depth1</td><td>3.252</td><td>2.764</td></tr>
+    <tr><td>depth3</td><td>3.168</td><td>2.624</td><td>batch16</td><td>3.324</td><td>2.807</td></tr>
+    <tr><td>base</td><td>3.177</td><td>2.660</td><td>width48</td><td>3.359</td><td>2.820</td></tr>
+    <tr><td></td><td></td><td></td><td>lr_half · cosine</td><td>3.392 · 3.457</td><td>2.827 · 2.811</td></tr>
+  </table>
+  <p class="small">시드 간 σ: P 평균 0.013, T 평균 0.018 bpc. 세계 표 만들기 809초 중 GPU 사용률 약 20% — 작은 모델이라 한 번에 하나씩은 GPU를 거의 못 씀.</p>
+</section>
+
+<!-- ============ 7. 뜻 ============ -->
+<section class="page">
+  <h2>7. 이 숫자가 뜻하는 것</h2>
+
+  <h3>잘 된 것 — U1은 제 역할을 했다</h3>
+  <div class="good">
+    <ul>
+      <li>세계 → 과제 → 구멍 검사 → A·B·C(실제 모델, 실제 LoRA) → 판정표가 GPU에서 끝까지 돈다. 같은 시드면 세계가 똑같이 다시 나온다(측정값 해시 일치, CPU와 차이 0.00000035 bpc).</li>
+      <li>A·B·C가 같은 채점 규칙으로 읽힌다(형식 오류 0). 확신 라벨이 실측값이다(1.0 아닌 값도 나옴). 진단 칸이 "입력과 무관한 답"과 "천장 효과"를 숫자로 드러낸다.</li>
+      <li>그래서 <b>"이대로 본 실행하면 빈 결과가 나온다"를 GPU 몇 시간 쓰기 전에 알게 됐다.</b></li>
+    </ul>
+  </div>
+
+  <h3>문제 ① — 세계에 판단할 거리가 없다</h3>
+  <p>큰 세계 표로 "짧은 결과 평균이 긴 결과의 정답과 다른 쪽을 가리키는 비율"을 직접 계산했다(새 실행 없이, 오늘 저녁):</p>
+  <table>
+    <tr><th>비교 방식</th><th>시드 1개</th><th>시드 2개(과제 기준)</th><th>시드 8개</th></tr>
+    <tr><td>같은 손잡이 안(지금 과제 정의)</td><td>1.6% (2/128)</td><td><b>1.1% (5/448)</b></td><td>0% (0/16)</td></tr>
+    <tr><td>서로 다른 손잡이끼리</td><td>7.8% (31/400)</td><td><b>6.9% (97/1400)</b></td><td>6.0% (3/50)</td></tr>
+  </table>
+  <p>설정 66쌍 중 평균 순위가 짧은↔긴 예산에서 뒤집히는 쌍은 <b>3개뿐</b>: batch64–lr_x2, cosine–lr_half, cosine–width48. 학습률·학습률 일정·배치처럼 <b>"얼마나 오래 학습하느냐"와 얽힌 손잡이</b>끼리만 뒤집힌다. 파일럿 2에서 시간 예산이 뒤집힘을 만든 것과 같은 원리다.</p>
+  <div class="warn">결론: 지금 정의(같은 손잡이 쌍, T = 4P 고정 스텝)로는 헷갈리는 과제가 약 1%. FR1.5 문턱(10%)에 한참 못 미친다. 이대로면 기준선 ②가 거의 100%가 되어, 판정 규칙상 C가 무엇을 해도 "반박"이다.</div>
+
+  <h3>문제 ② — 판단 모델이 입력을 보지 않는다</h3>
+  <p>정답이 "짧은 결과가 낮은 쪽 고르기"로 100% 풀리는 <b>쉬운 과제</b>에서도 1.5B는 무조건 "계속"이다. 가능한 원인:</p>
+  <ul>
+    <li><b>읽는 방식</b>: 답을 글로 생성시키면 작은 모델은 질문의 기본값("지금 방향 계속")으로 쏠리기 쉽다. 숫자를 비교했는지와 무관하게 첫 토큰이 정해진다.</li>
+    <li><b>과제 표현</b>: 설정 11개 값 전부와 소수 4자리 손실을 나열 — 작은 모델이 차이를 찾기 어렵다.</li>
+    <li><b>C 학습량</b>: 156스텝, 결정 토큰은 목표 문장의 일부일 뿐이라 손실 대부분이 형식 토큰에서 나온다.</li>
+  </ul>
+  <p>단 이것은 원래 설계가 대비한 상황이다(구멍 4: 작은 모델의 맥락 학습이 약함 → Claude B 참고). 진짜 질문은 <b>"경험이 충분하면 C는 '항상 계속'을 벗어나 숫자를 읽게 되고, B는 못 벗어나는가"</b>이고, 그걸 보려면 먼저 문제 ①(판단할 거리)이 풀려야 한다.</p>
+</section>
+
+<!-- ============ 8. 결정 ① ============ -->
+<section class="page">
+  <h2>8. 정해야 할 것 ① 세계 설계 — 판단할 거리 만들기</h2>
+  <p>원칙: 판정 문턱·연구 질문은 그대로. "짧은 결과가 틀린 쪽을 가리키는 상황"이 <b>진짜 원인(학습 기간과 얽힌 효과)</b>으로 생기게 해야 한다. 단순히 노이즈를 키우면 "판단"이 아니라 "운 맞히기"가 된다.</p>
+
+  <table>
+    <tr><th style="width:20%">선택지</th><th>무엇이 바뀌나</th><th style="width:24%">얻는 것</th><th style="width:24%">잃는 것·위험</th></tr>
+    <tr><td><b>A. T/P 비율 키우기</b><br><span class="small">예: P 100 / T 1600(16배)</span></td><td>짧은 예산을 줄이고 긴 예산을 늘림. 고정 스텝 유지</td><td>학습률·일정·폭처럼 "오래 하면 역전"하는 효과가 드러남(파일럿 2 원리). 동결 설계(T ≥ 4P)와 맞음</td><td>T가 길어져 세계 표 시간 증가. 비율이 실제로 올라가는지 먼저 재야 함</td></tr>
+    <tr><td><b>B. 다른 손잡이끼리도 과제로</b></td><td>"폭을 바꿀까, 학습률을 바꿀까"처럼 서로 다른 방향 비교 허용</td><td>지금 데이터로도 6.9% → A와 합치면 더 오를 가능성. 실제 연구 판단과 더 닮음</td><td>먼 시험(종류 빼기) 분할 규칙을 다시 정의해야 함(빠진 종류가 한쪽에 낀 쌍은 평가로)</td></tr>
+    <tr><td><b>C. 고정 시간 예산</b><br><span class="small">파일럿 2 방식</span></td><td>예산을 스텝 대신 시간으로</td><td>뒤집힘이 가장 확실히 생김</td><td>스텝 수가 시드마다 5~9% 흔들려 노이즈 추가. ITER-3에서 일부러 피한 선택. GPU 동시 실행과 충돌</td></tr>
+    <tr><td><b>D. 변형을 기준에 더 가깝게</b></td><td>효과를 작게 해서 순위를 노이즈로 흔듦</td><td>헷갈리는 비율이 쉽게 오름</td><td>"정답"이 사실상 운이 되어 판단이 아니라 노이즈 맞히기. <b>비추천</b></td></tr>
+    <tr><td><b>E. 그대로 가기</b></td><td>없음</td><td>일정 여유</td><td>판정이 거의 확실히 의미 없는 "반박"</td></tr>
+  </table>
+
+  <div class="key">
+    <b>Claude 추천: A + B, 단 먼저 싸게 재 보고 정한다.</b><br>
+    U2를 시작하며 1) 지금 큰 세계에 P 100·T 1600 같은 몇 가지 예산을 GPU로 추가 실행(동시 실행으로 빠르게)해 헷갈리는 과제 비율을 잰다 → 2) 같은 손잡이/다른 손잡이 각각의 비율을 표로 보고 → 3) 연구 책임자가 P/T와 과제 정의를 승인(FR1.5 절차 그대로). 판정 문턱은 건드리지 않는다.<br>
+    <span class="small">결정이 바꾸는 문서: 요구사항 FR1.2(P/T 시작값), FR3.1(과제 쌍 정의 — B를 고르면), 동결 문서의 세계·과제 절. 모두 연구 책임자 승인 필요.</span>
+  </div>
+</section>
+
+<!-- ============ 9. 결정 ② ============ -->
+<section class="page">
+  <h2>9. 정해야 할 것 ② 판단 모델의 답을 읽는 법</h2>
+  <p>원칙: 1순위 원칙 — 프롬프트에 판단 규칙·문턱·원리를 넣지 않는다. A·B·C를 같은 방식으로 잰다.</p>
+
+  <table>
+    <tr><th style="width:20%">선택지</th><th>무엇이 바뀌나</th><th style="width:25%">얻는 것</th><th style="width:25%">잃는 것·위험</th></tr>
+    <tr><td><b>A. 확률로 읽기</b></td><td>답을 생성시키지 않고, 같은 프롬프트에서 "continue"와 "switch" 두 답의 확률을 직접 비교. 선택 = 더 높은 쪽, 확신 = 그 확률</td><td>생성의 기본값 쏠림과 형식 문제가 사라짐. 확신이 모델이 "말한" 숫자가 아니라 실제 확률이라 브라이어가 의미를 가짐. 평가 연구에서 흔한 방식. 빠름</td><td>FR4(예측 출력 형식) 수정 필요. Claude B는 확률을 못 줄 수 있어 Claude B만 생성 방식 유지 → 조건 간 비교 방식이 다름을 명시해야 함</td></tr>
+    <tr><td><b>B. C 학습을 결정에 집중</b></td><td>C의 학습 목표를 선택 토큰 위주로, 스텝·사례 늘리기</td><td>C가 실제로 "배울 기회"를 줌</td><td>공정성: B와 같은 사례만 쓸 수 있음(주 비교). 전체 사례 학습은 보조로만</td></tr>
+    <tr><td><b>C. 3B 모델</b></td><td>판단 모델 크기를 키움</td><td>맥락 학습이 나아질 수 있음. RTX 5070에 들어감(추정)</td><td>느려짐. 1.5B에서 "항상 계속"이 크기 때문인지 읽는 방식 때문인지 먼저 가려야 함</td></tr>
+    <tr><td><b>D. 생각하고 답하기</b></td><td>답 전에 자유롭게 추론하게 함(방법은 안 알려 줌)</td><td>숫자 비교를 할 여지</td><td>작은 모델 추론은 약하고 길어짐. 추론 형식이 "방법 주입"으로 보일 위험 — 1순위 원칙 점검 필요</td></tr>
+    <tr><td><b>E. 과제 표현 정리</b></td><td>바뀐 설정 값만 보여 주기 등</td><td>읽기 쉬워짐</td><td>"무엇이 중요한지"를 사람이 골라 주는 것이 될 수 있음 — 원칙 위반 소지. 신중히</td></tr>
+  </table>
+
+  <div class="key">
+    <b>Claude 추천: A(확률로 읽기)를 먼저, 그다음 필요하면 C(3B).</b><br>
+    가장 싸고(재학습 불필요), 원칙에 맞고(프롬프트 그대로), 지금 문제의 가장 그럴듯한 원인(생성 쏠림)을 바로 가린다. 문제 ①을 고친 세계에서 확률로 읽었는데도 A·B·C가 입력을 안 보면, 그때 3B를 시험한다(요구사항 FR5.3이 원래 1.5B/3B를 GPU 시험 뒤 정하기로 함).<br>
+    <span class="small">결정이 바꾸는 문서: 요구사항 FR4(예측 형식)·FR4.5(쌍둥이 집계에서 확신 = 확률), NFR9(형식 오류율 — 확률 방식에서는 형식 오류가 없어짐). 연구 책임자 승인 필요.</span>
+  </div>
+</section>
+
+<!-- ============ 10. 결정 ③ ============ -->
+<section class="page">
+  <h2>10. 정해야 할 것 ③ 구현 순서·장소·기타</h2>
+
+  <h3>구현 순서 — "다 만들고 고치기" vs "고칠 곳은 처음부터 고치며 만들기"</h3>
+  <table>
+    <tr><th style="width:24%">방식</th><th>장점</th><th>단점</th></tr>
+    <tr><td>U2~U5를 지금 설계대로 다 만든 뒤 고침</td><td>전체 파이프라인이 빨리 생김</td><td>헷갈리는 과제 0%인 세계 표에 GPU 시간 낭비, 검정력 시뮬레이션 전제 불성립, 21개 어댑터를 읽는 방식 바꾸면 다시 학습</td></tr>
+    <tr><td><b>섞기 (Claude 추천)</b></td><td>설계와 무관한 부분(이어 달리기, 6접힘 분할, 부트스트랩 본판, Claude B 연결, 공개 점검, 단계 실행기)은 바로 만들고, 세계 설계는 U2·U3 시작 때, 읽는 법은 U4 시작 때 정함</td><td>결정을 미루면 그 단위가 막힘 — 그래서 결정을 지금 내려 주시면 가장 빠름</td></tr>
+  </table>
+
+  <h3>그 밖에 정할 것</h3>
+  <table>
+    <tr><th style="width:28%">무엇</th><th>Claude 추천과 이유</th></tr>
+    <tr><td>U1 승인</td><td><b>승인 추천.</b> U1의 목적("숫자를 믿을 수 있는 구조인가")은 달성했고, 그 구조가 위 두 문제를 잡았다. 남은 절차: 코드 검토 → 확인 명령 → 승인. 문제 ①②는 U1이 아니라 U2~U4의 설계 결정.</td></tr>
+    <tr><td>실행 장소</td><td><b>로컬 RTX 5070 추천.</b> Colab/Kaggle T4보다 빠르고 세션이 안 끊김. 단 세계 표는 GPU 사용률 20%라 <b>여러 실행을 동시에</b> 돌리게 고쳐야 본 실행 시간이 줄어듦(U2).</td></tr>
+    <tr><td>커밋·푸시</td><td>U1 승인 후 <code>unit/u1-skeleton</code>을 커밋하고 GitHub에 올리기를 추천(모든 실행이 지금 미커밋 코드로 돌아 커밋 해시로 재현 불가). 요청하실 때만 한다.</td></tr>
+    <tr><td>Claude B</td><td>판단 모델이 약할 때 필요성이 더 커짐. <code>.env</code>에 API 키가 필요(키는 대화에 쓰지 않음).</td></tr>
+    <tr><td>15분 한도</td><td>큰 세계는 942초로 넘김(기록됨). 본 실행은 GPU에서 스크립트로 돌리므로 한도 대상이 아님 — 첫 줄기 확인 명령만 15분 안이면 됨.</td></tr>
+  </table>
+</section>
+
+<!-- ============ 11. 일정 ============ -->
+<section class="page">
+  <h2>11. 앞으로의 일정 (11/5 → 11/20 판정표, 12/15 발표)</h2>
+  <table>
+    <tr><th style="width:18%">언제(안)</th><th>할 일</th><th style="width:26%">연구 책임자 결정</th></tr>
+    <tr><td>11/6</td><td>U1 검토·확인·승인, 커밋. 세계 설계·읽는 법 결정</td><td>8·9·10장</td></tr>
+    <tr><td>11/6~7</td><td>U2 시작: 예산 후보별 헷갈리는 비율 측정(동시 실행), 검정력 시뮬레이션</td><td>P/T·과제 정의, 세계 크기(<code>world_size.json</code>)</td></tr>
+    <tr><td>11/8~10</td><td>세계 표 본판(로컬 GPU, 이어 달리기)</td><td>—</td></tr>
+    <tr><td>11/10~12</td><td>U3 과제 6접힘·가까운 시험·사례 목록, 천장 효과 보고</td><td>비율 10% 미만이면 다시</td></tr>
+    <tr><td>11/12~16</td><td>U4 A·B·Claude B 예측, C LoRA 21개</td><td>Claude B 비용</td></tr>
+    <tr><td>11/17~20</td><td>U5 부트스트랩 CI·판정표·그래프 → <b>판정</b></td><td>판정 기준은 이미 고정</td></tr>
+    <tr><td>~12/15</td><td>발표: 사슬 → 이 고리 → 설계 → 판정 → 한계 → 다음 단계</td><td>—</td></tr>
+  </table>
+  <div class="box">
+    <b>일정 위험</b><br>
+    ① 세계 설계를 바꾸면 U2가 하루 이틀 늘어남 — 대신 빈 결과를 피함. ② 확률로 읽어도 판단 모델이 입력을 안 보면 3B 시험이 추가됨. ③ 남은 15일 중 사람 결정이 필요한 지점이 4~5번 — 결정이 빠를수록 일정이 안전함.
+  </div>
+
+  <h3>결과가 어떻게 나오면 무엇을 말할 수 있나</h3>
+  <table>
+    <tr><th style="width:20%">판정</th><th>발표에서 말할 수 있는 것</th></tr>
+    <tr><td>지지</td><td>"작은 모델·이 세계·고리 하나"에서, 같은 경험을 판단으로 학습시키는 것이 맥락에 넣는 것보다 처음 보는 종류의 방향 판단을 더 잘하게 만든다 → 루프 첫 고리의 가능성</td></tr>
+    <tr><td>반박 (C≈B)</td><td>이 조건에서는 맥락으로도 충분하다 — "저장 ≠ 판단 학습" 가설에 반대 증거</td></tr>
+    <tr><td>반박 (기준선 ② 못 이김)</td><td>판단보다 단순 통계가 낫다 — 세계가 판단을 요구하는지부터 봐야 함(지금 이대로라면 이 경우가 됨)</td></tr>
+    <tr><td>역방향</td><td>같은 경험이면 맥락이 낫다</td></tr>
+  </table>
+</section>
+
+<!-- ============ 12. 용어 + 13. 파일 지도 ============ -->
+<section class="page">
+  <h2>12. 용어 풀이</h2>
+  <table>
+    <tr><th style="width:22%">용어</th><th>뜻</th></tr>
+    <tr><td>RSI</td><td>재귀적 자기개선. AI가 더 좋은 AI를 만들고 그게 반복되는 것</td></tr>
+    <tr><td>손잡이 / 변형</td><td>학습 설정 중 바꿀 수 있는 한 갈래(폭·깊이 등) / 그 손잡이만 바꾼 설정</td></tr>
+    <tr><td>P / T</td><td>짧은 예산 / 긴 예산(학습 스텝 수)</td></tr>
+    <tr><td>bpc</td><td>문자당 비트. 낮을수록 좋은 검증 손실</td></tr>
+    <tr><td>헷갈리는 과제</td><td>짧은 결과 평균이 긴 결과의 정답과 다른 쪽을 가리키는 과제. 판단이 필요한 과제</td></tr>
+    <tr><td>천장 효과</td><td>짧은 결과만으로 거의 다 맞아서 판단이 필요 없는 상태</td></tr>
+    <tr><td>LoRA</td><td>모델 일부만 가볍게 고쳐 학습하는 방법(조건 C)</td></tr>
+    <tr><td>many-shot</td><td>맥락에 예시를 아주 많이 넣는 방법(조건 B)</td></tr>
+    <tr><td>먼 시험 / 가까운 시험</td><td>손잡이 종류 통째로 빼고 평가(판정용) / 종류 안의 변형 하나만 빼고 평가(보조)</td></tr>
+    <tr><td>쌍둥이</td><td>X·Y 순서를 바꾼 같은 과제. 답이 엇갈리면 오답</td></tr>
+    <tr><td>부트스트랩 CI</td><td>표본을 다시 뽑아 차이의 흔들림 범위를 구한 95% 신뢰구간</td></tr>
+    <tr><td>브라이어 점수</td><td>확신이 얼마나 정확했나(낮을수록 좋음)</td></tr>
+    <tr><td>첫 줄기(walking skeleton)</td><td>모든 조각의 가장 얇은 판을 처음부터 끝까지 한 번 이어 보는 것(U1)</td></tr>
+    <tr><td>AI-DLC</td><td>단계·질문·검토·승인을 기록하며 개발하는 공식 절차 도구</td></tr>
+  </table>
+
+  <h2 style="margin-top:16px">13. 파일 지도</h2>
+  <table>
+    <tr><th style="width:44%">파일</th><th>내용</th></tr>
+    <tr><td><code>aidlc-docs/inception/02-bottleneck-chain.md</code></td><td>근거 사슬(맨 끝 확정본)</td></tr>
+    <tr><td><code>aidlc-docs/inception/01-requirements.md</code></td><td>동결 실험 설계·판정 기준</td></tr>
+    <tr><td><code>aidlc-docs/construction/plan.md</code></td><td>가짜 결과 구멍 표</td></tr>
+    <tr><td><code>aidlc-docs/audit.md</code></td><td>반복마다 예측→실제→차이(ITER-0~13)</td></tr>
+    <tr><td><code>aidlc-docs/decision-log.md</code></td><td>모든 결정(누가·무엇·이유) — 별도 PDF</td></tr>
+    <tr><td><code>…/intents/261104-judgment-learning/</code></td><td>공식 AI-DLC 기록(요구사항, 설계, 작업 단위, u1 문서)</td></tr>
+    <tr><td><code>…/construction/u1-skeleton/code-generation/u1-purpose.md</code></td><td>U1이 증명할 것 P1~P8</td></tr>
+    <tr><td><code>…/u1-skeleton/code-generation/code-summary.md</code></td><td>U1 수정판 코드 요약·검사 결과</td></tr>
+    <tr><td><code>rsi/</code>, <code>scripts/skeleton.py</code>, <code>configs/</code>, <code>prompts/judge_v1.txt</code></td><td>코드·설정·프롬프트</td></tr>
+    <tr><td><code>experiments/skeleton-*</code></td><td>모든 실행 결과(실패·초과 포함, 지우지 않음)</td></tr>
+  </table>
+</section>
+
+</body>
+</html>

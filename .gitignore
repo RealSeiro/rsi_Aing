@@ -4,6 +4,10 @@ logs/
 __pycache__/
 *.pt
 .venv/
+# LoRA 어댑터는 git 밖에 둔다. 위치와 sha256은 실행 폴더의 adapter_record.json(git 안)에 남긴다(NFR6.2).
+experiments/*/adapters/
+# Hugging Face 모델 캐시(판단 모델 가중치)
+hf-cache/
 
 # BEGIN AI-DLC:gitignore
 # AI-DLC: local working files

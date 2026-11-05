@@ -45,7 +45,23 @@
 - **Construction Iteration**: unit-major
 - **Construction Execution**: serial
 
-- **Parked**: 2026-11-05T04:05:03Z
+
+
+
+- **Skeleton Stance**: on
+
+
+
+
+
+
+
+- **Construction Verification Command**: .venv\Scripts\python.exe scripts\skeleton.py && .venv\Scripts\python.exe scripts\check.py && .venv\Scripts\python.exe -m unittest discover -s tests && .venv\Scripts\python.exe -m black --check . && .venv\Scripts\python.exe -m ruff check .
+
+
+
+
+- **Parked**: 2026-11-05T09:59:07Z
 
 - **Parked At Stage**: nfr-requirements
 
@@ -111,7 +127,7 @@
 - **Current Stage**: nfr-requirements
 - **Next Stage**: code-generation
 - **Status**: Running
-- **Last Updated**: 2026-11-05T04:05:03Z
+- **Last Updated**: 2026-11-05T09:59:07Z
 
 ## Session Resume Point
 - **Last Completed Stage**: units-generation

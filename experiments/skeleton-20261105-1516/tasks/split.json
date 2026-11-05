@@ -1,0 +1,28 @@
+{
+  "held_out_configs": [
+    "width96",
+    "width48"
+  ],
+  "held_out_knob": "width",
+  "kind": "far",
+  "split_id": "far-width",
+  "split_seed": 0,
+  "train_seed_combos": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      1,
+      3
+    ]
+  ]
+}

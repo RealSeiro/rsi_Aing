@@ -1,0 +1,78 @@
+{
+  "accuracy": {
+    "A": 0.0,
+    "B": 0.0,
+    "C": 0.0,
+    "baseline1": 0.5,
+    "baseline2": 1.0
+  },
+  "bootstrap": {
+    "n": 200,
+    "seed": 0,
+    "unit": "config_pair"
+  },
+  "comparisons": {
+    "c_minus_b": {
+      "ci_high": 0.0,
+      "ci_low": 0.0,
+      "diff": 0.0
+    },
+    "c_minus_baseline1": {
+      "ci_high": -0.5,
+      "ci_low": -0.5,
+      "diff": -0.5
+    },
+    "c_minus_baseline2": {
+      "ci_high": -1.0,
+      "ci_low": -1.0,
+      "diff": -1.0
+    }
+  },
+  "failed_splits": [],
+  "format_errors": {
+    "A": {
+      "count": 6,
+      "rate": 1.0,
+      "repeats": 1,
+      "units": 6
+    },
+    "B": {
+      "count": 6,
+      "rate": 1.0,
+      "repeats": 1,
+      "units": 6
+    },
+    "C": {
+      "count": 0,
+      "rate": 0.0,
+      "repeats": 1,
+      "units": 6
+    },
+    "baseline1": {
+      "count": 0,
+      "rate": 0.0,
+      "repeats": 1,
+      "units": 6
+    },
+    "baseline2": {
+      "count": 0,
+      "rate": 0.0,
+      "repeats": 1,
+      "units": 6
+    }
+  },
+  "gain_vs_a": {
+    "B": 0.0,
+    "C": 0.0
+  },
+  "n_config_pairs": 3,
+  "n_units": 6,
+  "seeds_per_task": 2,
+  "thresholds": {
+    "refute_max_abs_diff": 0.02,
+    "reverse_max_diff": -0.02,
+    "support_min_diff": 0.05
+  },
+  "verdict": "refute",
+  "verdict_ko": "반박"
+}

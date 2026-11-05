@@ -1,0 +1,13 @@
+{
+  "case_count": 78,
+  "case_list_sha256": "sha256:cd4e8c250eaa2706cb6671b119d09605e467cb7af2a0e783ab1f53c4f47c3167",
+  "case_token_budget": 16384,
+  "case_tokens": 16199,
+  "confidence_label_rule": "measured-pairwise-v1",
+  "eval_tasks": 48,
+  "low_confidence_train_tasks": 0,
+  "skipped": [],
+  "split_id": "far-width",
+  "train_tasks": 520,
+  "train_tasks_not_in_context": 442
+}

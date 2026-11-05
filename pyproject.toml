@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rsi"
+version = "0.1.0"
+description = "연구 경험으로 판단을 배우는 AI — 세계 표, 과제, 조건 A/B/C, 판정 (U1 첫 줄기부터)"
+requires-python = ">=3.12"
+
+[tool.setuptools.packages.find]
+include = ["rsi*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+# scripts/pilot/는 AI-DLC 도입 전의 일회용 파일럿(보관용)이라 형식을 바꾸지 않는다.
+extend-exclude = '''
+/(
+    scripts/pilot
+  | hf-cache
+  | experiments
+  | data
+  | aidlc
+  | \.claude
+  | \.agents
+)/
+'''
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# scripts/pilot/는 보관용 파일럿이라 검사에서 뺀다(위 Black 설정과 같은 이유).
+extend-exclude = ["scripts/pilot", "hf-cache", "experiments", "data", "aidlc", ".claude", ".agents"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

@@ -1,0 +1,10 @@
+{
+  "case_count": 9,
+  "case_list_sha256": "sha256:393855653af03c80824bca70fc455dcb90890bf2e5190af573372616ce34a361",
+  "case_token_budget": 2048,
+  "case_tokens": 1851,
+  "eval_tasks": 12,
+  "skipped": [],
+  "split_id": "far-width",
+  "train_tasks": 24
+}

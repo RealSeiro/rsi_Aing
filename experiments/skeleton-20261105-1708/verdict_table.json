@@ -1,0 +1,132 @@
+{
+  "accuracy": {
+    "A": 0.0,
+    "B": 0.0,
+    "C": 0.0,
+    "baseline1": 0.5,
+    "baseline2": 1.0
+  },
+  "bootstrap": {
+    "n": 200,
+    "seed": 0,
+    "unit": "config_pair"
+  },
+  "comparisons": {
+    "c_minus_b": {
+      "ci_high": 0.0,
+      "ci_low": 0.0,
+      "diff": 0.0
+    },
+    "c_minus_baseline1": {
+      "ci_high": -0.5,
+      "ci_low": -0.5,
+      "diff": -0.5
+    },
+    "c_minus_baseline2": {
+      "ci_high": -1.0,
+      "ci_low": -1.0,
+      "diff": -1.0
+    }
+  },
+  "failed_splits": [],
+  "format_errors": {
+    "A": {
+      "count": 0,
+      "rate": 0.0,
+      "repeats": 1,
+      "units": 6
+    },
+    "B": {
+      "count": 0,
+      "rate": 0.0,
+      "repeats": 1,
+      "units": 6
+    },
+    "C": {
+      "count": 0,
+      "rate": 0.0,
+      "repeats": 1,
+      "units": 6
+    },
+    "baseline1": {
+      "count": 0,
+      "rate": 0.0,
+      "repeats": 1,
+      "units": 6
+    },
+    "baseline2": {
+      "count": 0,
+      "rate": 0.0,
+      "repeats": 1,
+      "units": 6
+    }
+  },
+  "gain_vs_a": {
+    "B": 0.0,
+    "C": 0.0
+  },
+  "human_check": {
+    "brier": {
+      "by_condition": {
+        "A": "없음",
+        "B": "없음",
+        "C": "없음"
+      },
+      "common_pairs": 0,
+      "total_pairs": 6
+    },
+    "c_confidence_distribution": {
+      "1": 12
+    },
+    "ceiling": {
+      "confusing_ratio": 0.0,
+      "confusing_tasks": 0,
+      "confusing_units": 0,
+      "eval_tasks": 12,
+      "subset_accuracy": {
+        "A": "없음",
+        "B": "없음",
+        "C": "없음",
+        "baseline1": "없음",
+        "baseline2": "없음"
+      }
+    },
+    "conditions": {
+      "A": {
+        "continue_ratio": 1.0,
+        "distinct_answers": 1,
+        "format_errors": 0,
+        "input_independent": true,
+        "no_confidence": 0,
+        "predictions": 12
+      },
+      "B": {
+        "continue_ratio": 1.0,
+        "distinct_answers": 1,
+        "format_errors": 0,
+        "input_independent": true,
+        "no_confidence": 12,
+        "predictions": 12
+      },
+      "C": {
+        "continue_ratio": 1.0,
+        "distinct_answers": 1,
+        "format_errors": 0,
+        "input_independent": true,
+        "no_confidence": 0,
+        "predictions": 12
+      }
+    },
+    "low_confidence_train_tasks": 0
+  },
+  "n_config_pairs": 3,
+  "n_units": 6,
+  "seeds_per_task": 2,
+  "thresholds": {
+    "refute_max_abs_diff": 0.02,
+    "reverse_max_diff": -0.02,
+    "support_min_diff": 0.05
+  },
+  "verdict": "refute",
+  "verdict_ko": "반박"
+}

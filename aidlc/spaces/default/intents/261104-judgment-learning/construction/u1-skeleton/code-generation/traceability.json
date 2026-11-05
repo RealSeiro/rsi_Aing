@@ -1,0 +1,253 @@
+{
+  "stage": "code-generation",
+  "unit": "u1-skeleton",
+  "upstream_ids": [
+    "FR1.4",
+    "FR7.1",
+    "NFR5.1",
+    "NFR5.2",
+    "NFR5.3",
+    "NFR5.4",
+    "NFR5.5",
+    "NFR9.1",
+    "NFR1.1",
+    "NFR1.2",
+    "NFR1.3",
+    "NFR1.4",
+    "NFR1.5",
+    "NFR1.6",
+    "NFR3.1",
+    "NFR3.2",
+    "NFR1.7",
+    "NFR1.8",
+    "NFR7.1",
+    "NFR7.2",
+    "NFR4.3",
+    "NFR4.1",
+    "NFR5.6",
+    "NFR5.7",
+    "NFR5.8",
+    "NFR5.9",
+    "NFR5.10",
+    "NFR4.2",
+    "NFR6.1",
+    "NFR6.2",
+    "NFR6.3",
+    "NFR2.1",
+    "NFR8.1",
+    "NFR8.2",
+    "NFR6.4",
+    "NFR5.11",
+    "NFR9.3",
+    "NFR1.9"
+  ],
+  "coverage": [
+    {
+      "id": "FR1.4",
+      "status": "OK",
+      "target": "rsi/run_meta.py"
+    },
+    {
+      "id": "FR7.1",
+      "status": "OK",
+      "target": "scripts/skeleton.py"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "rsi/run_meta.py"
+    },
+    {
+      "id": "NFR5.2",
+      "status": "OK",
+      "target": "scripts/skeleton.py"
+    },
+    {
+      "id": "NFR5.3",
+      "status": "OK",
+      "target": "rsi/judge/model.py"
+    },
+    {
+      "id": "NFR5.4",
+      "status": "OK",
+      "target": "rsi/run_meta.py"
+    },
+    {
+      "id": "NFR5.5",
+      "status": "OK",
+      "target": "rsi/judge/train.py"
+    },
+    {
+      "id": "NFR9.1",
+      "status": "OK",
+      "target": "rsi/evaluate/verdict.py"
+    },
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "rsi/integrity/answer_leak.py"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "rsi/integrity/pair_overlap.py"
+    },
+    {
+      "id": "NFR1.3",
+      "status": "OK",
+      "target": "rsi/integrity/sealed_seeds.py"
+    },
+    {
+      "id": "NFR1.4",
+      "status": "OK",
+      "target": "rsi/integrity/same_cases.py"
+    },
+    {
+      "id": "NFR1.5",
+      "status": "OK",
+      "target": "rsi/integrity/__init__.py"
+    },
+    {
+      "id": "NFR1.6",
+      "status": "OK",
+      "target": "tests/test_integrity_answer_leak.py"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "scripts/check.py"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "aidlc-docs/inception/01-requirements.md"
+    },
+    {
+      "id": "NFR1.7",
+      "status": "OK",
+      "target": "prompts/judge_v1.txt"
+    },
+    {
+      "id": "NFR1.8",
+      "status": "OK",
+      "target": "rsi/tasks/builder.py"
+    },
+    {
+      "id": "NFR7.1",
+      "status": "OK",
+      "target": "rsi/judge/model.py"
+    },
+    {
+      "id": "NFR7.2",
+      "status": "OK",
+      "target": "scripts/check.py"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "rsi/judge/model.py"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "rsi/run_meta.py"
+    },
+    {
+      "id": "NFR5.6",
+      "status": "OK",
+      "target": "configs/example_six_knobs.json"
+    },
+    {
+      "id": "NFR5.7",
+      "status": "OK",
+      "target": "configs/skeleton.json"
+    },
+    {
+      "id": "NFR5.8",
+      "status": "OK",
+      "target": "rsi/judge/model.py"
+    },
+    {
+      "id": "NFR5.9",
+      "status": "OK",
+      "target": "rsi/world/runner.py"
+    },
+    {
+      "id": "NFR5.10",
+      "status": "OK",
+      "target": "scripts/skeleton.py"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "tests/test_tasks.py"
+    },
+    {
+      "id": "NFR6.1",
+      "status": "OK",
+      "target": "rsi/world/runner.py"
+    },
+    {
+      "id": "NFR6.2",
+      "status": "OK",
+      "target": ".gitignore"
+    },
+    {
+      "id": "NFR6.3",
+      "status": "OK",
+      "target": "rsi/paths.py"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "rsi/evaluate/verdict.py"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "pyproject.toml"
+    },
+    {
+      "id": "NFR8.2",
+      "status": "OK",
+      "target": "tests/test_integrity_sealed_seeds.py"
+    },
+    {
+      "id": "NFR6.4",
+      "status": "OK",
+      "target": "scripts/skeleton.py"
+    },
+    {
+      "id": "NFR5.11",
+      "status": "OK",
+      "target": "scripts/compare_skeleton.py"
+    },
+    {
+      "id": "NFR9.3",
+      "status": "OK",
+      "target": "rsi/judge/predict.py"
+    },
+    {
+      "id": "NFR1.9",
+      "status": "OK",
+      "target": "rsi/tasks/builder.py"
+    }
+  ],
+  "reverse": [
+    {
+      "id": "NFR4.8",
+      "status": "N/A",
+      "target": "rsi/evaluate/verdict.py condition_diagnostics — observability-requirements.md NFR4.8 (not in the sensor's upstream list)"
+    },
+    {
+      "id": "NFR4.9",
+      "status": "N/A",
+      "target": "rsi/evaluate/verdict.py ceiling_diagnostics — observability-requirements.md NFR4.9 (not in the sensor's upstream list)"
+    },
+    {
+      "id": "NFR4.10",
+      "status": "N/A",
+      "target": "scripts/compare_skeleton.py — observability-requirements.md NFR4.10 (not in the sensor's upstream list)"
+    }
+  ]
+}

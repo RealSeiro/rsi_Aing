@@ -1,0 +1,29 @@
+16:47:22 [시작] 실행 폴더 experiments/skeleton-1.5b-20261105-1647
+16:47:22 [단계] download 시작
+16:47:23 [단계] download 끝 (0.2초)
+16:47:23 [단계] world 시작
+16:48:06 [세계] 행 40개(실패 0개) → world.parquet
+16:48:06 [단계] world 끝 (43.6초)
+16:48:06 [단계] tasks 시작
+16:48:07 [과제] 학습 24개, 평가 12개, B·C 사례 9개(1851토큰)
+16:48:07 [단계] tasks 끝 (1.1초)
+16:48:07 [단계] checks_tasks 시작
+16:48:07 [구멍 검사] answer_leak(구멍 1): pass
+16:48:07 [구멍 검사] pair_overlap(구멍 2): pass
+16:48:07 [구멍 검사] sealed_seeds(구멍 2): pass
+16:48:07 [단계] checks_tasks 끝 (0.0초)
+16:48:07 [단계] train_c 시작
+16:48:14 [C 학습] c-far-width-primary-s0: 30스텝, 마지막 손실 0.0488
+16:48:14 [단계] train_c 끝 (6.5초)
+16:48:14 [단계] checks_adapter 시작
+16:48:14 [구멍 검사] same_cases(구멍 4b): pass
+16:48:14 [단계] checks_adapter 끝 (0.0초)
+16:48:14 [단계] predict 시작
+16:48:20 [예측] A 12개 끝
+16:48:26 [예측] B 12개 끝 (맥락 사례 9개)
+16:48:32 [예측] C(c-far-width-primary-s0) 12개 끝
+16:48:32 [단계] predict 끝 (18.3초)
+16:48:32 [단계] verdict 시작
+16:48:32 [판정] 반박 — C − B {'diff': 0.0, 'ci_low': 0.0, 'ci_high': 0.0}
+16:48:32 [단계] verdict 끝 (0.0초)
+16:48:32 [끝] 전체 69.49초(예산 900초), 최대 메모리 5228.2MB, over_budget=False, success=True

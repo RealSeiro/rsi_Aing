@@ -1,0 +1,83 @@
+{
+  "name": "skeleton-large",
+  "budget_seconds": 900,
+  "hard_limit_seconds": 1800,
+  "world": {
+    "data": "data/tinyshakespeare.txt",
+    "device": "cuda",
+    "threads": 8,
+    "eval_chars": 40000,
+    "seeds": [0, 1, 2, 3, 4, 5, 6, 7],
+    "budgets": {"P": 300, "T": 1200},
+    "base": {
+      "n_layer": 2,
+      "n_embd": 64,
+      "n_head": 4,
+      "block": 64,
+      "batch": 32,
+      "lr": 0.003,
+      "wd": 0.0,
+      "sched": "const",
+      "act": "gelu",
+      "tie": false
+    },
+    "knobs": {
+      "width": {
+        "width96": {"n_embd": 96},
+        "width48": {"n_embd": 48}
+      },
+      "depth": {
+        "depth3": {"n_layer": 3},
+        "depth1": {"n_layer": 1}
+      },
+      "lr": {
+        "lr_x2": {"lr": 0.006},
+        "lr_half": {"lr": 0.0015}
+      },
+      "lr_schedule": {
+        "cosine": {"sched": "cosine"}
+      },
+      "batch": {
+        "batch64": {"batch": 64},
+        "batch16": {"batch": 16}
+      },
+      "regularization": {
+        "wd0.1": {"wd": 0.1},
+        "wd0.01": {"wd": 0.01}
+      }
+    }
+  },
+  "tasks": {
+    "held_out_knob": "width",
+    "seeds_per_task": 2,
+    "eval_combo_count": 8,
+    "split_seed": 0,
+    "case_order_seed": 0,
+    "context_token_budget": 16384,
+    "p_decimals": 4
+  },
+  "judge": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": null,
+    "prompt": "prompts/judge_v1.txt",
+    "max_new_tokens": 16,
+    "threads": null,
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "lora": {
+      "seeds": [0],
+      "r": 8,
+      "alpha": 16,
+      "dropout": 0.0,
+      "target_modules": ["q_proj", "v_proj"],
+      "steps": 30,
+      "steps_per_case": 2,
+      "batch_size": 1,
+      "lr": 0.0002
+    }
+  },
+  "evaluate": {
+    "bootstrap": 2000,
+    "bootstrap_seed": 0
+  }
+}

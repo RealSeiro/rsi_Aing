@@ -1,0 +1,72 @@
+{
+  "budget_seconds": 900,
+  "case_list_sha256": "sha256:393855653af03c80824bca70fc455dcb90890bf2e5190af573372616ce34a361",
+  "config_path": "configs/skeleton.json",
+  "config_sha256": "sha256:62782256a903ac2e5134bcbe8fe68ef8aa4dfc2591e25f1da63f28e58d3a2ce4",
+  "device": "cpu:Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+  "download_record": {
+    "download_seconds": 53.1,
+    "finished_at": "2026-11-05T14:58:47+09:00",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+  },
+  "download_seconds": 0.0,
+  "error": null,
+  "failed_stage": null,
+  "finished_at": "2026-11-05T15:18:51+09:00",
+  "git_commit": "8414b2e8849b261ed1ba57e7af1807e914b547a9",
+  "git_dirty": true,
+  "judge_threads": 24,
+  "model": {
+    "name": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+  },
+  "over_budget": false,
+  "packages": {
+    "accelerate": "1.15.0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "peft": "0.21.2",
+    "pyarrow": "26.0.1",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.22.1"
+  },
+  "peak_rss_mb": 3413.8,
+  "platform": "Windows-11-10.0.26200-SP0",
+  "prompt_sha256": "sha256:2844e6c6006d9ce385d7cf33d5281436b6fc3197b528438863465ab481f609f0",
+  "python": "3.12.10",
+  "run_id": "skeleton-20261105-1516",
+  "seeds": {
+    "bootstrap": 0,
+    "case_order": 0,
+    "lora": [
+      0
+    ],
+    "split": 0,
+    "world": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "stage_seconds": {
+    "checks_adapter": 0.01,
+    "checks_tasks": 0.04,
+    "download": 0.16,
+    "predict": 32.0,
+    "tasks": 1.1,
+    "train_c": 23.54,
+    "verdict": 0.01,
+    "world": 65.94
+  },
+  "started_at": "2026-11-05T15:16:48+09:00",
+  "status": "ok",
+  "success": true,
+  "total_seconds": 122.65,
+  "verdict_filled": true,
+  "world_rows": {
+    "failed": 0,
+    "total": 40
+  },
+  "world_table_sha256": "sha256:c7d15699fe66e747fc2608923dcb822d755fc85ee41f3f88663b15eb5aa22b94"
+}

@@ -1,0 +1,52 @@
+{
+  "reports": [
+    {
+      "created_at": "2026-11-05T15:17:55+09:00",
+      "note": "",
+      "ok": true,
+      "results": [
+        {
+          "checked_at": "2026-11-05T15:17:55+09:00",
+          "details": [],
+          "hole": "1",
+          "name": "answer_leak",
+          "stage": "tasks",
+          "status": "pass"
+        },
+        {
+          "checked_at": "2026-11-05T15:17:55+09:00",
+          "details": [],
+          "hole": "2",
+          "name": "pair_overlap",
+          "stage": "tasks",
+          "status": "pass"
+        },
+        {
+          "checked_at": "2026-11-05T15:17:55+09:00",
+          "details": [],
+          "hole": "2",
+          "name": "sealed_seeds",
+          "stage": "tasks",
+          "status": "pass"
+        }
+      ],
+      "stage": "tasks"
+    },
+    {
+      "created_at": "2026-11-05T15:18:19+09:00",
+      "note": "",
+      "ok": true,
+      "results": [
+        {
+          "checked_at": "2026-11-05T15:18:19+09:00",
+          "details": [],
+          "hole": "4b",
+          "name": "same_cases",
+          "stage": "adapter",
+          "status": "pass"
+        }
+      ],
+      "stage": "adapter"
+    }
+  ]
+}

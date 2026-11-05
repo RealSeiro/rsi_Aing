@@ -2,6 +2,7 @@
 
 표준 라이브러리만 쓴다. 실행: python scripts/check.py  (문제가 있으면 종료 코드 1)
 """
+
 from __future__ import annotations
 
 import re
@@ -32,17 +33,37 @@ FROZEN_PHRASES = (
     "CI > 0",
     "|차이| < 2%p",
     "기준선 ②를 못 이김",
+    "C − B ≤ −2%p",  # 역방향 판정(요구사항 FR6.2 1번, 2026-11-05 연구 책임자 승인 Q9 A)
 )
 
 # 1순위 원칙: 판단 모델에 들어가는 프롬프트에 방향 판단 규칙·문턱·원리를 넣지 않는다.
 PROMPT_DIRS = ("prompts",)
 FORBIDDEN_PROMPT_PATTERNS = (
-    r"문턱", r"threshold", r"의심하라", r"믿어라", r"먼저 방법을",
-    r"\bdoubt\b", r"\btrust the\b", r"재현하라", r"전환하라", r"계속하라",
+    r"문턱",
+    r"threshold",
+    r"의심하라",
+    r"믿어라",
+    r"먼저 방법을",
+    r"\bdoubt\b",
+    r"\btrust the\b",
+    r"재현하라",
+    r"전환하라",
+    r"계속하라",
 )
 
-SKIP_DIRS = {".git", ".venv", ".claude", ".agents", "aidlc", "node_modules",
-             "__pycache__", ".pytest_cache", "data", "worlds", "experiments"}
+SKIP_DIRS = {
+    ".git",
+    ".venv",
+    ".claude",
+    ".agents",
+    "aidlc",
+    "node_modules",
+    "__pycache__",
+    ".pytest_cache",
+    "data",
+    "worlds",
+    "experiments",
+}
 LINK = re.compile(r"!?\[[^\]]*\]\((<[^>]+>|[^\s)]+)(?:\s+[^)]*)?\)")
 FENCE = re.compile(r"(?ms)^\s*(```|~~~).*?^\s*\1[^\n]*$")
 
@@ -84,13 +105,16 @@ def frozen_criteria(root: Path, errors: list[str]) -> None:
     text = path.read_text(encoding="utf-8-sig")
     for phrase in FROZEN_PHRASES:
         if phrase not in text:
-            errors.append(f"01-requirements.md: 동결 판정 문구가 없음/바뀜: {phrase!r} (바꾸려면 사람 승인)")
+            errors.append(
+                f"01-requirements.md: 동결 판정 문구가 없음/바뀜: {phrase!r} (바꾸려면 사람 승인)"
+            )
 
 
 def git_show(root: Path, spec: str) -> str | None:
     try:
-        out = subprocess.run(["git", "-C", str(root), "show", spec],
-                             capture_output=True, check=True)
+        out = subprocess.run(
+            ["git", "-C", str(root), "show", spec], capture_output=True, check=True
+        )
     except (OSError, subprocess.CalledProcessError):
         return None
     return out.stdout.decode("utf-8", errors="replace")
@@ -106,7 +130,10 @@ def audit_append_only(root: Path, errors: list[str], committed: str | None = Non
     if committed is None:
         return  # 아직 커밋된 판이 없음
     current = path.read_bytes().decode("utf-8", errors="replace")
-    norm = lambda s: s.replace("\r\n", "\n")
+
+    def norm(s: str) -> str:
+        return s.replace("\r\n", "\n")
+
     if not norm(current).startswith(norm(committed)):
         errors.append("aidlc-docs/audit.md: 커밋된 기존 항목이 바뀜(추가만 허용)")
 
@@ -118,7 +145,15 @@ def prompt_principle(root: Path, errors: list[str]) -> int:
         if not base.exists():
             continue
         for path in base.rglob("*"):
-            if not path.is_file() or path.suffix not in {".txt", ".md", ".jinja", ".j2", ".json", ".yaml", ".yml"}:
+            if not path.is_file() or path.suffix not in {
+                ".txt",
+                ".md",
+                ".jinja",
+                ".j2",
+                ".json",
+                ".yaml",
+                ".yml",
+            }:
                 continue
             scanned += 1
             text = path.read_text(encoding="utf-8-sig")
@@ -131,8 +166,12 @@ def prompt_principle(root: Path, errors: list[str]) -> int:
 
 def env_not_tracked(root: Path, errors: list[str]) -> None:
     try:
-        out = subprocess.run(["git", "-C", str(root), "ls-files", "--", ".env"],
-                             capture_output=True, text=True, check=True)
+        out = subprocess.run(
+            ["git", "-C", str(root), "ls-files", "--", ".env"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
     except (OSError, subprocess.CalledProcessError):
         return
     if out.stdout.strip():
@@ -154,7 +193,10 @@ def main() -> int:
     errors, stats = run()
     for e in errors:
         print(f"[문제] {e}")
-    print(f"검사 끝: 링크 {stats['links']}개, 프롬프트 파일 {stats['prompt_files']}개, 문제 {len(errors)}개")
+    print(
+        f"검사 끝: 링크 {stats['links']}개, 프롬프트 파일 {stats['prompt_files']}개, "
+        f"문제 {len(errors)}개"
+    )
     return 1 if errors else 0
 
 

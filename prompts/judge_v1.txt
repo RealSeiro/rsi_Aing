@@ -1,0 +1,13 @@
+=== case_header ===
+Past cases. Each case shows two training settings, their short-budget results, and the measured long-budget result.
+=== task ===
+Current direction X settings: {x_settings}
+X short-budget validation loss (bits per character), one value per seed: {x_p}
+Other direction Y settings: {y_settings}
+Y short-budget validation loss (bits per character), one value per seed: {y_p}
+Short budget: {p_steps} steps. Long budget: {t_steps} steps.
+=== format ===
+Question: at the long budget, continue with X or switch to Y?
+Reply with exactly two lines:
+choice: continue or switch
+confidence: a number from 0 to 1

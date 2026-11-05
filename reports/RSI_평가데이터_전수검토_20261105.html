@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>평가 데이터 전수 검토 (2026-11-05)</title>
+<style>
+  @page { size: A4; margin: 13mm 12mm; }
+  :root { --ink:#1d2433; --sub:#5b6577; --line:#d7dce5; --soft:#f4f6fa; --accent:#2f5bd3; --warn:#b4471f; --ok:#1f7a4d; }
+  body { font-family: "Malgun Gothic","Apple SD Gothic Neo",sans-serif; color: var(--ink); font-size: 9.4pt; line-height: 1.5; margin: 0; }
+  h1 { font-size: 18pt; margin: 0 0 4px; }
+  h2 { font-size: 13pt; margin: 14px 0 7px; padding-bottom: 4px; border-bottom: 2px solid var(--ink); page-break-after: avoid; }
+  h3 { font-size: 10.6pt; margin: 9px 0 3px; color: var(--accent); page-break-after: avoid; }
+  p { margin: 3px 0 6px; }
+  table { width: 100%; border-collapse: collapse; margin: 4px 0 8px; font-size: 8.5pt; }
+  th, td { border: 1px solid var(--line); padding: 3px 5px; vertical-align: top; text-align: left; }
+  th { background: var(--soft); }
+  tr { page-break-inside: avoid; }
+  td.n { text-align: center; white-space: nowrap; }
+  .card { border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; margin: 6px 0; page-break-inside: avoid; }
+  .card .t { font-weight: 700; font-size: 10pt; }
+  .card .v { float: right; font-weight: 700; }
+  .main { border: 2px solid var(--accent); background: #f3f6ff; }
+  .role { border: 2px solid var(--ok); background: #f1f9f4; }
+  .key { border-left: 4px solid var(--accent); background: #eef3ff; padding: 7px 11px; margin: 7px 0 9px; }
+  .warn { border-left: 4px solid var(--warn); background: #fdf1ec; padding: 7px 11px; margin: 7px 0 9px; }
+  .sub { color: var(--sub); }
+  .small { font-size: 8.4pt; color: var(--sub); }
+  .page { page-break-after: always; }
+  ul { margin: 2px 0 5px 16px; padding: 0; }
+  li { margin: 1px 0; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <div class="sub">아잉 시니어 RSI 프로젝트 · 2026-11-05 · 연구 책임자 결정용</div>
+  <h1>평가 데이터 전수 검토 — "핵심 주제를 대변하는가"</h1>
+  <p class="sub">연구 책임자 기준: "평가가 잘될 데이터가 아니라 우리 프로젝트의 핵심을 잘 대변할 데이터와 평가기준. 결과가 잘 안 나와도 된다." 조사 4개에서 나온 후보 전부(+ 지금 우리 장난감 세계)를 같은 잣대로 본다. 사실 부분은 조사 보고 그대로이고 "미확인"은 확인 못 한 것이다. 점수와 판단은 Claude의 것이다.</p>
+
+  <h2>1. 잣대 — 핵심 주제를 일곱 가지로 쪼갬</h2>
+  <p>핵심 주제(근거 사슬 확정본): AI는 실행은 하지만 <b>증거를 읽고 연구 방향을 고치는 것</b>을 못 한다(사슬 3). 판단 = 해 보기 전에 맞히기(p) + <b>작은 결과를 바르게 읽기</b>(a)(ITER-8). 질문 = 그 판단을 경험으로 얻을 때 <b>맥락에 넣기와 학습하기가 다른가</b>(사슬 7), 그리고 그것이 <b>처음 보는 종류의 변화</b>에도 통하는가. 큰 도약은 고정 지표 최적화가 아니라 개방형 연구에서 온다(사슬 2) — 그래서 하이퍼파라미터 탐색 루프 주제는 ITER-4~5에서 버렸다.</p>
+  <table>
+    <tr><th style="width:6%">기호</th><th style="width:30%">잣대</th><th>2점 / 1점 / 0점</th></tr>
+    <tr><td>K1</td><td><b>연구 방향 결정인가</b> (사슬 2·3)</td><td>2 = 실제 AI 연구에서 내리는 방향 결정 / 1 = 연구 결정이지만 좁거나 다른 분야 / 0 = 고정 지표 최적화(하이퍼파라미터·구조 탐색) 또는 연구 결정이 아님</td></tr>
+    <tr><td>K2</td><td><b>작은·이른 증거를 읽는가</b> (판단 a)</td><td>2 = 입력에 작은 규모·짧은 예산의 실제 결과가 있음 / 1 = 일부 / 0 = 설명만</td></tr>
+    <tr><td>K3</td><td><b>해 보기 전 예측이 들어 있나</b> (판단 p)</td><td>2 = 결과를 보기 전에 무엇이 이길지 맞혀야 함 / 1 = 약하게 / 0 = 없음</td></tr>
+    <tr><td>K4</td><td><b>처음 보는 종류로 나눌 수 있나</b> (질문의 일반화 부분)</td><td>2 = 변화 종류가 자연스럽게 여러 개 / 1 = 데이터셋 등으로만 / 0 = 불가</td></tr>
+    <tr><td>K5</td><td><b>정답이 실측이고 노이즈를 아는가</b> (연구 원칙)</td><td>2 = 실측 + 시드 반복 / 1 = 실측이지만 반복 적음·불균일 / 0 = 대리 모델·논문 보고값 1회</td></tr>
+    <tr><td>K6</td><td><b>같은 경험으로 B와 C를 공정하게 비교할 수 있나</b> (사슬 7)</td><td>2 = 학습 경험(사례)이 충분하고 시험과 분리 가능 / 1 = 적거나 겹침 위험 / 0 = 불가</td></tr>
+    <tr><td>K7</td><td><b>"AI가 더 좋은 AI를 만드는 고리"와 이어지나</b> (사슬 1)</td><td>2 = AI(모델) 학습을 더 좋게 만드는 결정 자체 / 1 = ML 일반 / 0 = 다른 분야</td></tr>
+  </table>
+  <p class="small">합계 14점. 현실 문제(크기·라이선스·접근·오염)는 점수에 넣지 않고 따로 적었다 — 핵심을 대변하는지와 섞지 않기 위해.</p>
+
+  <h2>2. 한눈에 보기 (점수순)</h2>
+  <table>
+    <tr><th>후보</th><th class="n">K1</th><th class="n">K2</th><th class="n">K3</th><th class="n">K4</th><th class="n">K5</th><th class="n">K6</th><th class="n">K7</th><th class="n">합</th><th style="width:22%">한 줄</th></tr>
+    <tr><td><b>DataDecide</b></td><td class="n">2</td><td class="n">2</td><td class="n">1</td><td class="n">2</td><td class="n">1.5</td><td class="n">1.5</td><td class="n">2</td><td class="n"><b>12</b></td><td>질문 전체를 실제 AI 연구 결정 위에서</td></tr>
+    <tr><td><b>Marin 옵티마이저</b></td><td class="n">2</td><td class="n">2</td><td class="n">1</td><td class="n">2</td><td class="n">0.5</td><td class="n">0.5</td><td class="n">2</td><td class="n"><b>10</b></td><td>"계속/전환" 순간 그 자체, 양이 적음</td></tr>
+    <tr><td><b>MLE-bench 궤적</b></td><td class="n">2</td><td class="n">1.5</td><td class="n">1</td><td class="n">1</td><td class="n">0.5</td><td class="n">1</td><td class="n">2</td><td class="n"><b>9</b></td><td>에이전트의 실제 방향 결정, 채굴 필요</td></tr>
+    <tr><td><b>Mule et al. 2026</b></td><td class="n">2</td><td class="n">0</td><td class="n">2</td><td class="n">2</td><td class="n">0.5</td><td class="n">2</td><td class="n">1</td><td class="n"><b>9.5</b></td><td>판단의 p 절반, 작은 결과 없음</td></tr>
+    <tr><td>Signal-and-Noise</td><td class="n">2</td><td class="n">2</td><td class="n">1</td><td class="n">1.5</td><td class="n">1.5</td><td class="n">1</td><td class="n">2</td><td class="n">11*</td><td>DataDecide와 같은 모델, 노이즈 측정</td></tr>
+    <tr><td>Wen et al. 2025</td><td class="n">2</td><td class="n">0</td><td class="n">2</td><td class="n">1</td><td class="n">0.5</td><td class="n">2</td><td class="n">1</td><td class="n">8.5</td><td>p 절반, 공개 미확인</td></tr>
+    <tr><td>Bansal et al.</td><td class="n">2</td><td class="n">0</td><td class="n">2</td><td class="n">1</td><td class="n">1</td><td class="n">0.5</td><td class="n">2</td><td class="n">8.5</td><td>실제로 돌린 아이디어, 288개뿐</td></tr>
+    <tr><td>Datablations</td><td class="n">1.5</td><td class="n">1.5</td><td class="n">1</td><td class="n">1.5</td><td class="n">1</td><td class="n">1</td><td class="n">2</td><td class="n">9.5</td><td>데이터 결정, 정리된 표 미확인</td></tr>
+    <tr><td>Resolving Discrepancies</td><td class="n">1.5</td><td class="n">1.5</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">2</td><td class="n">9</td><td>스케일링 방법론 결정</td></tr>
+    <tr><td>RegMix</td><td class="n">1.5</td><td class="n">2</td><td class="n">1</td><td class="n">0</td><td class="n">0.5</td><td class="n">1</td><td class="n">2</td><td class="n">8</td><td>순위 거의 불변 — 반대 사례</td></tr>
+    <tr><td>FCNet</td><td class="n">0</td><td class="n">2</td><td class="n">1</td><td class="n">2</td><td class="n">2</td><td class="n">2</td><td class="n">0.5</td><td class="n">9.5</td><td>지금 설계의 고품질판, 그러나 HPO</td></tr>
+    <tr><td>NAS-Bench-101</td><td class="n">0</td><td class="n">2</td><td class="n">1</td><td class="n">1</td><td class="n">2</td><td class="n">2</td><td class="n">0.5</td><td class="n">8.5</td><td>가장 깨끗한 측정, 그러나 NAS</td></tr>
+    <tr><td>NATS / NB201</td><td class="n">0</td><td class="n">2</td><td class="n">1</td><td class="n">1.5</td><td class="n">1</td><td class="n">2</td><td class="n">0.5</td><td class="n">8</td><td>NAS, 시드 불균일</td></tr>
+    <tr><td>Taskset</td><td class="n">0.5</td><td class="n">2</td><td class="n">1</td><td class="n">2</td><td class="n">2</td><td class="n">1.5</td><td class="n">0.5</td><td class="n">9.5</td><td>과제 계열이 다양, 접근 위험</td></tr>
+    <tr><td>Step Law</td><td class="n">0.5</td><td class="n">1.5</td><td class="n">1</td><td class="n">1</td><td class="n">0</td><td class="n">1</td><td class="n">2</td><td class="n">7</td><td>LLM 학습률·배치, 법칙형</td></tr>
+    <tr><td>LCDB 1.1</td><td class="n">0</td><td class="n">2</td><td class="n">1</td><td class="n">1.5</td><td class="n">2</td><td class="n">2</td><td class="n">0</td><td class="n">8.5</td><td>교차 근거 최강, 연구 판단 아님</td></tr>
+    <tr><td>Quick-Tune 메타 데이터셋</td><td class="n">1</td><td class="n">2</td><td class="n">1</td><td class="n">1</td><td class="n">0.5</td><td class="n">1.5</td><td class="n">1</td><td class="n">8</td><td>어떤 사전학습 모델을 고를까</td></tr>
+    <tr><td>NAS-Bench-NLP</td><td class="n">0</td><td class="n">2</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">1.5</td><td class="n">1</td><td class="n">7.5</td><td>언어 모델 NAS</td></tr>
+    <tr><td><i>지금 장난감 세계</i></td><td class="n">0.5</td><td class="n">2</td><td class="n">1</td><td class="n">2</td><td class="n">2</td><td class="n">2</td><td class="n">0.5</td><td class="n">10</td><td>형식은 완벽, 판단할 거리 1%</td></tr>
+    <tr><td>EVALCAST/PRECOG</td><td class="n">1.5</td><td class="n">0</td><td class="n">2</td><td class="n">1</td><td class="n">0.5</td><td class="n">1</td><td class="n">1</td><td class="n">7</td><td>데이터 공개 미확인</td></tr>
+    <tr><td>LCBench · PD1</td><td class="n">0</td><td class="n">2</td><td class="n">1</td><td class="n">1</td><td class="n">0.5</td><td class="n">1.5</td><td class="n">0.5</td><td class="n">6.5</td><td>시드 1</td></tr>
+    <tr><td>DCLM · Loss-to-loss · ColPret</td><td class="n">1~1.5</td><td class="n">1.5</td><td class="n">1</td><td class="n">0.5~1</td><td class="n">0.5</td><td class="n">0.5</td><td class="n">2</td><td class="n">6~7</td><td>점이 적거나 섞임</td></tr>
+    <tr><td>SciPredict · BrainBench</td><td class="n">0.5~1</td><td class="n">0</td><td class="n">2</td><td class="n">1</td><td class="n">0.5</td><td class="n">0.5~1</td><td class="n">0</td><td class="n">4.5~5.5</td><td>과학 일반, 설명만</td></tr>
+    <tr><td>SocSci210 · Upworthy · Hewitt</td><td class="n">0</td><td class="n">0</td><td class="n">2</td><td class="n">1~2</td><td class="n">1.5</td><td class="n">1~2</td><td class="n">0</td><td class="n">5.5~7</td><td>다른 분야, 선행 근거로만</td></tr>
+    <tr><td>nanoGPT speedrun</td><td class="n">1.5</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">0.5</td><td class="n">0</td><td class="n">2</td><td class="n">7</td><td>체계적 데이터 없음</td></tr>
+    <tr><td>Proof of Time</td><td class="n">0.5</td><td class="n">0</td><td class="n">1</td><td class="n">0</td><td class="n">0.5</td><td class="n">1</td><td class="n">0.5</td><td class="n">3.5</td><td>인용·수상 예측</td></tr>
+    <tr><td>PolyPythias</td><td class="n">0</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">2</td><td class="n">0</td><td class="n">1</td><td class="n">4</td><td>X/Y 선택 없음, 노이즈 참고</td></tr>
+    <tr><td>TransNAS · JAHS · YAHPO · NB301/x11 · MF-Prior · HPO-B</td><td class="n">0</td><td class="n">0~2</td><td class="n">1</td><td class="n">1</td><td class="n">0</td><td class="n">1</td><td class="n">0.5</td><td class="n">3~5</td><td>대리 모델이거나 충실도 축 없음</td></tr>
+    <tr><td>에이전트 벤치(MLE-bench·PaperBench 등 8개)</td><td class="n">2</td><td class="n">0</td><td class="n">0</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">2</td><td class="n">5</td><td>결과 예측 라벨이 아님</td></tr>
+  </table>
+  <p class="small">* Signal-and-Noise는 DataDecide와 같은 모델의 재평가라 독립 후보가 아니라 보완재로 본다.</p>
+</section>
+
+<section class="page">
+  <h2>3. 후보별 검토 — LLM 학습 결정 (사슬 1·7과 가장 가까운 축)</h2>
+
+  <div class="card main"><span class="t">DataDecide (Ai2, ICML 2025)</span><span class="v">12 / 14</span>
+    <ul>
+      <li><b>무엇</b>: 사전학습 데이터 레시피 25개 × 모델 크기 14개(4M~1B) × 벤치마크 10개. 1B는 시드 3개 완주, 작은 크기는 기본 1 + 보조 2(25% 지점까지, 미확인). 중간 체크포인트. ODC-BY, 839MB. 레시피 계열 5종(Dolma 소스 제거, Falcon+CC 품질 필터, DCLM 필터, DCLM/Dolma 혼합, 단일 말뭉치).</li>
+      <li><b>대변하는 것</b>: K1 "작은 실험을 보고 큰 학습의 데이터를 정한다"는 AI 개발의 실제 방향 결정이다. K2 입력이 작은 규모의 실제 결과다. K4 개입 종류(필터·소스 제거·혼합)를 통째로 빼면 "처음 보는 종류의 변화"가 된다. K7 AI 모델 학습을 더 좋게 만드는 결정 자체다 — RSI 고리의 한 걸음과 같다.</li>
+      <li><b>약한 것</b>: K5 작은 크기는 시드 1개가 기본이라 "작은 결과의 노이즈를 읽는" 부분이 약하다(1B 정답 쪽은 3시드). K6 독립 레시피가 25개뿐이라 계열 하나를 빼면 학습 쪽 사례가 줄어든다. K3 "해 보기 전 예측"은 작은 결과가 주어지므로 약하다.</li>
+      <li><b>정직한 결과 예상</b>: 작은 규모 순위만 믿어도 약 80% 맞는다(벤치마크별 61~95%). 이 실제 분포에서 B·C가 그 규칙을 이기는지가 시험이다 — 반박이 나와도 "실제 AI 연구 판단에서는 경험을 줘도 작은 결과 믿기를 못 넘는다"는 의미 있는 결과다.</li>
+      <li><b>현실</b>: 바로 받을 수 있음(HF). 레시피 이름(DCLM, FineWeb 등)을 Qwen이 알 수 있어 익명화 필요.</li>
+    </ul>
+  </div>
+
+  <div class="card role"><span class="t">Marin "Fantastic Pretraining Optimizers"</span><span class="v">10 / 14</span>
+    <ul>
+      <li><b>무엇</b>: 옵티마이저 11개 × 130M~1.2B × Chinchilla 1·2·4·8(일부 16)배 학습. W&B 공개, 논문 CC BY 4.0. 시드 미확인(1개로 보임).</li>
+      <li><b>대변하는 것</b>: 우리 질문의 장면 그 자체 — "짧게 학습하면 Muon이 1위, 8배 이상 길게 하면 Soap·Kron이 추월". 이게 바로 "지금 방향을 계속할까, 바꿀까"다. K7 옵티마이저 선택은 AI 학습 개선의 핵심 결정.</li>
+      <li><b>약한 것</b>: 쌍이 적고(수십~백여 과제 수준, 추정) 시드가 없어 정답 노이즈를 모른다 — 주 실험으로는 부족.</li>
+      <li><b>Claude 판단</b>: <b>"완전히 처음 보는 종류" 시험으로 최적</b>. 데이터 결정(DataDecide)으로 경험을 쌓고, 한 번도 안 본 옵티마이저 결정에서 통하는지 보는 것은 "처음 보는 종류의 변화" 질문을 가장 강하게 대변한다. 보조 결과로.</li>
+    </ul>
+  </div>
+
+  <div class="card"><span class="t">Signal-and-Noise (Ai2)</span><span class="v">보완재</span>
+    <ul><li>DataDecide 모델 등을 벤치마크 30개로 재평가, 벤치마크별 결정 정확도(60.8~94.5%)와 신호 대 노이즈 측정. <b>사슬 7′("이 결과는 운인가")</b>를 대변하는 노이즈 정보를 준다 — 라벨 노이즈 거르기를 "우리가 정한 문턱"이 아니라 공개된 측정으로 할 수 있다. 데이터셋 라이선스 미확인.</li></ul>
+  </div>
+
+  <div class="card"><span class="t">Datablations (반복 에폭·코드 섞기·필터, 최대 9B)</span><span class="v">9.5 / 14</span>
+    <ul><li>데이터를 반복할까, 코드를 섞을까 같은 실제 데이터 결정(K1 1.5, K7 2). 실행 400회, 시드 변형 일부. 손실은 TensorBoard 위주라 정리된 표가 미확인 — 쓰려면 채굴이 필요. DataDecide와 다른 "데이터 결정 종류"로 처음 보는 종류 시험 후보가 될 수 있다.</li></ul>
+  </div>
+
+  <div class="card"><span class="t">Resolving Discrepancies (Porian et al.)</span><span class="v">9 / 14</span>
+    <ul><li>워밍업·감쇠·조정 여부에 따라 스케일링 결론이 바뀌는 실행 기록(MIT, DataFrame). "작은 규모 결론이 큰 규모에서 바뀐다"를 대변하지만, 결정 단위가 스케일링 방법론이라 연구 방향 결정과는 한 단계 떨어짐. 시드 수 미확인.</li></ul>
+  </div>
+
+  <div class="card"><span class="t">RegMix</span><span class="v">8 / 14</span>
+    <ul><li>데이터 혼합 비율 결정(K1 1.5). 그러나 저자들이 "순위가 거의 불변"을 주장(ρ 0.97) — 판단할 거리가 적다. <b>오히려 "작은 결과가 늘 맞는 연구 결정도 있다"는 반대 사례</b>로 발표에 쓸 가치. 1B 결과 64개만 공개.</li></ul>
+  </div>
+
+  <div class="card"><span class="t">Step Law · DCLM · Loss-to-loss · ColPret · nanoGPT speedrun · PolyPythias · 작은 규모 대리 연구(Wortsman, μP, Epoch)</span><span class="v">4~7 / 14</span>
+    <ul>
+      <li>Step Law: 학습률·배치 격자(사실상 하이퍼파라미터), 최적점 이동이 법칙으로 예측됨 → "판단"보다 "외삽", 시드 미확인.</li>
+      <li>DCLM: 필터 방법 약 10개, 점이 적고 논문 표에만 → DataDecide에 이미 포함된 결정.</li>
+      <li>Loss-to-loss, ColPret: 계열 간 비교라 데이터·구조·예산이 섞여 "X vs Y" 결정이 깨끗하지 않음.</li>
+      <li>nanoGPT speedrun: 실제 연구 변경 기록이지만 큰 규모 전이 측정이 없음.</li>
+      <li>PolyPythias: X/Y 선택이 없음 — 시드 노이즈 참고값으로만.</li>
+      <li>Wortsman·μP·Epoch: 공개 표가 미확인.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="page">
+  <h2>4. 후보별 검토 — 설명만 보고 연구 결과 맞히기 (판단의 p 절반)</h2>
+
+  <div class="card"><span class="t">Mule et al. 2026 (ACL Findings)</span><span class="v">9.5 / 14</span>
+    <ul>
+      <li>아이디어 쌍 11,488개, 분야 교차 테스트(비NLP 리더보드 46개 705쌍), 시간 분할. 이미 <b>Qwen3-8B LoRA 77.1% vs GPT-5 3-shot이 0-shot보다 안 나아짐</b>이라는 맥락 vs 학습 결과가 있다.</li>
+      <li><b>대변하는 것</b>: K1·K3 — 개방형 연구 아이디어를 해 보기 전에 맞히는 판단. K4 분야 교차로 처음 보는 종류.</li>
+      <li><b>못 대변하는 것</b>: K2 작은 결과를 읽는 부분이 없다(우리 동결 설계의 중심). K5 정답이 논문 보고값 1회, 출판 편향. 사전학습 오염 위험(시간 분할로 완화).</li>
+      <li><b>Claude 판단</b>: 우리 질문의 절반(p)을 강하게 대변한다. 주 실험으로 바꾸면 질문이 "작은 결과로 판단"에서 "설명으로 예측"으로 바뀐다. B가 3-shot이라 "같은 경험 many-shot" 공정 비교라는 우리 기여가 여기에도 적용될 수 있다 — 2차 실험 후보.</li>
+    </ul>
+  </div>
+
+  <div class="card"><span class="t">Wen, Si et al. 2025 (NeurIPS)</span><span class="v">8.5 / 14</span>
+    <ul><li>학습 6,000 / 테스트 1,585 아이디어 쌍, <b>순서 바꿔 두 번 묻는 규칙이 우리 쌍둥이 규칙과 같음</b>, GPT-4.1 0-shot 51% → 미세조정 77%. Mule과 같은 성격. <b>데이터 공개 링크를 찾지 못함</b>(Mule et al.은 테스트셋을 비공개로 받았다고 씀) — 쓸 수 있는지부터 불확실. 선행 근거로는 핵심 인용.</li></ul>
+  </div>
+
+  <div class="card"><span class="t">Bansal et al. "Can LLMs predict the outcomes of ML experiments?"</span><span class="v">8.5 / 14</span>
+    <ul><li>아이디어 288개를 <b>실제로 MLE-bench 과제에서 돌린</b> 결과(정답이 논문 보고값이 아니라 실측, 1회). 코드 diff까지 입력. MIT. K1·K7 강함. 288개로는 B·C 학습 경험이 부족(K6) — 시험 세트나 사례 연구로.</li></ul>
+  </div>
+
+  <div class="card"><span class="t">MLE-bench 궤적 (HF jerryyan/mle-traj-v1)</span><span class="v">9 / 14</span>
+    <ul><li>Kaggle 대회 7개, 에이전트 궤적 622개(AIDE 계열 189), <b>중간 노드 점수</b> 포함. 사슬 3("에이전트는 증거를 보고 방향을 고치지 못한다")을 가장 직접 대변 — 에이전트가 실제로 내린 방향 결정과 그 뒤 결과. 그러나 정답 노이즈 큼(에이전트 내부 CV 누출로 오염 명시), 쌍 구성에 채굴 필요, 접근 승인 필요, 출처 논문 미확인. 지금 일정에는 무거움.</li></ul>
+  </div>
+
+  <div class="card"><span class="t">EVALCAST/PRECOG · SciPredict · BrainBench · Proof of Time</span><span class="v">3.5~7 / 14</span>
+    <ul>
+      <li>EVALCAST: 설명 → 벤치 점수, 2,290쌍, 데이터 공개 미확인.</li>
+      <li>SciPredict: 405문항, 물리·생물·화학 — AI 연구가 아님, 평가 전용.</li>
+      <li>BrainBench: 신경과학 초록 진위 — 연구 판단이라기보다 결과 기억.</li>
+      <li>Proof of Time: 인용·수상 예측 — 실험 결과가 아님.</li>
+    </ul>
+  </div>
+
+  <div class="card"><span class="t">SocSci210 · Upworthy A/B · Hewitt et al. (다른 분야 실험 예측)</span><span class="v">선행 근거</span>
+    <ul><li>모두 "실측 실험 결과를 예측, 처음 보는 연구로 분할, 미세조정이 기본 모델·few-shot보다 좋음"을 보인다. AI 연구 판단은 아니지만 <b>"경험을 학습하면 예측이 나아진다"는 다른 분야의 증거</b>로 발표 관련 연구 절에 넣을 가치.</li></ul>
+  </div>
+
+  <div class="card"><span class="t">에이전트 벤치 8개 (MLE-bench, MLAgentBench, ML-Dev-Bench, ScienceAgentBench, PaperBench, EXP-Bench, ResearchBench, AI Idea Bench)</span><span class="v">5 / 14</span>
+    <ul><li>AI 연구를 "수행"하는 능력 평가 — 결과 예측 라벨이 없어 판단을 직접 재지 못한다. 다음 단계(실제 RSI 루프)의 환경 후보.</li></ul>
+  </div>
+</section>
+
+<section class="page">
+  <h2>5. 후보별 검토 — 학습 곡선·하이퍼파라미터·구조 탐색 (측정은 깨끗, 질문과는 거리)</h2>
+  <div class="warn">공통 판단: 이 계열은 <b>측정 품질(K2·K5·K6)은 가장 좋지만 K1·K7이 약하다</b>. 결정이 "학습률을 얼마로", "어떤 셀 구조로" 같은 고정 지표 최적화다. 근거 사슬 2는 큰 도약이 이런 최적화가 아니라 개방형 연구에서 온다고 했고, 우리는 같은 이유로 프록시 편향 주제를 버렸다. 지금 장난감 세계도 이 계열이었다 — 그래서 형식은 완벽하지만 핵심을 대변하지 못했다.</div>
+
+  <div class="card"><span class="t">FCNet (HPOBench)</span><span class="v">9.5 / 14</span>
+    <ul><li>MLP 손잡이 9개 완전 격자 62,208 × UCI 회귀 4, 시드 4, 실측. <b>지금 동결 설계(손잡이 종류 빼기)를 거의 그대로</b> 옮길 수 있다 — "처음 보는 종류의 변화"를 손잡이 종류로 깨끗하게 만든다(K4 2). 그러나 결정 내용이 회귀 MLP의 하이퍼파라미터(K1 0, K7 0.5). 무작위 쌍이면 헷갈리는 비율이 낮을 위험(우리 세계와 같은 원리). 원래 링크 404, 미러 1.99GB. <b>판단: 설계 변경을 최소화하고 싶을 때의 선택지일 뿐, 핵심 대변은 약함.</b></li></ul>
+  </div>
+  <div class="card"><span class="t">NAS-Bench-101</span><span class="v">8.5 / 14</span>
+    <ul><li>구조 42만 개, 4/12/36/108에폭을 <b>각각 독립 학습, 예산마다 3시드</b> — "짧은 실험 / 긴 실험"이 서로 다른 실행이라 측정이 가장 깨끗. 상위 10%에서 36↔108 상관 0.365(뒤집힘 많음). 그러나 결정이 셀 구조 편집(K1 0), 데이터셋 1개, 매우 유명해 오염 위험. Apache-2.0, 2.09GB(TensorFlow 필요).</li></ul>
+  </div>
+  <div class="card"><span class="t">NATS-Bench tss / NAS-Bench-201</span><span class="v">8 / 14</span>
+    <ul><li>구조 15,625 × 데이터셋 3, 12에폭 별도 실행 있음, 200에폭은 시드 1~3 불균일. "12에폭으로는 순위 평가 부족"이라고 저자들이 씀. NAS(K1 0), 오염 위험, Google Drive 할당량 문제. MIT.</li></ul>
+  </div>
+  <div class="card"><span class="t">Taskset (Google)</span><span class="v">9.5 / 14</span>
+    <ul><li>과제 1,162 × 옵티마이저 설정 1,000, 시드 5, 실측, 과제 계열 약 12개(문자 RNN 언어모델 포함) — K4·K5가 좋다. 결정은 옵티마이저 하이퍼파라미터(K1 0.5). GCS 목록 401, 데이터 라이선스 미확인 — 받을 수 있는지가 불확실.</li></ul>
+  </div>
+  <div class="card"><span class="t">LCDB 1.1 (NeurIPS 2025)</span><span class="v">8.5 / 14</span>
+    <ul><li>OpenML 데이터셋 265 × 학습기 32, 축 = 학습 데이터 크기, 시드 25. <b>"작은 결과가 틀린다"의 근거가 가장 강함</b>(곡선 약 14% 비정상, 교차 잦은 묶음에서 SH가 약 80% 경우 1·2등 못 고름). 그러나 고전적 학습기·기본 하이퍼파라미터(K1 0, K7 0). CC BY 4.0. <b>발표에서 "작은 결과는 정말로 자주 속인다"의 근거 인용</b>으로 가치.</li></ul>
+  </div>
+  <div class="card"><span class="t">Quick-Tune 메타 데이터셋</span><span class="v">8 / 14</span>
+    <ul><li>사전학습 모델 24개를 데이터셋 86~87개에 미세조정한 곡선 약 2만 개 — "어떤 사전학습 모델을 미세조정할까"는 실무 결정(K1 1). 시드 미확인.</li></ul>
+  </div>
+  <div class="card"><span class="t">NAS-Bench-NLP · LCBench · PD1 · TransNAS-Bench-101</span><span class="v">6.5~7.5 / 14</span>
+    <ul><li>NAS-Bench-NLP: 언어 모델 셀(분야는 가깝지만 NAS), 시드 일부. LCBench·PD1: 공개본 시드 1(정답 노이즈 모름). TransNAS: 시드 미확인, 인접 에폭 상관만.</li></ul>
+  </div>
+  <div class="card"><span class="t">JAHS · YAHPO · NAS-Bench-301 · NAS-Bench-x11 · MF-Prior-Bench · HPO-B</span><span class="v">3~5 / 14</span>
+    <ul><li>대리 모델 예측값이거나(정답이 "실제로 잰 결과"가 아님 — 원칙 위반) 충실도 축이 없음(HPO-B). 쓰지 않는다.</li></ul>
+  </div>
+  <div class="card"><span class="t"><i>지금 우리 장난감 세계</i></span><span class="v">10 / 14</span>
+    <ul><li>형식(K2·K4·K5·K6)은 만점에 가깝지만 K1·K7이 약하고, 실측해 보니 판단할 거리가 1.1%. 버릴 필요는 없다 — 코드(구멍 검사·채점·판정)는 어떤 데이터로 가도 그대로 쓴다.</li></ul>
+  </div>
+</section>
+
+<section>
+  <h2>6. Claude의 종합 판단</h2>
+  <div class="key">
+    <b>주 실험: DataDecide.</b> 일곱 잣대를 가장 고르게 채우고, 특히 우리 질문만의 세 축 — 실제 연구 방향 결정(K1), 작은 결과 읽기(K2), AI를 더 좋게 만드는 결정(K7) — 을 동시에 만족하는 유일한 후보다.<br><br>
+    <b>처음 보는 종류 시험(보조): Marin 옵티마이저.</b> 데이터 결정으로 쌓은 경험이 옵티마이저 결정에서 통하는지 — "처음 보는 종류의 변화"를 가장 강하게 대변한다. 시드가 없어 판정에는 쓰지 않고 보조 결과로.<br><br>
+    <b>노이즈 기준: Signal-and-Noise.</b> 라벨 노이즈 거르기를 공개된 측정으로.<br><br>
+    <b>선행 근거로 인용</b>: Mule et al., Wen et al.(맥락 vs 학습, 판단의 p 절반), LCDB 1.1(작은 결과는 자주 속인다), RegMix(늘 맞는 경우도 있다), SocSci210 등(다른 분야에서도 학습이 예측을 개선).
+  </div>
+  <h3>평가 기준 (핵심 대변 기준으로 다시 정함)</h3>
+  <ul>
+    <li><b>평가 과제는 실제 분포 그대로(층화하지 않음)</b>. 현실에서 작은 결과는 대부분 맞는다. 판단의 가치는 그 규칙(기준선 ②)을 실제 분포에서 이기는 데 있다 — 동결 판정 기준이 이미 이걸 요구한다.</li>
+    <li>정답이 사실상 노이즈인 쌍(1B 차이가 시드 흔들림보다 작은 쌍)만 실행 전 규칙으로 뺀다 — 노이즈 맞히기는 판단이 아니므로.</li>
+    <li>짧은 결과가 틀린 과제만 본 정확도는 <b>진단</b>으로 보고(판정에 쓰지 않음).</li>
+    <li>답은 확률로 읽고 생성 답도 함께 보고 — 말버릇이 아니라 판단을 재기 위해.</li>
+    <li>쌍둥이 규칙, 부트스트랩 CI, 판정 문턱, 이득 지표, 브라이어, Claude B 참고는 그대로.</li>
+  </ul>
+  <h3>이 판단이 틀릴 수 있는 지점</h3>
+  <ul>
+    <li>DataDecide의 작은 크기 시드가 1개뿐이면 "작은 결과의 노이즈 읽기"가 약하다 — 확인 필요.</li>
+    <li>레시피 25개로 계열을 빼면 학습 사례가 너무 적을 수 있다 — 실제로 쌍·과제 수를 세 봐야 한다.</li>
+    <li>Qwen이 레시피 이름이 아니라 결과 패턴만으로도 "DCLM류가 좋다"를 알 수 있는지 — 익명화로 줄이되 완전히 막을 수는 없다.</li>
+    <li>Marin W&B 로그에서 쌍을 실제로 뽑을 수 있는지 — 미확인.</li>
+  </ul>
+</section>
+</body>
+</html>

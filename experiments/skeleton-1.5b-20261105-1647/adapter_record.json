@@ -1,0 +1,49 @@
+{
+  "adapters": [
+    {
+      "adapter_id": "c-far-width-primary-s0",
+      "case_list_hash": "sha256:393855653af03c80824bca70fc455dcb90890bf2e5190af573372616ce34a361",
+      "kind": "primary",
+      "location": "adapters/c-far-width-primary-s0",
+      "lora_seed": 0,
+      "losses": [
+        0.454557,
+        0.42815,
+        0.251239,
+        0.496008,
+        0.03746,
+        0.029666,
+        0.265297,
+        0.21906,
+        0.186239,
+        0.039354,
+        0.047453,
+        0.059386,
+        0.079423,
+        0.073415,
+        0.072617,
+        0.060242,
+        0.059687,
+        0.049518,
+        0.098119,
+        0.090811,
+        0.08375,
+        0.053607,
+        0.076824,
+        0.064666,
+        0.076291,
+        0.089651,
+        0.075997,
+        0.049026,
+        0.048929,
+        0.048818
+      ],
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "sha256": "sha256:9a9c7e569613ce0fa6ebc3b0fb6e3ccfb29fd48701a02fe1704edd4f08504e3c",
+      "split_id": "far-width",
+      "status": "ok",
+      "steps": 30
+    }
+  ]
+}

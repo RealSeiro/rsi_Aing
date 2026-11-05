@@ -1,0 +1,1 @@
+.venv\Scripts\python.exe scripts\skeleton.py && .venv\Scripts\python.exe scripts\check.py && .venv\Scripts\python.exe -m unittest discover -s tests && .venv\Scripts\python.exe -m black --check . && .venv\Scripts\python.exe -m ruff check .

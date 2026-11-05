@@ -1,0 +1,108 @@
+{
+  "budget_seconds": 900,
+  "case_list_sha256": "sha256:cd4e8c250eaa2706cb6671b119d09605e467cb7af2a0e783ab1f53c4f47c3167",
+  "confidence_label_rule": "measured-pairwise-v1",
+  "config_path": "configs/skeleton-large.json",
+  "config_sha256": "sha256:6d932a99ab98feb232440c75d68b17ba9b3d2e524ed764f3dac9017d9238187c",
+  "determinism": {
+    "cublas_workspace_config": ":4096:8",
+    "use_deterministic_algorithms": "warn_only"
+  },
+  "device": "cuda:NVIDIA GeForce RTX 5070",
+  "download_record": {
+    "download_seconds": 188.5,
+    "finished_at": "2026-11-05T16:47:12+09:00",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+  },
+  "download_seconds": 0.0,
+  "error": null,
+  "failed_stage": null,
+  "finished_at": "2026-11-05T17:07:48+09:00",
+  "git_commit": "8414b2e8849b261ed1ba57e7af1807e914b547a9",
+  "git_dirty": true,
+  "gpu": {
+    "capability": "12.0",
+    "cuda": "13.2",
+    "name": "NVIDIA GeForce RTX 5070",
+    "total_vram_mb": 12226.6
+  },
+  "hard_limit_seconds": 1800.0,
+  "judge_device": "cuda",
+  "judge_dtype": "bfloat16",
+  "judge_threads": 24,
+  "model": {
+    "name": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+  },
+  "over_budget": true,
+  "packages": {
+    "accelerate": "1.15.0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "peft": "0.21.2",
+    "pyarrow": "26.0.1",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.22.1"
+  },
+  "peak_rss_mb": 5246.1,
+  "peak_vram_mb": {
+    "allocated": 4456.8,
+    "reserved": 4742.0
+  },
+  "platform": "Windows-11-10.0.26200-SP0",
+  "prompt_sha256": "sha256:2844e6c6006d9ce385d7cf33d5281436b6fc3197b528438863465ab481f609f0",
+  "python": "3.12.10",
+  "run_id": "skeleton-large-20261105-1652",
+  "scoring_rule": "lenient-v1",
+  "scoring_rule_sha256": "sha256:0d8c1818f23520bdfb18eea1c2cff4babbd04532d1e0fd02fb331ef465344c00",
+  "seeds": {
+    "bootstrap": 0,
+    "case_order": 0,
+    "lora": [
+      0
+    ],
+    "split": 0,
+    "world": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "stage_seconds": {
+    "checks_adapter": 0.01,
+    "checks_tasks": 0.15,
+    "download": 0.19,
+    "predict": 112.7,
+    "tasks": 1.91,
+    "train_c": 18.54,
+    "verdict": 0.1,
+    "world": 808.96
+  },
+  "started_at": "2026-11-05T16:52:06+09:00",
+  "status": "ok",
+  "success": false,
+  "total_seconds": 942.38,
+  "verdict_filled": true,
+  "world_device": "cuda",
+  "world_rows": {
+    "failed": 0,
+    "total": 192
+  },
+  "world_seed_sigma": {
+    "P": {
+      "max": 0.01743,
+      "mean": 0.01256
+    },
+    "T": {
+      "max": 0.02633,
+      "mean": 0.01826
+    }
+  },
+  "world_table_sha256": "sha256:d20b064baaede7efb03e278f7dd077058ed239cc6bd7f67f38c6d2da92afc012",
+  "world_values_sha256": "sha256:9f8cc71af0cd82e2a9284da8feedef94c5cfe2bf808efb77cf83876300f875dc"
+}

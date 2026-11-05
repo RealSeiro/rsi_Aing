@@ -1,0 +1,67 @@
+{
+  "name": "skeleton-1.5b",
+  "budget_seconds": 900,
+  "hard_limit_seconds": 1800,
+  "world": {
+    "data": "data/tinyshakespeare.txt",
+    "device": "cuda",
+    "threads": 8,
+    "eval_chars": 40000,
+    "seeds": [0, 1, 2, 3],
+    "budgets": {"P": 75, "T": 300},
+    "base": {
+      "n_layer": 2,
+      "n_embd": 64,
+      "n_head": 4,
+      "block": 64,
+      "batch": 32,
+      "lr": 0.003,
+      "wd": 0.0,
+      "sched": "const",
+      "act": "gelu",
+      "tie": false
+    },
+    "knobs": {
+      "lr": {
+        "lr_x2": {"lr": 0.006},
+        "lr_half": {"lr": 0.0015}
+      },
+      "width": {
+        "width96": {"n_embd": 96},
+        "width48": {"n_embd": 48}
+      }
+    }
+  },
+  "tasks": {
+    "held_out_knob": "width",
+    "seeds_per_task": 2,
+    "eval_combo_count": 2,
+    "split_seed": 0,
+    "case_order_seed": 0,
+    "context_token_budget": 2048,
+    "p_decimals": 4
+  },
+  "judge": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": null,
+    "prompt": "prompts/judge_v1.txt",
+    "max_new_tokens": 16,
+    "threads": null,
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "lora": {
+      "seeds": [0],
+      "r": 8,
+      "alpha": 16,
+      "dropout": 0.0,
+      "target_modules": ["q_proj", "v_proj"],
+      "steps": 30,
+      "batch_size": 1,
+      "lr": 0.0002
+    }
+  },
+  "evaluate": {
+    "bootstrap": 200,
+    "bootstrap_seed": 0
+  }
+}
